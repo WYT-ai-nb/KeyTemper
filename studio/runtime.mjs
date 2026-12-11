@@ -49,6 +49,10 @@ function retunedMidi(midi,scl,kbm=null,options={}){
   const bytes=SCORE.retuned_midi(...args);
   return {bytes,report};
 }
+function retunedStems(midi,scl,kbm=null,options={}){
+  return SCORE.stem_files(midiBytes(midi),...selectedScale(scl,kbm),integer(options.range??2,'range',1,24),
+    options.drums??'keep',options.simplify===true,options.fixedKeys===true,integer(options.transpose??0,'transpose',-127,127));
+}
 function previewNotes(midi,scl,kbm,options={}){
   const start=finiteNumber(options.start??0,'start',0,86400*365);
   const stop=finiteNumber(options.stop??start+15,'stop',0,86400*365);
@@ -66,9 +70,10 @@ function renderMidi(midi,scl,kbm=null,options={}){
   }
   const json=JSON.stringify({...notes,...config});
   if(json.length>8*1024*1024)throw Error('Audio segment contains too many events; shorten the window');
-  const bytes=AUDIO.render_wav(...selectedScale(scl,kbm),json);
+  const {bytes,stats}=AUDIO.render_detailed(...selectedScale(scl,kbm),json);
   const {notes: list,...report}=notes;
-  return {bytes,report:{...report,audible_notes:list.length,pcm_bytes:bytes.length}};
+  return {bytes,report:{...report,...stats,input_notes:list.length,
+    audible_notes:stats.contributing_notes,has_signal:stats.nonzero_samples>0,pcm_bytes:bytes.length}};
 }
 function textInput(bytes){
   if(!(bytes instanceof Uint8Array)||bytes.length>1048576||bytes.includes(0))throw Error('Invalid or oversized tuning text');
@@ -120,7 +125,7 @@ function transformScale(scl,mode,arg,title){
   }
   throw Error('Unknown transformation');
 }
-function newAnchor(kbm,key,hz){
+function newAnchor(kbm=null,key,hz){
   return SCORE.anchor_kbm(kbm??'',kbm!==null,integer(key,'anchor',0,127),finiteNumber(hz,'reference Hz',Number.MIN_VALUE,Number.MAX_VALUE));
 }
 function waveInfo(bytes,first=0,count=-1){

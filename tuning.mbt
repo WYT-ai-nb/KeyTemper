@@ -149,12 +149,8 @@ pub fn tuning_table(
     raise UnusableTuning("the reference MIDI key falls on an unmapped slot")
   }
   let (ref_cycle, ref_pos) = tuning_divmod(ref_degree, count)
-  let ref_fraction = if ref_pos == 0 {
-    0.0
-  } else {
-    scale.cents[ref_pos - 1] / 1200.0
-  }
-  let period = scale.cents[count - 1] / 1200.0
+  let ref_cents = if ref_pos == 0 { 0.0 } else { scale.cents[ref_pos - 1] }
+  let period = scale.cents[count - 1]
   let result : Array[Double?] = []
   for key in 0..<128 {
     if key < mapping.first_midi || key > mapping.last_midi {
@@ -164,16 +160,12 @@ pub fn tuning_table(
         None => result.push(None)
         Some(d) => {
           let (cycle, pos) = tuning_divmod(d, count)
-          let fraction = if pos == 0 {
-            0.0
-          } else {
-            scale.cents[pos - 1] / 1200.0
-          }
-          // Take the difference of whole cycles before multiplying by the period.
-          let delta = tuning_sum_octaves(
-            (cycle - ref_cycle).to_double() * period,
-            fraction,
-            -ref_fraction,
+          let cents = if pos == 0 { 0.0 } else { scale.cents[pos - 1] }
+          let delta = tuning_octaves(
+            cycle - ref_cycle,
+            period,
+            cents,
+            ref_cents,
           )
           result.push(Some(tuning_transpose(mapping.reference_hz, delta, key)))
         }
@@ -184,14 +176,36 @@ pub fn tuning_table(
 }
 
 ///|
-/// Add the smallest absolute term last so a cancelling pair of very large
-/// scale offsets does not erase a small audible interval.
-fn tuning_sum_octaves(a : Double, b : Double, c : Double) -> Double {
-  if a.abs() <= b.abs() && a.abs() <= c.abs() {
-    b + c + a
-  } else if b.abs() <= c.abs() {
-    a + c + b
-  } else {
-    a + b + c
+/// Return the rounded sum and its binary64 residual. Inputs to this helper
+/// are power-of-two scaled to leave enough headroom for the sum.
+fn tuning_add(a : Double, b : Double) -> (Double, Double) {
+  let sum = a + b
+  let recovered_b = sum - a
+  (sum, a - (sum - recovered_b) + (b - recovered_b))
+}
+
+///|
+/// Subtract absolute degree positions in cents before converting to octaves.
+/// Different large positions can be only a few audible cents apart.
+fn tuning_octaves(
+  cycles : Int32,
+  period : Double,
+  cents : Double,
+  reference : Double,
+) -> Double {
+  if cycles == 0 || period == 0.0 {
+    return (cents - reference) / 1200.0
   }
+  // At most 127 repeats of a 32767-degree stride plus two endpoint
+  // offsets fit in 23 bits. Scaling by a power of two prevents overflowing
+  // the product before cancellation, even for near-maximum finite periods.
+  let n = cycles.to_double()
+  let p = period * 0x1.0p-26
+  let high = (p.reinterpret_as_uint64() >> 24 << 24).reinterpret_as_double()
+  // Each part has at most 29 significant bits, so both products are exact.
+  let (whole, whole_err) = tuning_add(high * n, (p - high) * n)
+  let (part, part_err) = tuning_add(cents * 0x1.0p-26, -reference * 0x1.0p-26)
+  let (sum, sum_err) = tuning_add(whole, part)
+  let (low, low_err) = tuning_add(whole_err, part_err)
+  (sum + low + (sum_err + low_err)) * 0x1.0p26 / 1200.0
 }

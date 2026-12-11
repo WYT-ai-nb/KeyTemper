@@ -95,6 +95,38 @@ fn snapshot(prog : @mts.Program) -> Json {
 }
 
 ///|
+fn program_id(a : @mts.Address) -> Int32 {
+  let bank = match a.bank {
+    None => 0
+    Some(n) => n
+  }
+  bank * 128 + a.program
+}
+
+///|
+/// Detect ambiguous captures before exposing a receiver's materialized table.
+/// A broadcast also reaches each concrete target. Requests and channel-only
+/// overlays do not write persistent programs.
+fn addressed_writers(frames : Array[@mts.Frame]) -> Map[Int32, Array[Int32]] {
+  let targets : Map[Int32, Array[Int32]] = Map([])
+  for f in frames {
+    if f.device == 127 {
+      continue
+    }
+    let a = match f.command {
+      KeyDump(a, _, _) | Changes(a, _) | OctaveDump(a, _, _) => a
+      Request(_) | ChannelOffsets(_, _) => continue
+    }
+    let id = program_id(a)
+    match targets.get(id) {
+      None => targets[id] = [f.device]
+      Some(ids) => if !ids.contains(f.device) { ids.push(f.device) }
+    }
+  }
+  targets
+}
+
+///|
 #export_name("mts_decode")
 pub fn mts_decode(
   hex : String,
@@ -107,6 +139,13 @@ pub fn mts_decode(
     let a = address(bank, program)
     let r = @mts.receiver(if device < 0 { None } else { Some(device) })
     let frames = @mts.decode_stream(@mts.from_hex(hex))
+    if device < 0 &&
+      addressed_writers(frames).get(program_id(a)) is Some(ids) &&
+      ids.length() > 1 {
+      raise @mts.InvalidMts(
+        "multiple devices write this program; choose --device",
+      )
+    }
     let mut accepted = 0
     for f in frames {
       if r.apply(f) {
@@ -196,9 +235,16 @@ pub fn mts_inspect(hex : String, legacy : Bool) -> String {
       metas.push(summary(f))
       let _ = r.apply(f)
     }
+    let targets = addressed_writers(frames)
     let progs : Array[Json] = []
+    let ambiguous : Array[Json] = []
     for a in r.programs() {
-      if r.program(a) is Some(p) {
+      if targets.get(program_id(a)) is Some(ids) && ids.length() > 1 {
+        ids.sort()
+        let detail : Map[String, Json] = { "devices": Json(ids) }
+        add_address(detail, a)
+        ambiguous.push(Json(detail))
+      } else if r.program(a) is Some(p) {
         progs.push(snapshot(p))
       }
     }
@@ -206,6 +252,7 @@ pub fn mts_inspect(hex : String, legacy : Bool) -> String {
       {
         "messages": Json(metas),
         "programs": Json(progs),
+        "ambiguousPrograms": Json(ambiguous),
         "legacy01ChecksumsUnchecked": Json(legacy),
       } : Json).stringify()
   } catch {

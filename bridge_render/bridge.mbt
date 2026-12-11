@@ -1,5 +1,5 @@
 ///|
-extern "js" fn render_failure(message : String) -> Bytes =
+extern "js" fn render_failure(message : String) -> Rendered =
   #| message => { throw new Error(message); }
 
 ///|
@@ -92,6 +92,18 @@ fn read_score(
 }
 
 ///|
+#external
+pub type Rendered
+
+///|
+extern "js" fn packed(data : Bytes, report : String) -> Rendered =
+  #| (bytes, report) => ({bytes, stats: JSON.parse(report)})
+
+///|
+extern "js" fn unpack_data(result : Rendered) -> Bytes =
+  #| result => result.bytes
+
+///|
 #export_name("render_wav")
 pub fn render_wav(
   scl : String,
@@ -99,12 +111,43 @@ pub fn render_wav(
   use_map : Bool,
   score_json : String,
 ) -> Bytes {
+  unpack_data(render_detailed(scl, kbm, use_map, score_json))
+}
+
+///|
+#export_name("render_detailed")
+pub fn render_detailed(
+  scl : String,
+  kbm : String,
+  use_map : Bool,
+  score_json : String,
+) -> Rendered {
   try {
     let scale = @kt.parse_scl(scl)
     let map = if use_map { @kt.parse_kbm(kbm) } else { @kt.default_mapping() }
     let table = @kt.tuning_table(scale, map)
     let (notes, config, duration_seconds) = read_score(score_json)
-    @audio.wav(table, notes, config, duration_seconds~)
+    let (audio, st) = @audio.wav_with_stats(
+      table,
+      notes,
+      config,
+      duration_seconds~,
+    )
+    let report : Json = {
+      "scheduled_notes": Json(st.sounding_notes),
+      "contributing_notes": Json(st.contributing_notes),
+      "nonzero_samples": Json(st.nonzero_samples),
+      "out_of_band_notes": Json(st.out_of_band_notes),
+      "zero_length_notes": Json(st.zero_length_notes),
+      "stolen_voices": Json(st.stolen_voices),
+      "peak_voices": Json(st.peak_voices),
+      "clipped_samples": Json(st.clipped_samples),
+      "peak": Json(st.peak),
+      "frames": Json(st.frames),
+      "sample_rate": Json(config.sample_rate),
+      "channels": Json(config.channels),
+    }
+    packed(audio, report.stringify())
   } catch {
     @kt.Invalid(line, s) =>
       render_failure("Tuning line " + line.to_string() + ": " + s)

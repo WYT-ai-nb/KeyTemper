@@ -44,9 +44,7 @@ pub fn excerpt(
   table : Array[Double?],
   slice : Excerpt,
 ) -> Preview raise ScoreError {
-  guard table.length() == 128 else {
-    raise CannotArrange("128 Hz entries required")
-  }
+  check_table(table)
   guard seconds_ok(slice.from_seconds) &&
     seconds_ok(slice.until_seconds) &&
     slice.until_seconds > slice.from_seconds else {
@@ -69,13 +67,6 @@ pub fn excerpt(
   let moments = @smf.merged_events(input) catch {
     e => raise CannotArrange(e.describe())
   }
-  let (mix, gaps) = snapshots(
-    moments,
-    { ..defaults(), simplify: slice.simplify, drums: slice.drums, },
-    perf,
-    [],
-    [],
-  )
   let last = if perf.duration_seconds < slice.until_seconds {
     perf.duration_seconds
   } else {
@@ -84,6 +75,30 @@ pub fn excerpt(
   guard last > slice.from_seconds else {
     raise CannotArrange("time window contains no song time")
   }
+  // Find the first excluded tick using the very same monotonic time map as
+  // the notes. Rounding the boundary to the nearest tick drops valid controls.
+  let mut lo = 0
+  let mut hi = perf.end_tick
+  while lo < hi {
+    let mid = lo + (hi - lo) / 2
+    let secs = perf.tempo.seconds_at_tick(mid) catch {
+      e => raise CannotArrange(e.describe())
+    }
+    if secs < last {
+      lo = mid + 1
+    } else {
+      hi = mid
+    }
+  }
+  let (mix, gaps) = snapshots(
+    moments,
+    { ..defaults(), simplify: slice.simplify, drums: slice.drums, },
+    perf,
+    [],
+    [],
+    selected=slice.channel,
+    stop_tick=Some(lo),
+  )
   let mut before = 0
   let mut after = 0
   let mut silent = 0

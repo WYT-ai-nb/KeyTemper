@@ -220,3 +220,21 @@ test "empty scale and unmapped reference explicitly fail, including off-range re
   }
   assert_true(no_scale)
 }
+
+///|
+test "subtract mapped degrees in cents before conversion, including integer cycle products" {
+  let layout = "2\n60\n61\n60\n60\n440\n3\n1\n"
+  // The inputs are all exactly representable. Early conversion of the
+  // positions to octaves once reduced this 100-cent step to 99.609375 cents.
+  let a = parse_scl("wide\n3\n9007199254740992.0\n9007199254741092.0\n1200.0")
+  let pairs = parse_kbm(layout + "2")
+  map_test_near(tuning_table(a, pairs), 61, 466.1637615180899)
+  // 3 * 9007199254740994 - 27021597764222880 = 102. The intermediate
+  // product is not itself a representable Double.
+  let b = parse_scl("wrapped\n2\n27021597764222880.0\n9007199254740994.0")
+  let repeated = tuning_table(b, parse_kbm(layout + "6"))
+  map_test_near(repeated, 61, 440.0 * @math.pow(2.0, 102.0 / 1200.0))
+  // The cycle product overflows in cents, but the final difference is zero.
+  let c = parse_scl("wrap\n3\n1.0e308\n-1.0e308\n1.0e308")
+  assert_eq(tuning_table(c, parse_kbm(layout + "8"))[61], Some(440.0))
+}

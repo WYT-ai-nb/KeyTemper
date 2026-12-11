@@ -14,6 +14,8 @@ pub fn profile(@smf.Song, Array[Double?]) -> Profile raise ScoreError
 
 pub fn retune(@smf.Song, Array[Double?], options? : Options) -> Arrangement raise ScoreError
 
+pub fn retune_stems(@smf.Song, Array[Double?], options? : Options) -> Array[Stem] raise ScoreError
+
 // Errors
 pub(all) suberror ScoreError {
   CannotArrange(String)
@@ -96,6 +98,12 @@ pub(all) struct Sound {
   original_channel : Int32
   original_track : Int32
   original_key : Int32
+}
+
+pub struct Stem {
+  source_channel : Int32
+  part : Int32
+  arrangement : Arrangement
 }
 
 pub(all) struct Summary {

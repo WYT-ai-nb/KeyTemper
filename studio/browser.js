@@ -78,7 +78,11 @@ function launch(verb){
         $('output').hidden=false;
         if(verb==='render'){$('audio').src=objectURL;$('audio').hidden=false;}
       }
-      status(verb==='render'?'试听已生成，按播放即可听。':verb==='inspect'?'已读取原曲事件和调律键位。':'已生成可保存的文件。');
+      if(verb==='render'){
+        if(!r.has_signal)status('已生成静音 WAV。请检查音高范围、音量和选定片段。');
+        else if(r.out_of_band_notes||r.stolen_voices||r.clipped_samples)status('试听已生成。部分音符超出采样频率或复音上限，或出现削波。详情见本次结果。');
+        else status('试听已生成，按播放即可听。');
+      }else status(verb==='inspect'?'已读取原曲事件和调律键位。':'已生成可保存的文件。');
     };
     worker.postMessage(p);
   }catch(e){unhook();status(e.message,true);}

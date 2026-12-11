@@ -120,6 +120,11 @@ fn kt_float(word : StringView, line : Int32) -> Double raise ParseError {
 }
 
 ///|
+fn kt_line_unit(c : Int32) -> Bool {
+  c == 9 || (c >= 32 && c != 127)
+}
+
+///|
 /// Keep a genuinely empty first content line for the optional SCL description.
 /// Other blank lines are harmless. Numeric fields are parsed separately.
 fn kt_lines(
@@ -137,7 +142,7 @@ fn kt_lines(
     let start = i
     while i < text.length() && text[i].to_int() != 10 && text[i].to_int() != 13 {
       let c = text[i].to_int()
-      guard c == 9 || (c >= 32 && c != 127) else {
+      guard kt_line_unit(c) else {
         raise Invalid(line, "unexpected control character")
       }
       i += 1

@@ -74,7 +74,7 @@
       127
     ],
     "matching_silent_keys": 53,
-    "key0_project": 43.65352892912549,
+    "key0_project": 43.653528929125486,
     "key0_cpp": 7.716926582126943,
     "criterion": "one 12-key repeat advances 7 scale degrees per Scala format; direct 12-ET analytic model agrees on all 128 slots. Scala executable not used."
   },
@@ -88,7 +88,7 @@
   "factory_content_revision": "4bf71e6ad022e2b6d57e535cd67b404a4718f331",
   "factory_dir": "resources/data/tuning_library/Equal Linear Temperaments 17-71/",
   "reference": "Original Surge C++ headers; original thin test driver outputs frequencyForMidiNote iff isMidiNoteMapped.",
-  "cli_sha256": "54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f",
+  "cli_sha256": "c8988a27e0179cb84a490c3ca4c332cca46690d60749203127ca90921c9cbb06",
   "comparison": "128 keys per case, identical mapped status, max relative error <= 2e-11, zero absolute tolerance; these full-range inputs are within shared semantics.",
   "total_keys": 1024,
   "cases": [
@@ -136,7 +136,7 @@
       "kbm_sha256": "de181813f063eeb62d58c6f063cd2c9338e7f5eb9b7f8ff473bbd1fedaf81967",
       "mapped": 128,
       "silent": 0,
-      "max_relative_error": 9.453404257932482e-16,
+      "max_relative_error": 9.658820551097399e-16,
       "reference_midi": 69,
       "anchor_hz": 452
     },
@@ -172,7 +172,7 @@
       "kbm_sha256": "77b3321399434993836e2872fda5dc1de67c0ff37e1645ce649a89f33a951bb6",
       "mapped": 91,
       "silent": 37,
-      "max_relative_error": 9.689219124001373e-16,
+      "max_relative_error": 1.5789838572446662e-15,
       "reference_midi": 69,
       "anchor_hz": 440
     },

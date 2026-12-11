@@ -107,6 +107,17 @@ def run(args,tmp):
         assert p.locator('#output').is_hidden() and p.locator('#details').text_content()=='' and p.locator('#save').get_attribute('href') is None and not p.locator('#audio').get_attribute('src')
         inspect_pair(p,json.loads(cli(app,'inspect',song,'--scl',ex/'equal.scl')))
         result['cancel_running_render_on_preset_switch']=True
+        # A nonempty silent interval must not be described as heard notes.
+        quiet=tmp/'rest.mid'
+        eot=bytes.fromhex('60 ff 2f 00')
+        quiet.write_bytes(b'MThd'+struct.pack('>IHHH',6,0,1,96)+b'MTrk'+struct.pack('>I',len(eot))+eot)
+        p.locator('#song').set_input_files(quiet)
+        until(p,lambda:ready(p),'silent input loaded')
+        p.locator('#render').click()
+        until(p,lambda:done(p),'silent render finished')
+        assert '静音' in state(p) and p.locator('#audio').is_visible()
+        assert report(p)['nonzero_samples']==0 and not report(p)['has_signal']
+        result['silent_wav_identified']=True
         p.locator('#song').set_input_files(own)
         until(p,lambda:ready(p) and p.locator('#source').inner_text()==own.name,'custom song loaded')
         p.locator('#preset').select_option('custom')

@@ -2,11 +2,12 @@ import {openSync,readSync,fstatSync,closeSync,writeFileSync,linkSync,unlinkSync,
 import {dirname,join,resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
-export {mtsCoverage,mtsDifference,pitchTrack,trajectoryCsv,pitchTable,pitchCsv,analyzeMidi,bendKeyboard,retunedMidi,previewNotes,renderMidi,toSysEx,fromSysEx,inspectSysEx,fromCsv,compareTuningCsv,makeScale,transformScale,newAnchor,waveInfo,waveTone};
-const HELP=`KeyTemper Studio 0.2
+export {mtsCoverage,mtsDifference,pitchTrack,trajectoryCsv,pitchTable,pitchCsv,analyzeMidi,bendKeyboard,retunedMidi,retunedStems,previewNotes,renderMidi,toSysEx,fromSysEx,inspectSysEx,fromCsv,compareTuningCsv,makeScale,transformScale,newAnchor,waveInfo,waveTone};
+const HELP=`KeyTemper Studio 0.2.1
 node KeyTemper-Studio.mjs COMMAND INPUT [--scl FILE] [--kbm FILE] [other options]
 inspect FILE.mid                         score, tempo, meter, channels and note usage
 bend FILE.mid --out NEW.mid              microtuned SMF, 15 melodic channels
+stems FILE.mid --out NEW_DIR             separate synchronized MIDI files for independent receivers
 render FILE.mid --out NEW.wav            offline PCM, default first 15 seconds
 notes FILE.mid                           note schedule for the requested window
 table [--scl FILE] [--csv]               128 keyboard pitches (default 12 equal steps)
@@ -35,6 +36,7 @@ const tuneOpts=['scl','kbm'], addressOpts=['bank','program','device'];
 const timeline=['start','stop','channel','drums','transpose','simplify'];
 const specs={
   inspect:[1,tuneOpts],bend:[1,[...tuneOpts,'range','fixed-keys','drums','simplify','transpose']],
+  stems:[1,[...tuneOpts,'range','fixed-keys','drums','simplify','transpose']],
   render:[1,[...tuneOpts,...timeline,'sample-rate','channels','wave','polyphony','gain','attack','decay','sustain','release']],
   notes:[1,[...tuneOpts,...timeline]],table:[0,[...tuneOpts,'csv']],keyboard:[0,[...tuneOpts,'range','fixed-keys']],
   'syx-range':[0,tuneOpts],'syx-delta':[1,[...tuneOpts,...addressOpts,'name','chunk','realtime','old-kbm']],'pitch-track':[1,[...tuneOpts,'include-drums','csv']],'syx-export':[0,[...tuneOpts,...addressOpts,'name','changes','skip-outside']],'syx-inspect':[1,['legacy']],
@@ -97,13 +99,16 @@ function outputBytes(f,b,report){
 }
 function newPair(dir,p){
   if(!dir)throw Error('--out must name a new directory');
+  writeDirectory(dir,[['tuning.scl',p.scl],['tuning.kbm',p.kbm]]);
+  process.stdout.write(JSON.stringify({anchor:p.anchor,max_error_cents:p.max_error_cents})+'\n');
+}
+function writeDirectory(dir,entries){
   mkdirSync(dir);const mine=[];
   try{
-    for(const [name,text] of [['tuning.scl',p.scl],['tuning.kbm',p.kbm]]){
+    for(const [name,text] of entries){
       const dst=join(dir,name);newFile(dst,text);mine.push(dst);
     }
   }catch(e){for(const dst of mine)unlinkSync(dst);try{rmdirSync(dir);}catch{}throw e;}
-  process.stdout.write(JSON.stringify({anchor:p.anchor,max_error_cents:p.max_error_cents})+'\n');
 }
 function main(av){
   if(av.length===1&&av[0]==='--help'){console.log(HELP);return;}
@@ -111,13 +116,14 @@ function main(av){
   const [input,second]=inputs;
   const scl=f.scl?readText(f.scl):DEFAULT_SCALE,kbm=f.kbm?readText(f.kbm):null;
   const num=(k,d)=>numberFlag(f,k,d);
+  if(f.channel!==undefined)integer(num('channel',0),'channel',1,16);
   const opt={range:num('range',2),fixedKeys:f['fixed-keys'],transpose:num('transpose',0),simplify:f.simplify,drums:f.drums,
     bank:num('bank',-1),program:num('program',0),device:num('device',undefined),name:f.name,changes:f.changes,skipOutside:f['skip-outside'],
     start:num('start',0),stop:num('stop',undefined),channel:num('channel',0),sample_rate:num('sample-rate',48000),
     channels:num('channels',2),wave:f.wave,polyphony:num('polyphony',32),gain:num('gain',0.22),
     attack:num('attack',undefined),decay:num('decay',undefined),sustain:num('sustain',undefined),release:num('release',undefined),
     first:num('first',0),count:num('count',-1),low:num('low',40),high:num('high',2000)};
-  if(['bend','render','syx-export','scala-from-csv'].includes(cmd)&&!f.out)throw Error(cmd+' requires --out');
+  if(['bend','render','stems','syx-export','scala-from-csv'].includes(cmd)&&!f.out)throw Error(cmd+' requires --out');
   const midi=()=>readRegular(input,MIDI_LIMIT),syx=()=>readRegular(input,SYSEX_LIMIT);
   switch(cmd){
     case 'syx-range':return result(f,mtsCoverage(scl,kbm));
@@ -131,6 +137,14 @@ function main(av){
     case 'table':{const t=pitchTable(scl,kbm);return result(f,f.csv?pitchCsv(t.hz):t);}
     case 'keyboard':return result(f,bendKeyboard(scl,kbm,opt.range,opt.fixedKeys));
     case 'bend':{const v=retunedMidi(midi(),scl,kbm,opt);return outputBytes(f,v.bytes,v.report);}
+    case 'stems':{
+      const {report,data}=retunedStems(midi(),scl,kbm,opt);
+      const entries=report.stems.map((stem,i)=>[stem.file,data[i]]);
+      const manifest=JSON.stringify(report,null,2)+'\n';
+      writeDirectory(f.out,[...entries,['manifest.json',manifest]]);
+      process.stdout.write(manifest);
+      return;
+    }
     case 'notes':return result(f,previewNotes(midi(),scl,kbm,opt));
     case 'render':{const v=renderMidi(midi(),scl,kbm,opt);return outputBytes(f,v.bytes,v.report);}
     case 'syx-export':{const v=toSysEx(scl,kbm,opt);return outputBytes(f,v.bytes,v.report);}

@@ -17,6 +17,8 @@ pub struct Renderer {
   priv mut peak : Double
   priv mut clipped : Int32
   priv mut stolen : Int32
+  priv mut contributing : Int32
+  priv mut nonzero : Int32
   priv mut max_voices : Int32
 }
 
@@ -128,6 +130,8 @@ pub fn prepare(
     peak: 0.0,
     clipped: 0,
     stolen: 0,
+    contributing: 0,
+    nonzero: 0,
     max_voices: 0,
   }
 }
@@ -147,6 +151,8 @@ pub fn Renderer::statistics(self : Renderer) -> Stats {
   {
     total_notes: self.total,
     sounding_notes: self.triggers.length(),
+    contributing_notes: self.contributing,
+    nonzero_samples: self.nonzero,
     unmapped_notes: self.silent,
     out_of_band_notes: self.band,
     zero_length_notes: self.short,
@@ -164,6 +170,7 @@ fn Renderer::activate(self : Renderer, t : Trigger) -> Unit {
   let v : Voice = {
     target: t,
     release_level: gate_gain(self.envelope, t.off - t.on),
+    emitted: false,
     phase: 0.0,
   }
   if self.voices.length() < self.config.polyphony {
@@ -193,7 +200,11 @@ fn Renderer::store_sample(self : Renderer, b : Buffer, x : Double) -> Unit {
   if clipped(value) {
     self.clipped += 1
   }
-  b.write_uint16_le(quantize(value))
+  let sample = quantize(value)
+  if sample != 0U.to_uint16() {
+    self.nonzero += 1
+  }
+  b.write_uint16_le(sample)
 }
 
 ///|
@@ -227,6 +238,19 @@ pub fn Renderer::read_pcm(
     let mut right = 0.0
     for v in self.voices {
       let x = voice_sample(v, self.config.wave, self.envelope, now)
+      // Count a voice at most once, when its individual contribution reaches
+      // one nonzero PCM sample. Final mix cancellation is measured separately.
+      if !v.emitted {
+        let gain = if self.config.channels == 2 {
+          v.target.left.max(v.target.right)
+        } else {
+          1.0
+        }
+        if quantize(x * gain * self.config.gain) != 0U.to_uint16() {
+          v.emitted = true
+          self.contributing += 1
+        }
+      }
       if self.config.channels == 2 {
         left += x * v.target.left
         right += x * v.target.right
@@ -250,6 +274,18 @@ pub fn wav(
   config : Config,
   duration_seconds~ : Double = 0.0,
 ) -> Bytes raise RenderError {
+  let (data, _) = wav_with_stats(table, notes, config, duration_seconds~)
+  data
+}
+
+///|
+/// Return the PCM16 file and the statistics of this exact pass.
+pub fn wav_with_stats(
+  table : Array[Double?],
+  notes : Array[Note],
+  config : Config,
+  duration_seconds~ : Double = 0.0,
+) -> (Bytes, Stats) raise RenderError {
   let r = prepare(table, notes, config, duration_seconds~)
   guard r.frames <= (64 * 1024 * 1024 - 44) / (config.channels * 2) else {
     raise BadRender("WAV exceeds 64 MiB; use streaming prepare and read_pcm")
@@ -259,5 +295,5 @@ pub fn wav(
   while r.remaining() > 0 {
     out.write_bytes(r.read_pcm(4096))
   }
-  out.to_bytes()
+  (out.to_bytes(), r.statistics())
 }

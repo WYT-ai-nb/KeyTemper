@@ -1,9 +1,9 @@
 {
   "result": "pass",
-  "studio_cli_sha256": "be6f105b6566518f7682b2ddd3e94c9b0ece809ca34de29b9d2baa5176890275",
-  "node": "v24.22.3",
-  "command_count": 36,
-  "expected_error_commands": 11,
+  "studio_cli_sha256": "4e74214354d1341a302b6b2c70e423b9b1b0e87990d5512c1af862fbcddf7cd4",
+  "node": "v24.24.0",
+  "command_count": 45,
+  "expected_error_commands": 13,
   "measured_wav_hz": 470.52686483172664,
   "expected_hz": 470.52706737125203,
   "public_checks": {
@@ -153,6 +153,107 @@
         "1",
         "--out",
         "heard.wav"
+      ],
+      0
+    ],
+    [
+      [
+        "render",
+        "phrase.mid",
+        "--scl",
+        "studio31.scl",
+        "--kbm",
+        "studio31.kbm",
+        "--gain",
+        "0",
+        "--out",
+        "mute.wav"
+      ],
+      0
+    ],
+    [
+      [
+        "wav-info",
+        "mute.wav"
+      ],
+      0
+    ],
+    [
+      [
+        "render",
+        "phrase.mid",
+        "--sample-rate",
+        "8000",
+        "--transpose",
+        "47",
+        "--out",
+        "above.wav"
+      ],
+      0
+    ],
+    [
+      [
+        "render",
+        "phrase.mid",
+        "--scl",
+        "studio31.scl",
+        "--kbm",
+        "studio31.kbm",
+        "--polyphony",
+        "1",
+        "--out",
+        "mono-voice.wav"
+      ],
+      0
+    ],
+    [
+      [
+        "stems",
+        "phrase.mid",
+        "--scl",
+        "studio31.scl",
+        "--kbm",
+        "studio31.kbm",
+        "--out",
+        "stems"
+      ],
+      0
+    ],
+    [
+      [
+        "inspect",
+        "stems/ch01.mid"
+      ],
+      0
+    ],
+    [
+      [
+        "stems",
+        "phrase.mid",
+        "--scl",
+        "studio31.scl",
+        "--kbm",
+        "studio31.kbm",
+        "--out",
+        "stems"
+      ],
+      2
+    ],
+    [
+      [
+        "notes",
+        "phrase.mid",
+        "--channel",
+        "0"
+      ],
+      2
+    ],
+    [
+      [
+        "notes",
+        "phrase.mid",
+        "--channel",
+        "1"
       ],
       0
     ],

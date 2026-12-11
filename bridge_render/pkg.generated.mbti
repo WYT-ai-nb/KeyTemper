@@ -2,6 +2,8 @@
 package "local/keytemper/bridge_render"
 
 // Values
+pub fn render_detailed(String, String, Bool, String) -> Rendered
+
 pub fn render_wav(String, String, Bool, String) -> Bytes
 
 pub fn wav_info(Bytes, Int32, Int32) -> String
@@ -11,6 +13,8 @@ pub fn wav_tone(Bytes, Int32, Int32, Int32, Double, Double) -> String
 // Errors
 
 // Types and methods
+#external
+pub type Rendered
 
 // Type aliases
 

@@ -235,8 +235,9 @@ pub fn allocate(
   fixed_keys~ : Bool = false,
 ) -> Allocation raise BendError {
   span_check(span)
-  guard voices.length() <= 120000 && hz.length() == 128 else {
-    raise BadPitch("note-count limit or invalid frequency table")
+  check_frequency_table(hz)
+  guard voices.length() <= 120000 else {
+    raise BadPitch("note-count limit exceeded")
   }
   let slots = make_slots(channels)
   let cache : Array[Pitch?] = Array::make(128, None)

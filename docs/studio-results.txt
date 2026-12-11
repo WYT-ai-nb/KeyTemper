@@ -1,4 +1,5 @@
-KeyTemper Studio 0.2.0　有效代码与本地实测
+KeyTemper Studio 0.2.0　有效代码与本地实测（历史基线）
+0.2.1 复验请从 docs/acceptance-0.2.1.md 查看，当前代码清单见 evidence/size-current.json。
 
 怎样试
 打开 KeyTemper-Studio.html，点击“生成试听 WAV”并播放。切换十二平均律和 31 平均律，或导入自己的 MIDI、Scala 音阶和键位映射，再导出 MIDI、SysEx 或 WAV。离线包的 audio 目录另有用第三方 MoonSynth 渲染的两段对照录音。
@@ -9,7 +10,7 @@ KeyTemper Studio 0.2.0　有效代码与本地实测
   1,006 行　手写 MoonBit 接口桥，服务于 JS 目标的输入、输出与错误转换
     478 行　手写 JavaScript 网页、Worker 与命令行宿主
 不计测试、示例、空行、注释、生成代码、文档、HTML/CSS、适配示例、构建和验证脚本。常规物理行包含单独的括号等。如果再去掉只有定界符的行，三项依次为 4,066、808、418，合计 5,292。正式 MoonBit 源文件合计 6,238 行，其中跨后端纯库为 5,232 行。没有获得 24 个对照仓库使用的脚本，不能保证跨项目统计口径完全一致。6,000 行是本项目自定目标，不能推导赛事结论。
-解压源码后运行 python -B tools/source_size.py 可复算，逐文件行数和归一化内容哈希保存于 evidence/size-current.json。
+解压源码后运行 python -B tools/source_size.py 可复算，0.2.0 的逐文件行数和指纹保存在 v0.2.0-local 的 evidence/size-current.json。
 同期仅复核 EdfSeek，仍为 899 行，没有将其代码计入。
 
 可核对的实际结果

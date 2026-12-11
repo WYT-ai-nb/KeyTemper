@@ -80,6 +80,7 @@ priv struct Trigger {
 priv struct Voice {
   target : Trigger
   release_level : Double
+  mut emitted : Bool
   mut phase : Double
 }
 

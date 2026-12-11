@@ -1,7 +1,7 @@
 {
   "engine_test": "Original Studio bend output read by Java MidiSystem.getSequence and sent to an offline Gervill Receiver; no hardware devices.",
   "command": "bend",
-  "cli_sha256": "be6f105b6566518f7682b2ddd3e94c9b0ece809ca34de29b9d2baa5176890275",
+  "cli_sha256": "4e74214354d1341a302b6b2c70e423b9b1b0e87990d5512c1af862fbcddf7cd4",
   "bank_sha256": "3229b09b9d7d9f3f4793b0d9b34fe6abc75cfa4a2503c0c90f43ff651ba7f2c0",
   "bank_filename": "gm.dls",
   "program_zero_based": 79,

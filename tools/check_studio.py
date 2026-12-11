@@ -49,6 +49,24 @@ def main(args):
             f.setpos(15000);samples=struct.unpack('<3600h',f.readframes(3600))
         crossings=[i-samples[i]/(samples[i+1]-samples[i]) for i in range(len(samples)-1) if samples[i]<=0<samples[i+1]]
         observed=(len(crossings)-1)*24000/(crossings[-1]-crossings[0]);assert abs(observed-table[70])<.08,observed
+        quiet=data('render',midi,*tuning,'--gain','0','--out','mute.wav')
+        assert quiet['audible_notes']==0 and quiet['scheduled_notes']==7 and quiet['nonzero_samples']==0 and not quiet['has_signal']
+        quiet_info=data('wav-info','mute.wav')
+        assert all(ch['peak']==0 for ch in quiet_info['levels'])
+        high=data('render',midi,'--sample-rate','8000','--transpose','47','--out','above.wav')
+        assert high['out_of_band_notes']==7 and high['audible_notes']==0 and not high['has_signal']
+        cut=data('render',midi,*tuning,'--polyphony','1','--out','mono-voice.wav')
+        assert cut['stolen_voices']>0 and cut['peak_voices']==1 and cut['has_signal']
+        stems=data('stems',midi,*tuning,'--out','stems')
+        manifest=(tmp/'stems'/'manifest.json').read_bytes()
+        assert json.loads(manifest)==stems and stems['requires_independent_receivers']
+        assert sum(row['summary']['sent_notes'] for row in stems['stems'])==7
+        for row in stems['stems']:
+            assert data('inspect','stems/'+row['file'])['duration_seconds']==info['duration_seconds']
+        call('stems',midi,*tuning,'--out','stems',ok=False)
+        assert (tmp/'stems'/'manifest.json').read_bytes()==manifest
+        call('notes',midi,'--channel','0',ok=False)
+        assert data('notes',midi,'--channel','1')['notes']
         wi=data('wav-info','heard.wav');tn=data('tone','heard.wav','--first','15000','--count','3600','--low','300','--high','800')
         assert tn['status']=='pitched' and abs(tn['hz']-observed)<2
         bank=['--bank','9','--program','3'];sy=data('syx-export','--scl','equal.scl',*bank,'--out','tuning.syx')

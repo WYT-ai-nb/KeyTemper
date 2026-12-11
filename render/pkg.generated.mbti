@@ -12,6 +12,8 @@ pub fn prepare(Array[Double?], Array[Note], Config, duration_seconds? : Double) 
 
 pub fn wav(Array[Double?], Array[Note], Config, duration_seconds? : Double) -> Bytes raise RenderError
 
+pub fn wav_with_stats(Array[Double?], Array[Note], Config, duration_seconds? : Double) -> (Bytes, Stats) raise RenderError
+
 // Errors
 pub(all) suberror RenderError {
   BadRender(String)
@@ -78,6 +80,8 @@ pub fn Renderer::statistics(Self) -> Stats
 pub(all) struct Stats {
   total_notes : Int32
   sounding_notes : Int32
+  contributing_notes : Int32
+  nonzero_samples : Int32
   unmapped_notes : Int32
   out_of_band_notes : Int32
   zero_length_notes : Int32

@@ -1,9 +1,9 @@
 {
   "result": "pass",
-  "node": "v24.22.3",
+  "node": "v24.24.0",
   "java": "1.8.0_144-b01",
   "receiver": "com.sun.media.sound.SoftTuning.load/getTuning; no audio device",
-  "bridge_sha256": "2e6b60df5eecefb68691f65b2b52617d5d951aa62b9854780a2ae01793bde8ee",
+  "bridge_sha256": "5fbc0785964f5955f44564b3944f0b92c897d72b950d6e9447fdc5c2646478f8",
   "jzz_version": "1.9.6",
   "jzz_js_sha256": "33a333215fb82db776ebca4a3c966fc4e06cc15248238f1bc5e2d141f915d5da",
   "wire_comparisons": {

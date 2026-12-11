@@ -1,4 +1,4 @@
-# KeyTemper Studio 0.2.0
+# KeyTemper Studio 0.2.1
 
 把一首已有 MIDI 乐曲放进自选的 Scala 音阶，试听真实波形，再导出给其他音乐软件。乐曲的时间、调律和发声是三个独立环节。库在 MoonBit 的 JS、Wasm-GC 后端可用；离线网页和 Node 工具使用同一套 MoonBit 算法。无需上传文件，不控制实体设备。
 
@@ -16,6 +16,7 @@
 node KeyTemper-Studio.mjs inspect examples/phrase.mid
 node KeyTemper-Studio.mjs render examples/phrase.mid --scl examples/studio31.scl --kbm examples/studio31.kbm --out my-song.wav
 node KeyTemper-Studio.mjs bend examples/phrase.mid --scl examples/studio31.scl --kbm examples/studio31.kbm --out my-song.mid
+node KeyTemper-Studio.mjs stems examples/phrase.mid --scl examples/studio31.scl --kbm examples/studio31.kbm --out my-parts
 node KeyTemper-Studio.mjs pitch-track my-song.mid --csv
 node KeyTemper-Studio.mjs syx-export --scl examples/equal.scl --out equal.syx
 node KeyTemper-Studio.mjs syx-inspect equal.syx
@@ -23,6 +24,8 @@ node KeyTemper-Studio.mjs --help
 ```
 
 `table`、`divide`、`rotate`、`select`、`anchor` 和 `scala-from-csv` 用于创建与转换调律；`compare` 和 `keyboard` 帮助判断哪些键发生了变化、哪些音高能保留在弯音范围内。MTS 支持输出前的 `syx-range` 与更新已有音色程序的 `syx-delta`。若两份表没有变化，无 SysEx 消息可发，返回 `written:false` 且不创建文件。普通音高表的空键表示不发声，MTS 中的“不改变”沿用接收端原有音高。两者不能混用。导出绝对调律时默认拒绝越界音，可显式 `--skip-outside` 并检查跳过的键号。
+
+如果弯音文件所需的并发通道超过单个 MIDI 接收器的容量，`stems` 会生成同步的多份 MIDI。让每份文件从同一位置开始，并分别路由到独立音源实例或 MIDI 端口。按需开启 `--simplify`，再检查 `manifest.json` 中省略的原曲表情数。具体限制见[实现边界](docs/music-scope.md)。
 
 ## 开发与复验
 
@@ -34,7 +37,7 @@ node KeyTemper-Studio.mjs --help
 | mts | MIDI Tuning Standard 的请求、整表、单键、八度消息与程序状态 |
 | render | 分块复音合成、WAV 读取与输出、单音检测 |
 
-纯库包为 `KeyTemper-0.2.0-moonbit.zip`。运行下列命令可从源码重建，不依赖第三方乐谱。执行 `tools/studio_release.py verify` 时须在含对应提交的本地 Git 工程中运行。完整复验及公开输入的可选准备见 [验收自查](docs/studio-review.md)。源码 ZIP 不包含外部乐谱、编译器、缓存或参考实现。
+纯库包为 `KeyTemper-0.2.1-moonbit.zip`。运行下列命令可从源码重建，不依赖第三方乐谱。执行 `tools/studio_release.py verify` 时须在含对应提交的本地 Git 工程中运行。完整复验及公开输入的可选准备见 [验收自查](docs/studio-review.md)。源码 ZIP 不包含外部乐谱、编译器、缓存或参考实现。
 
 ```sh
 moon test --target js --deny-warn
@@ -44,4 +47,4 @@ python -B tools/check_studio.py
 python -B tools/source_size.py
 ```
 
-[实现界限](docs/music-scope.md) · [SMF](docs/smf.md) · [MTS](docs/mts.md) · [渲染](docs/render.md) · [Scala API](docs/api.md) · [历史选题调查](docs/research.md) · [申报事实底稿](docs/proposal-facts.md) · [第三方许可](docs/studio-licenses.txt)。`v0.1.0-local` 保存旧版及当时的验收记录。此版本尚未报名、上传或公开发布。
+[实现界限](docs/music-scope.md) · [SMF](docs/smf.md) · [MTS](docs/mts.md) · [渲染](docs/render.md) · [Scala API](docs/api.md) · [0.2.1 验收复验](docs/acceptance-0.2.1.md) · [历史选题调查](docs/research.md) · [申报事实底稿](docs/proposal-facts.md) · [第三方许可](docs/studio-licenses.txt)。`v0.1.0-local` 保存旧版及当时的验收记录。此版本尚未报名、上传或公开发布。

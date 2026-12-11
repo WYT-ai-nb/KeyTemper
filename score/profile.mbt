@@ -42,9 +42,7 @@ pub fn profile(
   song : @smf.Song,
   table : Array[Double?],
 ) -> Profile raise ScoreError {
-  guard table.length() == 128 else {
-    raise CannotArrange("expected a complete MIDI keyboard")
-  }
+  check_table(table)
   let p = @smf.performance(song) catch {
     e => raise CannotArrange(e.describe())
   }
@@ -81,15 +79,11 @@ pub fn profile(
     durations[c] += n.end_seconds - n.start_seconds
     match table[k] {
       None => holes[c] += 1
-      Some(f) => {
-        guard f > 0.0 && !f.is_inf() && !f.is_nan() else {
-          raise CannotArrange("invalid pitch at key " + k.to_string())
-        }
+      Some(_) =>
         if n.end_tick > n.start_tick {
           edges.push({ t: n.start_tick, delta: 1, })
           edges.push({ t: n.end_tick, delta: -1, })
         }
-      }
     }
   }
   edges.sort_by(fn(a, b) {

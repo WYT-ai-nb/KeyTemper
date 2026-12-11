@@ -101,6 +101,8 @@ pub fn StreamReader::feed(
     raise InvalidMts("failed stream reader requires reset")
   }
   guard bytes.length() <= 65536 else {
+    // Discarding a rejected chunk would join unrelated halves of a frame.
+    self.failed = true
     raise InvalidMts("feed fragments of at most 64 KiB")
   }
   let events = []

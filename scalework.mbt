@@ -65,7 +65,11 @@ pub fn rotate_mode(
       }
     }
   })
-  { description: name, cents: notes, }
+  // Translation can round two adjacent degrees to the same binary64 value.
+  // A collapsed mode cannot be rotated back or used in degree selection.
+  let rotated : Scale = { description: name, cents: notes, }
+  let _ = scale_ascending(rotated)
+  rotated
 }
 
 ///|

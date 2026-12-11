@@ -47,3 +47,7 @@ python -B tools/check_render_host.py --fetch
 ## 普通 MIDI 交给独立软音源后是否仍是目标音高
 
 运行 `python -B tools/check_bend_host.py`。该脚本需要本机已有 Java 8 Nashorn 和可用的 GM 音色库，可通过 `--jjs`、`--soundbank`、`--cli` 指定路径。Studio 将三个持续音分别按十二平均律和 31 平均律转成普通弯音 MIDI。Java MidiSystem 打开两个成品文件，将其中的 RPN、弯音、音符等事件交给 Gervill 离线发声。对陶笛音色的三个稳定窗口独立测频，键 70 实测升 16.1973 音分（预期 16.1290），键 71 降 6.4925 音分（预期 6.4516），参考键保持不变。初选的方波音色自身相对 A4 的偏差超过 8 音分门限，同一门限下陶笛通过。结果说明这一音色能够重放目标变化，不能据此推断所有 GM 采样音色精确。测频脚本和[结果](../evidence/bend-host.json)可分发，系统音色库、该音源生成的波形和 Java 程序本体均不随工程交付。
+
+## 输出报告与静音
+
+\`render.wav_with_stats\` 在生成同一份波形时统计发声情况。CLI 与网页报告中的 \`contributing_notes\` 与 \`audible_notes\` 均为曾产生至少一个可量化单声部样本的音符数。最终 PCM 是否包含非零样本由 \`nonzero_samples\` 和 \`has_signal\` 单独给出。声部相消、音量归零或音符全部超过 Nyquist 时，最后的波形可以是静音。超出带宽、复音上限导致的抢音和削波以数字列出。该统计衡量数字信号，无法判断具体播放环境的听感。

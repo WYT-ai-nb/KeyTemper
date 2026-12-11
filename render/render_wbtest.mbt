@@ -104,7 +104,12 @@ test "release while attacking starts at actual gate level" {
     velocity: 1.0,
     order: 0,
   }
-  let v : Voice = { target: t, release_level: gate_gain(a, 5), phase: 0.0, }
+  let v : Voice = {
+    target: t,
+    release_level: gate_gain(a, 5),
+    emitted: false,
+    phase: 0.0,
+  }
   assert_eq(voice_level(v, a, 10), 0.0)
   assert_eq(voice_level(v, a, 14), 0.2)
   assert_eq(voice_level(v, a, 15), 0.25)

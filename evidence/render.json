@@ -1,6 +1,6 @@
 {
   "result": "pass",
-  "bridge_sha256": "a43223cadf761c76a71b7e16c026ee38df6d2bc2ae2150d65252f0ccc2aad063",
+  "bridge_sha256": "d15cf7d65b5d3e425b59bd5afbac0614e914b6d2c64e42bbef50bf060f8183b2",
   "independent_tools": [
     "Python wave/struct and crossing interpolation",
     "algorithmic extensible stereo WAVE with odd padded JUNK",

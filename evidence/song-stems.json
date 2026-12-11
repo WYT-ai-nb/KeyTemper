@@ -1,0 +1,89 @@
+{
+  "result": "pass",
+  "cli_sha256": "4e74214354d1341a302b6b2c70e423b9b1b0e87990d5512c1af862fbcddf7cd4",
+  "source_sha256": "b40fa34940cef2a8ac30d5f6a3dc4a81b0166cec94f68885e0ec13b39e8edc5a",
+  "decoder": "Mido 1.3.3",
+  "source_duration_seconds": 361.264781875,
+  "ppqn": 96,
+  "tempo_and_meter_events": 432,
+  "midi_files": 14,
+  "tuned_notes": 4068,
+  "unchanged_drum_notes": 888,
+  "excluded_zero_duration_notes": 0,
+  "max_quantization_error_cents": 0.011813256048394326,
+  "without_simplify": "KeyTemper: input channel 1: tick 0: embedded SysEx can change device/tuning state; enable simplify to explicitly reduce to note-level playback",
+  "single_receiver": "KeyTemper: tick 3697: incompatible simultaneous notes exhaust 15 channels",
+  "scope": "Matches effective note times, velocities and target pitch with original unsupported expression explicitly simplified. Drum channel events compared exactly.",
+  "exports": [
+    {
+      "file": "ch01.mid",
+      "notes": 1732,
+      "sha256": "6ca0dea71618b4c10511698d403d809f5a8d4ad455ada5837b4dc8cbb3b46898"
+    },
+    {
+      "file": "ch01-02.mid",
+      "notes": 16,
+      "sha256": "e0c784e2dff6ae0f7f803544bdd5074871a4facc51c191ec4631550e273aae99"
+    },
+    {
+      "file": "ch02.mid",
+      "notes": 411,
+      "sha256": "e1e39654bbe6a9a6ba6cb3497e488c7ef5078e5b952566b89d1823025871f9ed"
+    },
+    {
+      "file": "ch03.mid",
+      "notes": 505,
+      "sha256": "ec444f30ab14aca8c50831d1d1e43b3c468d0c2619f5b9a0d2f8a6894cbd236f"
+    },
+    {
+      "file": "ch04.mid",
+      "notes": 325,
+      "sha256": "7be4321e98f28ef93e1578f80e0b6d7bcba9f636ec8a1e70bfb4d76130337359"
+    },
+    {
+      "file": "ch05.mid",
+      "notes": 241,
+      "sha256": "76c54117ce0f309a58393fd342faa5bca39b6c060696259f4276bfca47775e58"
+    },
+    {
+      "file": "ch06.mid",
+      "notes": 34,
+      "sha256": "3777ce531ea1aadab6269a2738b727d8e26952dca1c5803c2e057558abf1ef20"
+    },
+    {
+      "file": "ch07.mid",
+      "notes": 39,
+      "sha256": "931ec39b49ddf90c938aa1cf49add13db877897490e1088164aa4284980a8b86"
+    },
+    {
+      "file": "ch08.mid",
+      "notes": 105,
+      "sha256": "20168a6caeb1955ae9256a5f8d95e8d64ca450aeeba9ba29c2d23b044e742c66"
+    },
+    {
+      "file": "ch09.mid",
+      "notes": 12,
+      "sha256": "164935f3eefc86e1cb77b5ac8026429499daee327da7cb5822aba9c6a0c0c022"
+    },
+    {
+      "file": "ch10.mid",
+      "notes": 888,
+      "sha256": "84d24cf697a97673350ab70b10cf5af686c21d680354f76fa0f4c5ae7e985074"
+    },
+    {
+      "file": "ch11.mid",
+      "notes": 164,
+      "sha256": "4ab4214260ea24717814b411bb0c76251cf28154f552315df89fc30e42bf2eba"
+    },
+    {
+      "file": "ch12.mid",
+      "notes": 232,
+      "sha256": "d048e3c1e11a6a6b28edaa062d9123a17afa13aaff4b0a0d3e03ba42124889d2"
+    },
+    {
+      "file": "ch13.mid",
+      "notes": 252,
+      "sha256": "cadddaf14acc13cd669de6208084f8b91ae82d7e84980053beb42c7d02ec23da"
+    }
+  ]
+}

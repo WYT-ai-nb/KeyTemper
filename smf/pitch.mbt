@@ -106,7 +106,7 @@ pub fn pitch_track(
   }
   let p = performance(song)
   let a = automation(song)
-  let clock = tempo_map(song)
+  let clock = p.tempo
   // Keep only pitch changes. A sustained chord during a long volume sweep
   // should not generate one independent calculation per note per CC.
   let pitch_rows : Array[ReadOnlyArray[Expression]] = Array::makei(16, ch => {

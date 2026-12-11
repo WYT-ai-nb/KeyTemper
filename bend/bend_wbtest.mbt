@@ -55,3 +55,29 @@ test "absolute bend errors respect half a wheel step" {
     assert_true((1200.0 * @math.log2(f / hz)).abs() <= 0.0123)
   }
 }
+
+///|
+test "unplayed invalid key cannot pass allocation but an omitted key can" {
+  let t = Array::make(128, Some(440.0))
+  t[1] = Some(-4.0)
+  let selected = [evt(0, 10, 69)]
+  assert_true(
+    try {
+      ignore(allocate(selected, t, 2))
+      false
+    } catch {
+      _ => true
+    },
+  )
+  assert_true(
+    try {
+      ignore(capabilities(t, 2))
+      false
+    } catch {
+      _ => true
+    },
+  )
+  t[1] = None
+  assert_eq(allocate(selected, t, 2).assignments.length(), 1)
+  assert_eq(capabilities(t, 2).mapped, 127)
+}

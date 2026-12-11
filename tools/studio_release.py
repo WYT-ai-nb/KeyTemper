@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'artifacts'
 WORK = ROOT / '.work'
 REPORT = 'evidence/studio-release.json'
-VERSION = '0.2.0'
+VERSION = '0.2.1'
 PREFIX = 'KeyTemper-' + VERSION
 LIB = PREFIX + '-moonbit.zip'
 SOURCE = PREFIX + '-source.zip'
@@ -32,8 +32,25 @@ CONSUMER = r'''test "use every package from the distribution" {
   assert_eq(@smf.equal_tempered_hz().length(), 128)
   assert_eq(@mts.pitch_from_hz(440.0).hz(), 440.0)
   assert_eq(@bend.quantize(440.0, 2).base, 69)
-  assert_true(@score.defaults().bend_span > 0)
-  assert_true(@render.defaults().sample_rate > 0)
+  let song : @smf.Song = {
+    format: 0,
+    ppqn: 96,
+    tracks: [[
+      { tick: 0, message: Channel(0x90, 69, 90), },
+      { tick: 96, message: Channel(0x80, 69, 0), },
+      { tick: 96, message: Meta(0x2f, b""), },
+    ]],
+  }
+  let stems = @score.retune_stems(song, hz)
+  assert_eq(stems.length(), 1)
+  let converted = @smf.parse(@smf.encode(stems[0].arrangement.song))
+  assert_eq(@smf.performance(converted).notes[0].end_tick, 96)
+  let notes : Array[@render.Note] = [
+    { key: 69, velocity: 90, start_seconds: 0.0, end_seconds: 0.5, pan: 0.0, }
+  ]
+  let (wav, stats) = @render.wav_with_stats(hz, notes, @render.defaults())
+  assert_true(stats.nonzero_samples > 0)
+  assert_eq(@render.open_pcm(wav).frames, stats.frames)
 }
 '''
 
@@ -178,12 +195,14 @@ def verify(audio_dir):
             'studio-browser.json': {'html_sha256': PRODUCTS[2], 'cli_sha256': PRODUCTS[3]},
             'studio-cli.json': {'studio_cli_sha256': PRODUCTS[3]},
             'bend-host.json': {'cli_sha256': PRODUCTS[3]},
+            'song-stems.json': {'cli_sha256': PRODUCTS[3]},
+            'midi-boundary.json': {'cli_sha256': PRODUCTS[3]},
         }
         for file, fields in bindings.items():
             evidence = json_file(src / 'evidence' / file)
             for field, name in fields.items():
                 check(evidence[field] == sha(product_bytes[name]), file + ' stale for ' + name)
-        for name in ('check_cli.py', 'check_decimal.py', 'check_studio.py'):
+        for name in ('check_cli.py', 'check_decimal.py', 'check_studio.py', 'check_midi_boundary.py'):
             run(src, python, '-B', 'tools/' + name)
 
         run(src, 'moon', 'package')
@@ -227,7 +246,7 @@ def verify(audio_dir):
                       artifacts=artifact_hashes, audio={n: sha(b) for n, b in sorted(audio.items())},
                       evidence_bindings=bindings, package_files=sorted(expected), interfaces=sorted(interfaces),
                       production_size={k: size[k] for k in ('production_sloc', 'per_language',
-                      'also_excluding_punctuation_only')}, downstream_targets=['js', 'wasm-gc'], commands=records)
+                      'also_excluding_punctuation_only','per_component')}, downstream_targets=['js', 'wasm-gc'], commands=records)
         write(OUT / LIB, product_bytes[LIB])
         for name, data in audio.items():
             write(OUT / name, data)

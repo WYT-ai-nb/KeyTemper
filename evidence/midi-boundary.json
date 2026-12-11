@@ -1,0 +1,20 @@
+{
+  "result": "pass",
+  "limit_bytes": 16777216,
+  "cli_sha256": "4e74214354d1341a302b6b2c70e423b9b1b0e87990d5512c1af862fbcddf7cd4",
+  "valid_cases": {
+    "625000": {
+      "sha256": "608357a292721ed34b35363cff4929ddc764ac326e1146166072c410a7fd791b",
+      "duration_seconds": 1.125
+    },
+    "750000": {
+      "sha256": "b4005a34f23f5b7a3539c495947068658c992f1bd6f811b095de5d88b654f72d",
+      "duration_seconds": 1.25
+    }
+  },
+  "rejected_cases": {
+    "truncated": 16777215,
+    "exceeds_limit": 16777217
+  },
+  "limits": "Tests full-file parsing and output failure. No memory bound or streaming is claimed for SMF."
+}

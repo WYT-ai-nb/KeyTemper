@@ -101,24 +101,31 @@ pub(all) struct Capability {
 }
 
 ///|
+fn check_frequency_table(hz : Array[Double?]) -> Unit raise BendError {
+  guard hz.length() == 128 else {
+    raise BadPitch("expected 128 tuning entries")
+  }
+  for k, entry in hz {
+    if entry is Some(f) && (f <= 0.0 || f.is_inf() || f.is_nan()) {
+      raise BadPitch("invalid frequency at note " + k.to_string())
+    }
+  }
+}
+
+///|
 pub fn capabilities(
   hz : Array[Double?],
   span : Int32,
   fixed_keys~ : Bool = false,
 ) -> Capability raise BendError {
   span_check(span)
-  guard hz.length() == 128 else {
-    raise BadPitch("expected 128 tuning entries")
-  }
+  check_frequency_table(hz)
   let outside = []
   let mut mapped = 0
   let mut center = 0
   let mut largest = 0.0
   for k in 0..<128 {
     if hz[k] is Some(f) {
-      guard f > 0.0 && !f.is_inf() && !f.is_nan() else {
-        raise BadPitch("invalid frequency at note " + k.to_string())
-      }
       mapped += 1
       let p = Some(
         if fixed_keys {

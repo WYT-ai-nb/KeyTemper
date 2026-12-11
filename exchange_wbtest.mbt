@@ -67,3 +67,33 @@ test "holes and invalid table inputs are not invented" {
   empty[70] = Some(440.0)
   assert_eq(table_to_scala(empty, "ties").anchor, 68)
 }
+
+///|
+test "reject controls before producing a scale that cannot be read back" {
+  for text in ["a\u0001b", "a\u001fb", "a\u007fb", "a\rb", "a\nb", "\t!hidden"] {
+    let rejected = try {
+      ignore(divide_period(12, 2.0, text))
+      false
+    } catch {
+      _ => true
+    }
+    assert_true(rejected)
+  }
+  for title in ["", "two\twords", "scala!"] {
+    let scale = divide_period(12, 2.0, title)
+    assert_eq(parse_scl(write_scl(scale)).description, title)
+  }
+}
+
+///|
+test "mode rotation must not silently merge distinct degrees" {
+  let scale = parse_scl("tiny\n3\n1.0e-16\n2.0e-16\n1200.0")
+  assert_eq(rotate_mode(scale, 0, "base").cents[0], 1.0e-16)
+  let rejected = try {
+    ignore(rotate_mode(scale, 1, "lost precision"))
+    false
+  } catch {
+    _ => true
+  }
+  assert_true(rejected)
+}

@@ -83,6 +83,8 @@ pub fn Receiver::seed(
   hz : Array[Double?],
 ) -> Unit raise MtsError {
   validate_address(a)
+  // A seed must leave future dump replies with an encodable program label.
+  let _ = encode_name(name)
   guard hz.length() == 128 else {
     raise InvalidMts("seed requires 128 pitches")
   }
@@ -295,6 +297,11 @@ pub fn Receiver::reply(
   let _ = encode(request)
   guard request.command is Request(a) else {
     raise InvalidMts("a tuning dump request is required")
+  }
+  // An unfiltered listener may act for an explicitly chosen device. A
+  // receiver bound to a device cannot reply on behalf of another one.
+  if self.device is Some(d) && d != source_device {
+    return None
   }
   if request.device != 127 && request.device != source_device {
     return None

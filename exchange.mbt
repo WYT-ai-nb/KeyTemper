@@ -18,14 +18,15 @@ fn exchange_line(out : StringBuilder, s : String) -> Unit {
 
 ///|
 fn exchange_title(s : String) -> Unit raise ExchangeError {
-  guard !s.contains_char('\n') &&
-    !s.contains_char('\r') &&
-    !s.contains_char('\u0000') &&
-    !s.trim().has_prefix("!") &&
-    s.length() <= 4096 else {
+  guard s.length() <= 4096 && !s.trim(chars=" \t").has_prefix("!") else {
     raise BadExchange(
       "description must be one non-comment text line up to 4096 characters",
     )
+  }
+  for i in 0..<s.length() {
+    guard kt_line_unit(s[i].to_int()) else {
+      raise BadExchange("description contains a control character")
+    }
   }
 }
 

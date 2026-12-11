@@ -1,9 +1,9 @@
 {
   "status": "pass",
-  "html_sha256": "06d9615765562a19903255624e1942c6fb81883b06f3e64e95580ddf4d605ec1",
-  "cli_sha256": "be6f105b6566518f7682b2ddd3e94c9b0ece809ca34de29b9d2baa5176890275",
+  "html_sha256": "1c7fc873354f7e73427ee3f3c70a8cbbcab515e9c2be5faa9880dc72d76c0049",
+  "cli_sha256": "4e74214354d1341a302b6b2c70e423b9b1b0e87990d5512c1af862fbcddf7cd4",
   "platform": "Windows",
-  "node": "v24.22.3",
+  "node": "v24.24.0",
   "playwright": "1.60.0",
   "protocol": "relocated file:// HTML, offline context; distinct real CLI process; browser downloads verified byte-for-byte",
   "inputs": {
@@ -55,6 +55,7 @@
   "edge_version": "158.0.4370.61",
   "initial_inspect_matches_cli": true,
   "cancel_running_render_on_preset_switch": true,
+  "silent_wav_identified": true,
   "rejected_and_recovered": [
     "binary SCL",
     "truncated SMF",

@@ -37,6 +37,8 @@ pub(all) struct Config {
 pub(all) struct Stats {
   total_notes : Int32
   sounding_notes : Int32
+  contributing_notes : Int32
+  nonzero_samples : Int32
   unmapped_notes : Int32
   out_of_band_notes : Int32
   zero_length_notes : Int32

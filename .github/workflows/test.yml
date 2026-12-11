@@ -28,4 +28,5 @@ jobs:
           python -B tools/check_cli.py
           python -B tools/check_decimal.py
           python -B tools/check_studio.py
+          python -B tools/check_midi_boundary.py
           moon package

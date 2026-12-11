@@ -112,6 +112,7 @@ pub struct Note {
 }
 
 pub struct Performance {
+  tempo : TempoMap
   notes : Array[Note]
   duration_seconds : Double
   end_tick : Int32

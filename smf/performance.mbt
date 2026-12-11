@@ -16,6 +16,7 @@ pub struct Note {
 
 ///|
 pub struct Performance {
+  tempo : TempoMap
   notes : Array[Note]
   duration_seconds : Double
   end_tick : Int32
@@ -250,6 +251,7 @@ pub fn performance(song : Song) -> Performance raise MidiError {
   }
   {
     notes,
+    tempo: clock,
     end_tick,
     duration_seconds: clock.seconds_unchecked(end_tick),
     unmatched_offs: unmatched,

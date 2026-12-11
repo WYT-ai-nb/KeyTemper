@@ -1,4 +1,4 @@
-KeyTemper Studio 0.2.0 local distribution
+KeyTemper Studio 0.2.1 local distribution
 
 The original KeyTemper source, file-format implementations, host programs, example
 MIDI phrase, mathematical scale and keyboard examples and original performances

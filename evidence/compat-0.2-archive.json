@@ -15,8 +15,8 @@
   "maximum_error_file": "scl/dean_81primes.scl",
   "limits": "Parsing and numeric comparison only; no claim all scales are playable, no coverage of .kbm files from this archive.",
   "tools": {
-    "node": "v24.22.3",
+    "node": "v24.24.0",
     "moon": "moon 0.1.20261021 (a4f8933 2026-10-21)\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg"
   },
-  "parser_sha256": "481dcc8f4ce84bfa884f1f0fd6d09c21c7be5365beb77ee4752f9763d94bc14a"
+  "parser_sha256": "09d7810895c673cbae09ffd2065f37c3dff2c6d839a11a3aeb2c0a3d66594c8d"
 }

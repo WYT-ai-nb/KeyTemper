@@ -17,4 +17,4 @@ let notes = @kt.tuning_table(s, @kt.default_mapping())
 assert_eq(notes[69], Some(440.0))
 ```
 
-MIDI files are bounded to the documented profiles. Synthesized sound is an offline oscillator rendering, not General MIDI sound-bank emulation. The musical project, interface contracts, worked examples, limit tests and comparison evidence are included in the complete source ZIP. Local package namespace; not published to Mooncakes. MIT.
+MIDI files are bounded to the documented profiles. The score package can partition an arrangement into synchronized MIDI files for independent receivers when a single receiver runs out of compatible channels. Synthesized sound is an offline oscillator rendering, not General MIDI sound-bank emulation. The musical project, interface contracts, worked examples, limit tests and comparison evidence are included in the complete source ZIP. Local package namespace; not published to Mooncakes. MIT.

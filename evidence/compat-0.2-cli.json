@@ -1,7 +1,7 @@
 {
   "status": "pass",
-  "node": "v24.22.3",
-  "standalone_sha256": "54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f",
+  "node": "v24.24.0",
+  "standalone_sha256": "c8988a27e0179cb84a490c3ca4c332cca46690d60749203127ca90921c9cbb06",
   "error_cases": 11,
   "keys_checked_per_format": 128,
   "checks": [

@@ -56,3 +56,7 @@ node tools/check_mts_oracle.mjs --jjs <Java8-jjs> --report .work/mts/result.json
 ```
 
 带 `--public true` 时，还需 README 记载的两个固定 Surge 工厂样本和根包 JS bridge。Nashorn 的测试依赖 Java 8 JRE 自带的 jjs，仅为这条独立验证路径所需。下载独立预期后本路径可离线复跑。
+
+## 多设备数据与错误恢复
+
+同一个库号和程序号同时写给多个具体目标时，\`syx-read\` 要求 \`--device\`。\`syx-inspect\` 在 \`ambiguousPrograms\` 中报告冲突，各设备的状态不合并。广播和同一设备的消息仍按发生顺序处理。过滤到特定设备的接收器只以相应设备号响应请求。过大的输入使分片读取器进入失败状态，调用 \`reset\` 后才能重新接收完整输入。过长程序名在写入前拒绝，既有程序保持原样。

@@ -1,9 +1,9 @@
 {
-  "html_sha256": "2152b57b91ff6aec85cbbb77ad3a94ff11082cf7fd43c730b96e7210b54a20cc",
-  "cli_sha256": "54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f",
+  "html_sha256": "300ecbf4486fbb61be515fc848d4cf17e1fee45bf8397ccaafe5a87ae3b779b7",
+  "cli_sha256": "c8988a27e0179cb84a490c3ca4c332cca46690d60749203127ca90921c9cbb06",
   "playwright": "1.60.0",
   "platform": "Windows",
-  "node": "v24.22.3",
+  "node": "v24.24.0",
   "mode": "relocated file:// HTML, offline browser context, no server; real downloads and DOM; real Web Audio API instrumented at oscillator start",
   "hearing": "No human listening or physical speaker measurement was performed. OscillatorNode.start and its requested waveform/frequency were observed.",
   "browser_user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
@@ -20,7 +20,7 @@
     "keyboard": "white-keys.kbm",
     "keyboard_sha256": "77b3321399434993836e2872fda5dc1de67c0ff37e1645ce649a89f33a951bb6",
     "mapped": 91,
-    "csv_sha256": "754d98d049d97e2ffb86dd53dfffde5efc17f3b595e2fc607ce9f12ae796baa2",
+    "csv_sha256": "cc421353e7ee7b262615fb4284064ddaf97404fbcb6da23c73389c2fc597688b",
     "ui_rows_and_cli_json_matched": 128,
     "csv_bytes_and_json_values_match_cli": true
   },
@@ -30,7 +30,7 @@
     "keyboard": null,
     "keyboard_sha256": null,
     "mapped": 128,
-    "csv_sha256": "cc81af3d9f77a26c6142c223a2605d09d9494d9f03f9139fe443d62b637e2da3",
+    "csv_sha256": "5636a82ceec79def3ce14ba4dbd0380773bd89294bdb2428d8ea01d3d7857bd5",
     "ui_rows_and_cli_json_matched": 128,
     "csv_bytes_and_json_values_match_cli": true
   },
@@ -40,7 +40,7 @@
     "keyboard": "range-gaps.kbm",
     "keyboard_sha256": "ed42ddb2b2c103f0218bb52e227776478abf9bb24bf2357fbf86b4adfd38ed0f",
     "mapped": 12,
-    "csv_sha256": "d152566e06117304d3c48ff2a2b0acb77ee52644beb7496367f0db73d840384e",
+    "csv_sha256": "a350e0cf24d4052c696e8fad8d7df800705b37a436525c7bdfbf3b4bbac1821d",
     "ui_rows_and_cli_json_matched": 128,
     "csv_bytes_and_json_values_match_cli": true
   },
@@ -69,7 +69,7 @@
     "keyboard": null,
     "keyboard_sha256": null,
     "mapped": 128,
-    "csv_sha256": "4bc2053f4e3e42e7589d195d80baebaae1e2c2bf26a4633df8cffefc0ae66dc4",
+    "csv_sha256": "fa6ae655fb40d088f4e0912b0b2aa33bfdb8b6c6265a7841e1163763789c857d",
     "ui_rows_and_cli_json_matched": 128,
     "csv_bytes_and_json_values_match_cli": true
   },
@@ -88,7 +88,7 @@
       "keyboard": "factory.kbm",
       "keyboard_sha256": "4b5bf36b3982f53b42f57ef4249ec839ac5e962d4373a2723e34f53d2c45eeda",
       "mapped": 128,
-      "csv_sha256": "bb63b6cec488e6e51ef940e9535fab93ca284becee611933524b6e3462a8d5a2",
+      "csv_sha256": "cea2b2d72912e015133bfc3f5f705742a19e2ca4da64da63a49a148e24286ae7",
       "ui_rows_and_cli_json_matched": 128,
       "csv_bytes_and_json_values_match_cli": true
     },
@@ -98,7 +98,7 @@
       "keyboard": "31edo_meantone.kbm",
       "keyboard_sha256": "a0042084e47b5b7c988e481bcee9966297e61080659f94ba1d56e9e44c350475",
       "mapped": 128,
-      "csv_sha256": "4eef2a9ee748d55e7afa89245adb29bd4923033099c72770997bcb144359f736",
+      "csv_sha256": "b7925003473f988794182007bf7861b10626e718a9d793af7d28d3634f2cdbae",
       "ui_rows_and_cli_json_matched": 128,
       "csv_bytes_and_json_values_match_cli": true
     }
