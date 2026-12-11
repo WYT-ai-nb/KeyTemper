@@ -1,0 +1,13 @@
+KeyTemper 0.1.0 offline distribution
+Original application, demo scales/maps, CLI, tests and browser host: project MIT license.
+The generated JavaScript contains MoonBit core and embedded compiler support.
+MoonBit core from toolchain 0.10.17+093cb8f9c: https://github.com/moonbitlang/core
+Copyright 2025/2026 International Digital Economy Academy. Core copyright and third-party attributions,
+including the math code and Sun Microsystems notices, are preserved in full in the accompanying
+MoonBit-core-Apache-2.0.txt and MoonBit-core-NOTICE.txt.
+Compiler-emitted portions use the MIT option in the MoonBit compiler's embedded-code exception.
+Copyright (C) 2024 International Digital Economy Academy. The full compiler license, exception and
+embedded MIT permission are included. License text fixed at
+https://github.com/moonbitlang/moonbit-compiler/blob/d4ada10d212b5376f7f8bf49cd2fbaa275a395df/LICENSE.TXT
+The independent Surge C++ library, external tuning collections, Zig, Python, Node and browser
+binaries are not redistributed. No external music or recorded sound is bundled.

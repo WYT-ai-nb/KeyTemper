@@ -1,0 +1,28 @@
+name: local-equivalent-checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Install the recorded MoonBit version
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/moon-install.sh"
+          bash "$RUNNER_TEMP/moon-install.sh" '0.10.17+093cb8f9c'
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Build and verify
+        run: |
+          moon fmt --check
+          moon check --target js --deny-warn
+          moon check --target wasm-gc --deny-warn
+          moon test --target js --deny-warn
+          moon test --target wasm-gc --deny-warn
+          python -B tools/build.py
+          python -B tools/check_cli.py
+          python -B tools/check_decimal.py
