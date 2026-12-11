@@ -1,0 +1,7 @@
+.work/
+_build/
+target/
+.mooncakes/
+artifacts/
+__pycache__/
+*.pyc
