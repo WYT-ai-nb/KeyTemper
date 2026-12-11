@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/keytemper"
+
+// Values
+pub fn default_mapping() -> KeyboardMap
+
+pub fn parse_kbm(String) -> KeyboardMap raise ParseError
+
+pub fn parse_scl(String) -> Scale raise ParseError
+
+pub fn tuning_table(Scale, KeyboardMap) -> Array[Double?] raise TuningError
+
+// Errors
+pub(all) suberror ParseError {
+  Invalid(Int32, String)
+}
+pub fn ParseError::describe(Self) -> String
+
+pub(all) suberror TuningError {
+  UnusableTuning(String)
+}
+pub fn TuningError::describe(Self) -> String
+
+// Types and methods
+pub struct KeyboardMap {
+  size : Int32
+  first_midi : Int32
+  last_midi : Int32
+  middle_midi : Int32
+  reference_midi : Int32
+  reference_hz : Double
+  formal_octave : Int32
+  mapping : ReadOnlyArray[Int32?]
+}
+
+pub struct Scale {
+  description : String
+  cents : ReadOnlyArray[Double]
+}
+
+// Type aliases
+
+// Traits
