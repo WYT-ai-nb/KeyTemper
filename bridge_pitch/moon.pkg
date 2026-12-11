@@ -1,0 +1,12 @@
+import {
+  "local/keytemper" @kt,
+  "local/keytemper/smf",
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "+js"
+
+options(
+  link: { "js": { "format": "esm" } },
+)

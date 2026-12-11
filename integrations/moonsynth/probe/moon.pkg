@@ -1,0 +1,4 @@
+import { "keytemper/moonsynth_adapter" @adapter, "local/keytemper" @kt, "local/keytemper/render" @audio }
+pkgtype(kind: "foreign_library")
+supported_targets = "+js"
+options(link: { "js": { "format": "esm" } })

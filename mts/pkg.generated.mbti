@@ -1,0 +1,194 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/keytemper/mts"
+
+// Values
+pub fn bulk_from_hz(Int32, Address, String, Array[Double?]) -> Frame raise MtsError
+
+pub fn change_frames(Int32, Address, Array[NoteChange], Bool, Int32) -> Array[Frame] raise MtsError
+
+pub fn changed_keys(Array[Pitch?], Array[Pitch?]) -> Array[NoteChange] raise MtsError
+
+pub fn decode(Bytes, policy? : ChecksumPolicy) -> Frame raise MtsError
+
+pub fn decode_stream(Bytes, policy? : ChecksumPolicy) -> Array[Frame] raise MtsError
+
+pub fn encode(Frame) -> Bytes raise MtsError
+
+pub fn encode_stream(Array[Frame]) -> Bytes raise MtsError
+
+pub fn equal_temperament() -> Array[Pitch?]
+
+pub fn fit_octave(Array[Double?], Precision, Double) -> Octave raise MtsError
+
+pub fn from_hex(String) -> Bytes raise MtsError
+
+pub fn make_octave(Array[Double], Precision) -> Octave raise MtsError
+
+pub fn pitch_from_hz(Double) -> Pitch raise MtsError
+
+pub fn pitch_from_units(Int32) -> Pitch raise MtsError
+
+pub fn plan_transfer(Array[Double?], Array[Double?], Int32, Address, String, TransferMode, Int32, Bool) -> Transfer raise MtsError
+
+pub fn preflight(Array[Double?]) -> Preflight raise MtsError
+
+pub fn project_table(Array[Double?], Bool) -> Projection raise MtsError
+
+pub fn quantization_report(Array[Double?]) -> Quantization raise MtsError
+
+pub fn quantize_table(Array[Double?]) -> Array[Pitch?] raise MtsError
+
+pub fn receiver(Int32?) -> Receiver raise MtsError
+
+pub fn schedule_din(Array[Frame], Int32) -> Array[Transmission] raise MtsError
+
+pub fn stream_reader(policy? : ChecksumPolicy) -> StreamReader
+
+pub fn to_hex(Bytes) -> String
+
+// Errors
+pub(all) suberror MtsError {
+  InvalidMts(String)
+  InvalidFrame(Int32, String)
+}
+
+// Types and methods
+pub(all) struct Address {
+  bank : Int32?
+  program : Int32
+}
+
+pub(all) enum ChecksumPolicy {
+  Strict
+  AllowLegacy01
+}
+
+pub(all) enum Command {
+  Request(Address)
+  KeyDump(Address, String, Array[Pitch?])
+  Changes(Address, Array[NoteChange])
+  OctaveDump(Address, String, Octave)
+  ChannelOffsets(Int32, Octave)
+}
+
+pub(all) struct Frame {
+  device : Int32
+  realtime : Bool
+  command : Command
+}
+
+pub(all) enum IssueKind {
+  BelowRange
+  AboveRange
+  NonFiniteOrNonPositive
+}
+
+pub(all) struct NoteChange {
+  key : Int32
+  pitch : Pitch?
+}
+
+pub(all) struct Octave {
+  precision : Precision
+  offsets : Array[Int32]
+}
+pub fn Octave::cents(Self) -> Array[Double] raise MtsError
+
+pub struct Pitch {
+  units : Int32
+}
+pub fn Pitch::cents(Self) -> Double
+pub fn Pitch::hz(Self) -> Double
+
+pub(all) enum Precision {
+  Coarse
+  Fine
+}
+
+pub struct Preflight {
+  mapped : Int32
+  source_holes : Int32
+  encodable : Int32
+  minimum_hz : Double
+  maximum_hz : Double
+  issues : Array[RangeIssue]
+}
+
+pub struct Program {
+  bank : Int32
+  number : Int32
+  name : String
+  cents : Array[Double?]
+}
+pub fn Program::hz(Self) -> Array[Double?]
+
+pub struct Projection {
+  hz : Array[Double?]
+  preserved_holes : Int32
+  skipped_keys : Array[Int32]
+}
+
+pub struct Quantization {
+  mapped : Int32
+  unchanged : Int32
+  worst_key : Int32?
+  max_cents_error : Double
+  rms_cents_error : Double
+}
+
+pub struct RangeIssue {
+  key : Int32
+  kind : IssueKind
+}
+
+pub struct Receiver {
+  // private fields
+}
+pub fn Receiver::apply(Self, Frame) -> Bool raise MtsError
+pub fn Receiver::channel_cents(Self, Int32) -> Array[Double?] raise MtsError
+pub fn Receiver::controller(Self, Int32, Int32, Int32) -> Bool raise MtsError
+pub fn Receiver::program(Self, Address) -> Program? raise MtsError
+pub fn Receiver::programs(Self) -> Array[Address]
+pub fn Receiver::reply(Self, Frame, Int32, Precision?, Double) -> Frame? raise MtsError
+pub fn Receiver::seed(Self, Address, String, Array[Double?]) -> Unit raise MtsError
+pub fn Receiver::select_program(Self, Int32, Address) -> Bool raise MtsError
+
+pub struct StreamReader {
+  // private fields
+}
+pub fn StreamReader::feed(Self, Bytes) -> Array[WireEvent] raise MtsError
+pub fn StreamReader::finish(Self) -> Unit raise MtsError
+pub fn StreamReader::frame_count(Self) -> Int32
+pub fn StreamReader::position(Self) -> Int32
+pub fn StreamReader::reset(Self) -> Unit
+
+pub struct Transfer {
+  frames : Array[Frame]
+  bytes : Int32
+  changed_keys : Int32
+  unchanged_targets : Int32
+  preserved_holes : Int32
+  use_bulk : Bool
+}
+
+pub(all) enum TransferMode {
+  ChangesOnly
+  DumpOnly
+  Shortest
+}
+
+pub struct Transmission {
+  index : Int32
+  begins_us : Int64
+  ends_us : Int64
+  bytes : Bytes
+}
+
+pub(all) enum WireEvent {
+  TuningFrame(Int32, Frame)
+  RealtimeByte(Int32, Int32)
+}
+
+// Type aliases
+
+// Traits

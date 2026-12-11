@@ -1,0 +1,76 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/keytemper/bend"
+
+// Values
+pub fn allocate(Array[Voice], Array[Double?], Int32, channels? : Array[Int32], fixed_keys? : Bool) -> Allocation raise BendError
+
+pub fn capabilities(Array[Double?], Int32, fixed_keys? : Bool) -> Capability raise BendError
+
+pub fn frequency(Int32, Int32, Int32) -> Double raise BendError
+
+pub fn melodic_channels() -> Array[Int32]
+
+pub fn quantize(Double, Int32, fixed_base? : Int32) -> Pitch raise BendError
+
+// Errors
+pub(all) suberror BendError {
+  BadPitch(String)
+  Sequence(Int32, String)
+  Capacity(Int32, Int32)
+}
+pub fn BendError::describe(Self) -> String
+
+// Types and methods
+pub(all) struct Allocation {
+  packets : Array[Packet]
+  assignments : Array[Assignment]
+  silent : Array[Int32]
+  peak_voices : Int32
+  peak_channels : Int32
+  worst_cents : Double
+}
+
+pub(all) struct Assignment {
+  voice_index : Int32
+  channel : Int32
+  pitch : Pitch
+}
+
+pub(all) struct Capability {
+  mapped : Int32
+  center : Int32
+  outside : Array[Int32]
+  worst_cents : Double
+}
+
+pub(all) struct Packet {
+  tick : Int32
+  status : Int32
+  data1 : Int32
+  data2 : Int32
+}
+
+pub(all) struct Pitch {
+  base : Int32
+  wheel : Int32
+  target_hz : Double
+  realized_hz : Double
+  error_cents : Double
+}
+
+pub(all) struct Voice {
+  start_tick : Int32
+  end_tick : Int32
+  input_key : Int32
+  velocity : Int32
+  program : Int32
+  bank_msb : Int32
+  bank_lsb : Int32
+  pan : Int32
+  volume : Int32
+  expression : Int32
+}
+
+// Type aliases
+
+// Traits

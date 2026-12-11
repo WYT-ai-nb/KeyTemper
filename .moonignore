@@ -7,6 +7,12 @@ tools/
 docs/
 examples/
 bridge/
+bridge_score/
+bridge_pitch/
+bridge_render/
+bridge_mts/
+studio/
+integrations/
 README.md
 artifacts/
 licenses/

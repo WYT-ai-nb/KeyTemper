@@ -2,15 +2,40 @@
 package "local/keytemper"
 
 // Values
+pub fn anchor_map(KeyboardMap, Int32, Double) -> KeyboardMap raise ExchangeError
+
+pub fn compare_tables(Array[Double?], Array[Double?], tolerance? : Double) -> Comparison raise ExchangeError
+
 pub fn default_mapping() -> KeyboardMap
+
+pub fn divide_period(Int32, Double, String) -> Scale raise ExchangeError
 
 pub fn parse_kbm(String) -> KeyboardMap raise ParseError
 
 pub fn parse_scl(String) -> Scale raise ParseError
 
+pub fn read_table_csv(String) -> Array[Double?] raise ExchangeError
+
+pub fn rotate_mode(Scale, Int32, String) -> Scale raise ExchangeError
+
+pub fn select_degrees(Scale, Array[Int32], String) -> Scale raise ExchangeError
+
+pub fn table_to_scala(Array[Double?], String, preferred_anchor? : Int32) -> DocumentPair raise ExchangeError
+
 pub fn tuning_table(Scale, KeyboardMap) -> Array[Double?] raise TuningError
 
+pub fn write_kbm(KeyboardMap) -> String raise ExchangeError
+
+pub fn write_scl(Scale) -> String raise ExchangeError
+
+pub fn write_table_csv(Array[Double?]) -> String raise ExchangeError
+
 // Errors
+pub(all) suberror ExchangeError {
+  BadExchange(String)
+}
+pub fn ExchangeError::describe(Self) -> String
+
 pub(all) suberror ParseError {
   Invalid(Int32, String)
 }
@@ -22,6 +47,30 @@ pub(all) suberror TuningError {
 pub fn TuningError::describe(Self) -> String
 
 // Types and methods
+pub(all) struct Comparison {
+  notes : Array[Difference]
+  common : Int32
+  newly_mapped : Int32
+  newly_silent : Int32
+  same : Int32
+  rms_cents : Double?
+  largest_key : Int32?
+}
+
+pub(all) struct Difference {
+  key : Int32
+  before : Double?
+  after : Double?
+  cents : Double?
+}
+
+pub(all) struct DocumentPair {
+  scl : String
+  kbm : String
+  anchor : Int32
+  max_error_cents : Double
+}
+
 pub struct KeyboardMap {
   size : Int32
   first_midi : Int32

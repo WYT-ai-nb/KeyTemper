@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.zip binary
+*.mid binary
+*.wav binary
+*.syx binary

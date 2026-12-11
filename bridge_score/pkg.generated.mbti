@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/keytemper/bridge_score"
+
+// Values
+pub fn anchor_kbm(String, Bool, Int32, Double) -> String
+
+pub fn compare_csv(String, String, Double) -> String
+
+pub fn csv_pair(String, String, Int32) -> String
+
+pub fn degree_subset(String, String, String) -> String
+
+pub fn division(Int32, Double, String) -> String
+
+pub fn excerpt_json(Bytes, String, String, Bool, Double, Double, Int32, String, Bool, Int32) -> String
+
+pub fn keyboard_bends(String, String, Bool, Int32, Bool) -> String
+
+pub fn retune_summary(Bytes, String, String, Bool, Int32, String, Bool, Bool, Int32) -> String
+
+pub fn retuned_midi(Bytes, String, String, Bool, Int32, String, Bool, Bool, Int32) -> Bytes
+
+pub fn rotate(String, Int32, String) -> String
+
+pub fn score_json(Bytes, String, String, Bool) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

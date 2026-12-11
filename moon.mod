@@ -1,11 +1,11 @@
 name = "local/keytemper"
 
-version = "0.1.0"
+version = "0.2.0"
 
 license = "MIT"
 
 readme = "PACKAGE.md"
 
-description = "Map Scala tuning scales and keyboard maps to a checked 128-note MIDI frequency table"
+description = "Tune Scala keyboards, retune MIDI scores, exchange MTS SysEx and render PCM audio"
 
 preferred_target = "js"

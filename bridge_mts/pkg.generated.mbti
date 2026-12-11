@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/keytemper/bridge_mts"
+
+// Values
+pub fn mts_decode(String, Int32, Int32, Int32) -> String
+
+pub fn mts_delta(String, String, String, Int32, Int32, Int32, Int32, Bool) -> String
+
+pub fn mts_encode(String, String, Int32, Int32, Int32, Bool) -> String
+
+pub fn mts_export(String, String, Int32, Int32, Int32, Bool) -> String
+
+pub fn mts_inspect(String, Bool) -> String
+
+pub fn mts_octave(String, Bool, Int32, Int32, Int32, String, Int32, Bool) -> String
+
+pub fn mts_preflight(String) -> String
+
+pub fn mts_request(Int32, Int32, Int32) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

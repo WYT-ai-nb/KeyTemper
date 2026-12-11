@@ -1,0 +1,110 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/keytemper/render"
+
+// Values
+pub fn defaults() -> Config
+
+pub fn open_pcm(Bytes) -> Pcm raise RenderError
+
+pub fn pcm_header(Int32, Int32, Int32) -> Bytes raise RenderError
+
+pub fn prepare(Array[Double?], Array[Note], Config, duration_seconds? : Double) -> Renderer raise RenderError
+
+pub fn wav(Array[Double?], Array[Note], Config, duration_seconds? : Double) -> Bytes raise RenderError
+
+// Errors
+pub(all) suberror RenderError {
+  BadRender(String)
+}
+
+// Types and methods
+pub(all) struct Config {
+  sample_rate : Int32
+  channels : Int32
+  wave : Wave
+  envelope : Envelope
+  gain : Double
+  polyphony : Int32
+}
+
+pub(all) struct Envelope {
+  attack : Double
+  decay : Double
+  sustain : Double
+  release : Double
+}
+
+pub(all) struct Levels {
+  count : Int32
+  minimum : Int32?
+  maximum : Int32?
+  peak_frame : Int32?
+  mean : Double
+  rms : Double
+  peak : Double
+  rail_hits : Int32
+  dc_removed_rms : Double
+}
+
+pub(all) struct Note {
+  key : Int32
+  velocity : Int32
+  start_seconds : Double
+  end_seconds : Double
+  pan : Double
+}
+
+pub struct Pcm {
+  sample_rate : Int32
+  channels : Int32
+  frames : Int32
+  extensible : Bool
+  ancillary_chunks : Int32
+  // private fields
+}
+pub fn Pcm::levels(Self, Int32, Int32, Int32) -> Levels raise RenderError
+pub fn Pcm::sample(Self, Int32, Int32) -> Int32 raise RenderError
+pub fn Pcm::tone(Self, Int32, Int32, Int32, Double, Double) -> Tone raise RenderError
+
+pub struct Renderer {
+  frames : Int32
+  // private fields
+}
+pub fn Renderer::header(Self) -> Bytes raise RenderError
+pub fn Renderer::read_pcm(Self, Int32) -> Bytes raise RenderError
+pub fn Renderer::remaining(Self) -> Int32
+pub fn Renderer::statistics(Self) -> Stats
+
+pub(all) struct Stats {
+  total_notes : Int32
+  sounding_notes : Int32
+  unmapped_notes : Int32
+  out_of_band_notes : Int32
+  zero_length_notes : Int32
+  muted_notes : Int32
+  stolen_voices : Int32
+  peak_voices : Int32
+  clipped_samples : Int32
+  peak : Double
+  frames : Int32
+}
+
+pub(all) struct Tone {
+  status : String
+  hz : Double?
+  periodicity : Double
+  first_used : Int32
+  frames_used : Int32
+  rms_ac : Double
+}
+
+pub(all) enum Wave {
+  Sine
+  Triangle
+  Saw
+  Square
+}
+
+// Type aliases
+
+// Traits

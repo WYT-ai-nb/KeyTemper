@@ -1,0 +1,115 @@
+///|
+extern "js" fn render_failure(message : String) -> Bytes =
+  #| message => { throw new Error(message); }
+
+///|
+fn bad_field(field : String) -> @audio.RenderError {
+  @audio.BadRender("invalid score field " + field)
+}
+
+///|
+fn number(
+  m : Map[String, Json],
+  name : String,
+  fallback : Double?,
+) -> Double raise @audio.RenderError {
+  match m.get(name) {
+    Some(Number(x, ..)) => x
+    None =>
+      match fallback {
+        Some(x) => x
+        None => raise bad_field(name)
+      }
+    _ => raise bad_field(name)
+  }
+}
+
+///|
+fn integer(
+  m : Map[String, Json],
+  name : String,
+  fallback : Double?,
+) -> Int32 raise @audio.RenderError {
+  let f = number(m, name, fallback)
+  guard !f.is_inf() &&
+    !f.is_nan() &&
+    f >= -2147483648.0 &&
+    f <= 2147483647.0 &&
+    f.to_int().to_double() == f else {
+    raise bad_field(name)
+  }
+  f.to_int()
+}
+
+///|
+fn read_score(
+  text : String,
+) -> (Array[@audio.Note], @audio.Config, Double) raise {
+  guard text.length() <= 8 * 1024 * 1024 else {
+    raise @audio.BadRender("score JSON exceeds 8 MiB text limit")
+  }
+  guard @json.parse(text, max_nesting_depth=12, reject_duplicate_keys=true)
+    is Object(o) else {
+    raise @audio.BadRender("score must be an object")
+  }
+  guard o.get("notes") is Some(Array(a)) else { raise bad_field("notes") }
+  guard a.length() <= 200000 else {
+    raise @audio.BadRender("score exceeds note limit")
+  }
+  let notes : Array[@audio.Note] = []
+  for row in a {
+    guard row is Object(fields) else { raise bad_field("note") }
+    notes.push({
+      key: integer(fields, "key", None),
+      velocity: integer(fields, "velocity", None),
+      start_seconds: number(fields, "start_seconds", None),
+      end_seconds: number(fields, "end_seconds", None),
+      pan: number(fields, "pan", Some(0.0)),
+    })
+  }
+  let d = @audio.defaults()
+  let wave : @audio.Wave = match o.get("wave") {
+    None | Some(String("sine")) => Sine
+    Some(String("triangle")) => Triangle
+    Some(String("square")) => Square
+    Some(String("saw")) => Saw
+    _ => raise bad_field("wave")
+  }
+  let config : @audio.Config = {
+    sample_rate: integer(o, "sample_rate", Some(d.sample_rate.to_double())),
+    channels: integer(o, "channels", Some(d.channels.to_double())),
+    polyphony: integer(o, "polyphony", Some(d.polyphony.to_double())),
+    gain: number(o, "gain", Some(d.gain)),
+    wave,
+    envelope: {
+      attack: number(o, "attack", Some(d.envelope.attack)),
+      decay: number(o, "decay", Some(d.envelope.decay)),
+      sustain: number(o, "sustain", Some(d.envelope.sustain)),
+      release: number(o, "release", Some(d.envelope.release)),
+    },
+  }
+  (notes, config, number(o, "duration_seconds", Some(0.0)))
+}
+
+///|
+#export_name("render_wav")
+pub fn render_wav(
+  scl : String,
+  kbm : String,
+  use_map : Bool,
+  score_json : String,
+) -> Bytes {
+  try {
+    let scale = @kt.parse_scl(scl)
+    let map = if use_map { @kt.parse_kbm(kbm) } else { @kt.default_mapping() }
+    let table = @kt.tuning_table(scale, map)
+    let (notes, config, duration_seconds) = read_score(score_json)
+    @audio.wav(table, notes, config, duration_seconds~)
+  } catch {
+    @kt.Invalid(line, s) =>
+      render_failure("Tuning line " + line.to_string() + ": " + s)
+    @kt.UnusableTuning(s) => render_failure(s)
+    @audio.BadRender(s) => render_failure(s)
+    _ => render_failure("malformed or duplicate-key score JSON")
+  }
+}

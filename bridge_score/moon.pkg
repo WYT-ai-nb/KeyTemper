@@ -1,0 +1,15 @@
+import {
+  "local/keytemper" @kt,
+  "moonbitlang/core/string",
+  "local/keytemper/smf",
+  "local/keytemper/score",
+  "local/keytemper/bend",
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "+js"
+
+options(
+  link: { "js": { "format": "esm" } },
+)

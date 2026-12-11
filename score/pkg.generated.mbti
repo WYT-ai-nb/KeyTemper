@@ -1,0 +1,116 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/keytemper/score"
+
+import {
+  "local/keytemper/smf",
+}
+
+// Values
+pub fn defaults() -> Options
+
+pub fn excerpt(@smf.Song, Array[Double?], Excerpt) -> Preview raise ScoreError
+
+pub fn profile(@smf.Song, Array[Double?]) -> Profile raise ScoreError
+
+pub fn retune(@smf.Song, Array[Double?], options? : Options) -> Arrangement raise ScoreError
+
+// Errors
+pub(all) suberror ScoreError {
+  CannotArrange(String)
+}
+pub fn ScoreError::describe(Self) -> String
+
+// Types and methods
+pub(all) struct Arrangement {
+  song : @smf.Song
+  summary : Summary
+}
+
+pub(all) enum DrumMode {
+  Keep
+  Omit
+  Tune
+}
+
+pub(all) struct Excerpt {
+  from_seconds : Double
+  until_seconds : Double
+  channel : Int32?
+  semitones : Int32
+  drums : DrumMode
+  simplify : Bool
+}
+
+pub(all) struct KeyUsage {
+  key : Int32
+  attacks : Int32
+  sounding_seconds : Double
+  depressed_ticks : Int64
+  min_velocity : Int32
+  max_velocity : Int32
+  target_hz : Double?
+}
+
+pub(all) struct Options {
+  bend_span : Int32
+  fixed_key : Bool
+  drums : DrumMode
+  simplify : Bool
+  transpose : Int32
+}
+
+pub(all) struct Part {
+  channel : Int32
+  attacks : Int32
+  silent : Int32
+  low_key : Int32?
+  high_key : Int32?
+  total_sounding_seconds : Double
+}
+
+pub(all) struct Preview {
+  notes : Array[Sound]
+  duration : Double
+  clipped_before : Int32
+  clipped_after : Int32
+  silent : Int32
+  omitted_drums : Int32
+  simplified_messages : Int32
+}
+
+pub(all) struct Profile {
+  keys : Array[KeyUsage]
+  channels : Array[Part]
+  max_polyphony : Int32
+  duration : Double
+  unmatched_releases : Int32
+  unterminated_notes : Int32
+}
+
+pub(all) struct Sound {
+  key : Int32
+  velocity : Int32
+  pan : Double
+  start_seconds : Double
+  end_seconds : Double
+  original_channel : Int32
+  original_track : Int32
+  original_key : Int32
+}
+
+pub(all) struct Summary {
+  input_notes : Int32
+  sent_notes : Int32
+  drum_notes : Int32
+  silent_notes : Int32
+  zero_duration_notes : Int32
+  peak_voices : Int32
+  peak_channels : Int32
+  removed_messages : Int32
+  cents_error : Double
+  seconds : Double
+}
+
+// Type aliases
+
+// Traits

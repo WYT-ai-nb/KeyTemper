@@ -1,0 +1,170 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "local/keytemper/smf"
+
+// Values
+pub fn automation(Song) -> Automation raise MidiError
+
+pub fn bar_map(Song) -> BarMap raise MidiError
+
+pub fn encode(Song, running_status? : Bool) -> Bytes raise MidiError
+
+pub fn equal_tempered_hz() -> Array[Double?]
+
+pub fn merged_events(Song) -> Array[Moment] raise MidiError
+
+pub fn parse(Bytes) -> Song raise MidiError
+
+pub fn performance(Song) -> Performance raise MidiError
+
+pub fn pitch_track(Song, Array[Double?], include_drums? : Bool, max_segments? : Int32) -> PitchTrack raise MidiError
+
+pub fn tempo_map(Song) -> TempoMap raise MidiError
+
+pub fn validate(Song) -> Unit raise MidiError
+
+// Errors
+pub(all) suberror MidiError {
+  InvalidMidi(Int32, String)
+}
+pub fn MidiError::describe(Self) -> String
+
+// Types and methods
+pub struct Automation {
+  channels : ReadOnlyArray[ReadOnlyArray[Expression]]
+  unhandled_data_changes : Int32
+}
+pub fn Automation::at(Self, Int32, Int32) -> Expression raise MidiError
+pub fn Automation::spans(Self, Int32, Int32, Int32) -> Array[ExpressionSpan] raise MidiError
+
+pub struct BarMap {
+  ppqn : Int32
+  points : ReadOnlyArray[MeterPoint]
+}
+pub fn BarMap::first_tick(Self, Int64, Int32) -> Int32?
+pub fn BarMap::position(Self, Int32) -> BarPosition raise MidiError
+
+pub struct BarPosition {
+  bar : Int64
+  beat : Int32
+  fraction_numerator : Int64
+  fraction_denominator : Int64
+}
+
+pub(all) struct Event {
+  tick : Int32
+  message : Message
+}
+
+pub struct Expression {
+  tick : Int32
+  wheel : Int32
+  bend_semitones : Int32
+  bend_cents : Int32
+  fine_tuning : Int32
+  coarse_tuning : Int32
+  volume : Int32
+  pan : Int32
+  expression : Int32
+  pressure : Int32
+}
+pub fn Expression::offset_semitones(Self) -> Double
+
+pub struct ExpressionSpan {
+  start_tick : Int32
+  stop_tick : Int32
+  state : Expression
+}
+
+pub(all) enum Message {
+  Channel(Int32, Int32, Int32)
+  Meta(Int32, Bytes)
+  SysEx(Int32, Bytes)
+}
+
+pub struct MeterPoint {
+  tick : Int32
+  first_bar : Int64
+  numerator : Int32
+  denominator : Int32
+  clocks_per_click : Int32
+  thirty_seconds_per_quarter : Int32
+}
+
+pub struct Moment {
+  track : Int32
+  index : Int32
+  event : Event
+}
+
+pub struct Note {
+  track : Int32
+  channel : Int32
+  key : Int32
+  velocity : Int32
+  program : Int32
+  bank_msb : Int32
+  bank_lsb : Int32
+  start_tick : Int32
+  release_tick : Int32
+  end_tick : Int32
+  start_seconds : Double
+  end_seconds : Double
+}
+
+pub struct Performance {
+  notes : Array[Note]
+  duration_seconds : Double
+  end_tick : Int32
+  unmatched_offs : Int32
+  closed_at_end : Int32
+}
+
+pub struct PitchSegment {
+  note_index : Int32
+  track : Int32
+  channel : Int32
+  key : Int32
+  velocity : Int32
+  program : Int32
+  start_tick : Int32
+  stop_tick : Int32
+  start_seconds : Double
+  stop_seconds : Double
+  base_hz : Double
+  offset_semitones : Double
+  hz : Double
+}
+
+pub struct PitchTrack {
+  segments : Array[PitchSegment]
+  skipped_unmapped : Int32
+  skipped_percussion : Int32
+  zero_duration_notes : Int32
+  sysex_events : Int32
+  unhandled_data_changes : Int32
+  duration_seconds : Double
+}
+
+pub(all) struct Song {
+  format : Int32
+  ppqn : Int32
+  tracks : Array[Array[Event]]
+}
+
+pub struct TempoMap {
+  ppqn : Int32
+  points : ReadOnlyArray[TempoPoint]
+}
+pub fn TempoMap::seconds_at_tick(Self, Int32) -> Double raise MidiError
+pub fn TempoMap::tempo_at_tick(Self, Int32) -> Int32 raise MidiError
+pub fn TempoMap::tick_at_seconds(Self, Double) -> Int32 raise MidiError
+
+pub struct TempoPoint {
+  tick : Int32
+  micros_per_quarter : Int32
+  numerator : Int64
+}
+
+// Type aliases
+
+// Traits
