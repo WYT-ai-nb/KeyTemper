@@ -1,0 +1,243 @@
+{
+  "result": "pass",
+  "version": "0.2.0",
+  "tested_commit": "bb0c320b108acd73cae1a499b0c8eea798c0fc75",
+  "toolchains": {
+    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\<home>\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\<home>\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+    "node": "v24.22.3",
+    "python": "3.13.7"
+  },
+  "artifacts": {
+    "KeyTemper-0.2.0-moonbit.zip": "b84cc7cf0bf9fd0b22f3df29f97bf9fdf43b94c30b045e42a8044a114641ca06",
+    "KeyTemper-Studio.html": "06d9615765562a19903255624e1942c6fb81883b06f3e64e95580ddf4d605ec1",
+    "KeyTemper-Studio.mjs": "be6f105b6566518f7682b2ddd3e94c9b0ece809ca34de29b9d2baa5176890275",
+    "KeyTemper.html": "2152b57b91ff6aec85cbbb77ad3a94ff11082cf7fd43c730b96e7210b54a20cc",
+    "KeyTemper.mjs": "54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f"
+  },
+  "audio": {
+    "audio/MoonSynth-equal.wav": "a6b1a2fd5bd26f5b4b97f18ca9015a30e5680913d964d91776b597423707959a",
+    "audio/MoonSynth-meantone31.wav": "9abd2a4f98338a97b36869655c340e922af02f06bb545981121e81a93be8b22a"
+  },
+  "evidence_bindings": {
+    "compat-0.2-browser.json": {
+      "html_sha256": "KeyTemper.html",
+      "cli_sha256": "KeyTemper.mjs"
+    },
+    "compat-0.2-cli.json": {
+      "standalone_sha256": "KeyTemper.mjs"
+    },
+    "compat-0.2-decimal.json": {
+      "cli_sha256": "KeyTemper.mjs"
+    },
+    "compat-0.2-surge.json": {
+      "cli_sha256": "KeyTemper.mjs"
+    },
+    "studio-browser.json": {
+      "html_sha256": "KeyTemper-Studio.html",
+      "cli_sha256": "KeyTemper-Studio.mjs"
+    },
+    "studio-cli.json": {
+      "studio_cli_sha256": "KeyTemper-Studio.mjs"
+    },
+    "bend-host.json": {
+      "cli_sha256": "KeyTemper-Studio.mjs"
+    }
+  },
+  "package_files": [
+    "LICENSE",
+    "PACKAGE.md",
+    "bend/allocator.mbt",
+    "bend/bend_wbtest.mbt",
+    "bend/moon.pkg",
+    "bend/pitch.mbt",
+    "bend/pkg.generated.mbti",
+    "exchange.mbt",
+    "exchange_wbtest.mbt",
+    "moon.mod",
+    "moon.pkg",
+    "mts/decode.mbt",
+    "mts/encode.mbt",
+    "mts/moon.pkg",
+    "mts/pitch.mbt",
+    "mts/pkg.generated.mbti",
+    "mts/projection.mbt",
+    "mts/projection_wbtest.mbt",
+    "mts/protocol_wbtest.mbt",
+    "mts/receiver.mbt",
+    "mts/stream_reader.mbt",
+    "mts/transfer.mbt",
+    "mts/types.mbt",
+    "mts/wiretext.mbt",
+    "parser.mbt",
+    "parser_test.mbt",
+    "pkg.generated.mbti",
+    "render/engine.mbt",
+    "render/inspect_wbtest.mbt",
+    "render/moon.pkg",
+    "render/pcm.mbt",
+    "render/pitch.mbt",
+    "render/pkg.generated.mbti",
+    "render/render_wbtest.mbt",
+    "render/riff.mbt",
+    "render/types.mbt",
+    "render/voice.mbt",
+    "scalework.mbt",
+    "score/arrange.mbt",
+    "score/moon.pkg",
+    "score/pkg.generated.mbti",
+    "score/preview.mbt",
+    "score/profile.mbt",
+    "score/score_wbtest.mbt",
+    "smf/codec.mbt",
+    "smf/expression.mbt",
+    "smf/meter.mbt",
+    "smf/moon.pkg",
+    "smf/performance.mbt",
+    "smf/pitch.mbt",
+    "smf/pitch_wbtest.mbt",
+    "smf/pkg.generated.mbti",
+    "smf/smf_wbtest.mbt",
+    "smf/time.mbt",
+    "smf/types.mbt",
+    "tuning.mbt",
+    "tuning_wbtest.mbt"
+  ],
+  "interfaces": [
+    "bend/pkg.generated.mbti",
+    "bridge/pkg.generated.mbti",
+    "bridge_mts/pkg.generated.mbti",
+    "bridge_pitch/pkg.generated.mbti",
+    "bridge_render/pkg.generated.mbti",
+    "bridge_score/pkg.generated.mbti",
+    "mts/pkg.generated.mbti",
+    "pkg.generated.mbti",
+    "render/pkg.generated.mbti",
+    "score/pkg.generated.mbti",
+    "smf/pkg.generated.mbti"
+  ],
+  "production_size": {
+    "production_sloc": 6716,
+    "per_language": {
+      "MoonBit": 6238,
+      "JS": 478
+    },
+    "also_excluding_punctuation_only": {
+      "MoonBit": 4874,
+      "JS": 418
+    }
+  },
+  "downstream_targets": [
+    "js",
+    "wasm-gc"
+  ],
+  "commands": [
+    {
+      "command": "git init -q",
+      "cwd": "source",
+      "status": 0,
+      "output": ""
+    },
+    {
+      "command": "moon version --all",
+      "cwd": "source",
+      "status": 0,
+      "output": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\<home>\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\<home>\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg"
+    },
+    {
+      "command": "node --version",
+      "cwd": "source",
+      "status": 0,
+      "output": "v24.22.3"
+    },
+    {
+      "command": "moon fmt --check",
+      "cwd": "source",
+      "status": 0,
+      "output": "Finished. moon: ran 62 tasks, now up to date"
+    },
+    {
+      "command": "moon check --target js --deny-warn",
+      "cwd": "source",
+      "status": 0,
+      "output": "Finished. moon: ran 39 tasks, now up to date"
+    },
+    {
+      "command": "moon test --target js --deny-warn",
+      "cwd": "source",
+      "status": 0,
+      "output": "Total tests: 60, passed: 60, failed: 0."
+    },
+    {
+      "command": "moon check --target wasm-gc --deny-warn",
+      "cwd": "source",
+      "status": 0,
+      "output": "Finished. moon: ran 18 tasks, now up to date"
+    },
+    {
+      "command": "moon test --target wasm-gc --deny-warn",
+      "cwd": "source",
+      "status": 0,
+      "output": "Total tests: 60, passed: 60, failed: 0."
+    },
+    {
+      "command": "moon info --target js",
+      "cwd": "source",
+      "status": 0,
+      "output": "Finished. moon: ran 11 tasks, now up to date"
+    },
+    {
+      "command": "python -B tools/build.py",
+      "cwd": "source",
+      "status": 0,
+      "output": "KeyTemper.html 283915 2152b57b91ff6aec85cbbb77ad3a94ff11082cf7fd43c730b96e7210b54a20cc\nKeyTemper.mjs 274848 54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f\n\nFinished. moon: ran 16 tasks, now up to date"
+    },
+    {
+      "command": "python -B tools/build_studio.py",
+      "cwd": "source",
+      "status": 0,
+      "output": "KeyTemper-Studio.html 1833439 06d9615765562a19903255624e1942c6fb81883b06f3e64e95580ddf4d605ec1\nKeyTemper-Studio.mjs 1777950 be6f105b6566518f7682b2ddd3e94c9b0ece809ca34de29b9d2baa5176890275\n\nFinished. moon: no work to do\nFinished. moon: no work to do\nFinished. moon: no work to do\nFinished. moon: no work to do\nFinished. moon: no work to do"
+    },
+    {
+      "command": "python -B tools/check_cli.py",
+      "cwd": "source",
+      "status": 0,
+      "output": "PASS relocated CLI"
+    },
+    {
+      "command": "python -B tools/check_decimal.py",
+      "cwd": "source",
+      "status": 0,
+      "output": "{\"cli_sha256\": \"54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f\", \"corpus_sha256\": \"1785611e6bcae922dfc12fc1189b19fd124a6a7f2231926faaafe7258d523a94\", \"counts\": {\"duplicate_slot\": 30, \"holes\": 27, \"linear\": 8, \"mapped_notes\": 3576, \"negative_formal_octave\": 16, \"negative_slot\": 32, \"non_octave_period\": 41, \"off_range_reference\": 15, \"unmapped_notes\": 2568}, \"decimal_precision\": 65, \"keys_checked\": 6144, \"largest_at_case_and_key\": [8, 126], \"largest_relative_error\": \"2.4201522E-14\", \"method\": \"walk repeating keyboard patterns in two directions, enumerate scale periods multiplicatively in decimal, normalize each ratio by the reference ratio, compare every CLI JSON key including holes\", \"node\": \"v24.22.3\", \"original_generated_scl_kbm_pairs\": 48, \"relative_error_limit\": \"2E-12\", \"result\": \"pass\", \"seed\": 12201269}"
+    },
+    {
+      "command": "python -B tools/check_studio.py",
+      "cwd": "source",
+      "status": 0,
+      "output": "PASS 34 CLI invocations, WAV 470.526865 Hz, public False"
+    },
+    {
+      "command": "moon package",
+      "cwd": "source",
+      "status": 0,
+      "output": "Warning: 'repository' field is not set or empty in module manifest\nRunning moon check ...\nFinished. moon: ran 17 tasks, now up to date\nCheck passed\nPackage to \\\\?\\<temporary>\\source\\_build\\publish\\local-keytemper-0.2.0.zip"
+    },
+    {
+      "command": "moon test --target js --deny-warn",
+      "cwd": "external/consumer",
+      "status": 0,
+      "output": "Total tests: 61, passed: 61, failed: 0."
+    },
+    {
+      "command": "moon test --target wasm-gc --deny-warn",
+      "cwd": "external/consumer",
+      "status": 0,
+      "output": "Total tests: 61, passed: 61, failed: 0."
+    },
+    {
+      "command": "python -B tools/source_size.py --repo <project> --revision bb0c320b108acd73cae1a499b0c8eea798c0fc75 --json <temporary>\\size.json",
+      "cwd": "source",
+      "status": 0,
+      "output": "{'repo': 'KeyTemper', 'revision': 'bb0c320b108acd73cae1a499b0c8eea798c0fc75', 'production_sloc': 6716, 'per_language': {'MoonBit': 6238, 'JS': 478}, 'per_component': {'moonbit_library': {'sloc': 5232, 'without_punctuation_only': 4066}, 'moonbit_js_bridge': {'sloc': 1006, 'without_punctuation_only': 808}, 'handwritten_js': {'sloc': 478, 'without_punctuation_only': 418}}, 'also_excluding_punctuation_only': {'MoonBit': 4874, 'JS': 418}}"
+    }
+  ]
+}
