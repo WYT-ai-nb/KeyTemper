@@ -5,3 +5,4 @@ target/
 artifacts/
 __pycache__/
 *.pyc
+.private-submission/

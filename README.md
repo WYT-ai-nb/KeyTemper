@@ -27,6 +27,12 @@ node KeyTemper-Studio.mjs --help
 
 如果弯音文件所需的并发通道超过单个 MIDI 接收器的容量，`stems` 会生成同步的多份 MIDI。让每份文件从同一位置开始，并分别路由到独立音源实例或 MIDI 端口。按需开启 `--simplify`，再检查 `manifest.json` 中省略的原曲表情数。具体限制见[实现边界](docs/music-scope.md)。
 
+## 评委复演与发布准备
+
+评委可从签封的 0.2.1 离线成品开始，用同一键依次核对 Scala 目标频率、导出 MIDI 的弯音以及 WAV 实测频率。七条命令、预期结果和每项失败条件见[评委验收说明](docs/acceptance/README.md)。
+
+仓库开发使用 `local/keytemper`。对外发布的纯库目标是 `WYT-ai-nb/keytemper@0.2.1`，拟用仓库为 `https://github.com/WYT-ai-nb/KeyTemper`。运行 `python -B tools/prepare_mooncakes.py --configured` 会按配置生成独立发布目录，把精确包解压给新的 MoonBit 下游工程实测。发布配置和 CI 都可在本机检查。[发布说明](docs/mooncakes.md) · [CI 复现](docs/ci.md) · [目标配置](tools/mooncakes-target.toml)
+
 ## 开发与复验
 
 | 模块 | 做了什么 |

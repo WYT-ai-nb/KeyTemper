@@ -1,0 +1,5 @@
+# Target confirmed by the participant. Creation and publisher access are checked before release.
+namespace = "WYT-ai-nb"
+module = "keytemper"
+version = "0.2.1"
+repository = "https://github.com/WYT-ai-nb/KeyTemper"

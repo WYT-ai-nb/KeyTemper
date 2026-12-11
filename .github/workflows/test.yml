@@ -1,32 +1,54 @@
-name: verify-keytemper
-on: [push, pull_request, workflow_dispatch]
+name: KeyTemper CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  check:
+  verify:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: '24'}
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.13'}
-      - name: Install the tested MoonBit build
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install pinned MoonBit for Linux x86-64
+        shell: bash
         run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/install-moon.sh"
-          bash "$RUNNER_TEMP/install-moon.sh" '0.10.17+093cb8f9c'
-          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
-      - name: Build and test both backends and exercise the released CLI
-        run: |
-          moon fmt --check
-          moon check --target js --deny-warn
-          moon check --target wasm-gc --deny-warn
-          moon test --target js --deny-warn
-          moon test --target wasm-gc --deny-warn
-          python -B tools/build.py
-          python -B tools/build_studio.py
-          python -B tools/check_cli.py
-          python -B tools/check_decimal.py
-          python -B tools/check_studio.py
-          python -B tools/check_midi_boundary.py
-          moon package
+          set -euo pipefail
+          version='0.10.17%2B093cb8f9c'
+          host='https://cli.moonbitlang.com'
+          export MOON_HOME="$RUNNER_TEMP/keytemper-moon"
+          mkdir -p "$MOON_HOME"
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            "$host/binaries/$version/moonbit-linux-x86_64.tar.gz" -o moonbit-linux.tar.gz
+          curl --fail --silent --show-error --location --retry 3 \
+            "$host/cores/core-$version.tar.gz" -o core.tar.gz
+          printf '%s  %s\n' \
+            e9a52300d137d43d122f26b78d307e08aaaaa644b9fad50ebfd709d7ae927cf6 moonbit-linux.tar.gz \
+            a83410b3e337edf275176291a4532604997f9180fd5ed7a5ba7cf521ff0898e0 core.tar.gz | sha256sum --check
+          tar -xzf moonbit-linux.tar.gz -C "$MOON_HOME"
+          tar -xzf core.tar.gz -C "$MOON_HOME/lib"
+          chmod +x "$MOON_HOME"/bin/* "$MOON_HOME/bin/internal/tcc"
+          ln -sfn moon "$MOON_HOME/bin/moonx"
+          export PATH="$MOON_HOME/bin:$PATH"
+          moon -C "$MOON_HOME/lib/core" bundle --warn-list -a --all
+          moon -C "$MOON_HOME/lib/core" bundle --warn-list -a --target wasm-gc --quiet
+          echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
+          echo "MOON_HOME=$MOON_HOME" >> "$GITHUB_ENV"
+      - name: Verify JS, Wasm-GC, the CLIs and the packaged library
+        run: python -B tools/check_ci.py

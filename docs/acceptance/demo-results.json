@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-12",
+  "candidate": "v0.2.1-local",
+  "source_commit": "e99ac176d796d2f8f345bb88c75614103f275d9b",
+  "kit": "KeyTemper-0.2.1-offline.zip",
+  "kit_sha256": "325cdc2382d8c1b8518ad22016d8bac15d4c67bf50bb947c143aa4fe65f672d3",
+  "platform": "Windows",
+  "node": "v24.24.0",
+  "checks": [
+    {
+      "argv": [
+        "node",
+        "KeyTemper-Studio.mjs",
+        "inspect",
+        "examples/phrase.mid"
+      ],
+      "exit": 0,
+      "observed": {
+        "tracks": 2,
+        "ticks_per_quarter": 240,
+        "note_attacks": 7,
+        "duration_seconds": 3.65
+      }
+    },
+    {
+      "argv": [
+        "node",
+        "KeyTemper-Studio.mjs",
+        "bend",
+        "examples/phrase.mid",
+        "--scl",
+        "examples/studio31.scl",
+        "--kbm",
+        "examples/studio31.kbm",
+        "--out",
+        "retuned.mid"
+      ],
+      "exit": 0,
+      "observed": {
+        "input_notes": 7,
+        "sent_notes": 7,
+        "drums": 0,
+        "silent": 0,
+        "zero_duration": 0,
+        "peak_voices": 3,
+        "peak_channels": 3,
+        "simplifications": 0,
+        "worst_quantization_cents": 0.011813256499888337,
+        "duration_seconds": 3.65
+      }
+    },
+    {
+      "argv": [
+        "node",
+        "KeyTemper-Studio.mjs",
+        "pitch-track",
+        "retuned.mid"
+      ],
+      "exit": 0,
+      "observed": {
+        "segments": 7,
+        "key": 70,
+        "target_hz": 470.5270673712696,
+        "bent_hz": 470.52942188353137
+      }
+    },
+    {
+      "argv": [
+        "node",
+        "KeyTemper-Studio.mjs",
+        "render",
+        "examples/phrase.mid",
+        "--scl",
+        "examples/studio31.scl",
+        "--kbm",
+        "examples/studio31.kbm",
+        "--sample-rate",
+        "24000",
+        "--channels",
+        "1",
+        "--out",
+        "phrase.wav"
+      ],
+      "exit": 0,
+      "observed": {
+        "contributing_notes": 7,
+        "sample_rate": 24000,
+        "channels": 1,
+        "frames": 89760,
+        "nonzero_samples": 86310,
+        "has_signal": true
+      }
+    },
+    {
+      "argv": [
+        "node",
+        "KeyTemper-Studio.mjs",
+        "tone",
+        "phrase.wav",
+        "--first",
+        "15000",
+        "--count",
+        "3600",
+        "--low",
+        "300",
+        "--high",
+        "800"
+      ],
+      "exit": 0,
+      "observed": {
+        "status": "pitched",
+        "hz": 470.6176873939913,
+        "frames_used": 3600
+      }
+    },
+    {
+      "argv": [
+        "node",
+        "KeyTemper-Studio.mjs",
+        "render",
+        "retuned.mid",
+        "--out",
+        "rejected.wav"
+      ],
+      "exit": 2,
+      "observed": {
+        "stderr": "KeyTemper: tick 0: unsupported controller 101; enable simplify to explicitly reduce to note-level playback",
+        "output_exists": false
+      }
+    },
+    {
+      "argv": [
+        "node",
+        "KeyTemper-Studio.mjs",
+        "syx-delta",
+        "examples/equal.scl",
+        "--scl",
+        "examples/equal.scl",
+        "--out",
+        "changes.syx"
+      ],
+      "exit": 0,
+      "observed": {
+        "written": false,
+        "changed": 0,
+        "output_exists": false
+      }
+    }
+  ],
+  "files_sha256": {
+    "KeyTemper-Studio.mjs": "4e74214354d1341a302b6b2c70e423b9b1b0e87990d5512c1af862fbcddf7cd4",
+    "examples/phrase.mid": "345681320cf7fb4da3b52f4a03ecd64424b06508de3a478f2b3a9be067646509",
+    "examples/studio31.scl": "0c77cc833d8f529e535519a434acedf0cbda1f7af78256a84cc0b9778a610224",
+    "examples/studio31.kbm": "24effee76a4c90da328a6c8c38dc83e861684eef87f77bed35d681f7fc326fda",
+    "retuned.mid": "368cd88517413f9637a78da64aa24aa3d09b18a770cce87b126c754407ddc646",
+    "phrase.wav": "7b18faef74cd581981d738489e8e8e9d78190cb57a1e0ff3a07ac121cde7fda1"
+  },
+  "result": "pass"
+}
