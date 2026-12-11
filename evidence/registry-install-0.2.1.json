@@ -1,0 +1,24 @@
+{
+  "result": "pass",
+  "utc": "2026-12-11T18:18:07.697259+00:00",
+  "module": "WYT-ai-nb/keytemper",
+  "version": "0.2.1",
+  "resolved_source": "registry",
+  "download_url": "https://download.mooncakes.io/user/WYT-ai-nb/keytemper/0.2.1.zip",
+  "registry_zip_sha256": "6c53d2a548110a21a59c53c0bef6dcea8f877ca6373a61dbe85ea46c0cee0304",
+  "verified_installed_files": 62,
+  "candidate_compared": true,
+  "tests": {
+    "js": {
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "wasm-gc": {
+      "tests": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "moon": "moon 0.1.20261021 (a4f8933 2026-10-21)"
+}

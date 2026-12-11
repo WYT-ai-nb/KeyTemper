@@ -2,11 +2,11 @@
 
 KeyTemper 把 Scala 音阶（SCL）和键盘映射（KBM）应用到 MIDI 乐曲。音乐制作者可以把转换后的 MIDI 交给独立软音源播放，也可以直接导出 WAV。此次复验的本地标签为 `v0.2.1-local`，源码提交为 `e99ac176d796d2f8f345bb88c75614103f275d9b`。下列结论绑定到这份软件。
 
-[项目完成说明](completion.md)可用于填报完成情况，下文提供复演步骤和逐项证据。
+正式申报书、完成情况和逐轮复核结果可分别查阅。下文提供复演步骤和逐项证据。[一页申报书](KeyTemper-项目申报书.md) · [项目完成说明](completion.md) · [五轮自审](five-reviews.md)
 
 ## 用一个键核对整条工作流
 
-完整包名为 `KeyTemper-0.2.1-offline.zip`，SHA-256 为 `325cdc2382d8c1b8518ad22016d8bac15d4c67bf50bb947c143aa4fe65f672d3`。将它解压到新目录，使用 Node 24 在解压根目录运行以下命令。每次复跑请用新的解压目录，工具会保护已有输出文件。也可直接用桌面 Edge 打开 `KeyTemper-Studio.html`，用内置短句切换十二平均律和 31 平均律，再点“生成试听 WAV”播放。
+下载 [KeyTemper-0.2.1-offline.zip](https://github.com/WYT-ai-nb/KeyTemper/releases/download/v0.2.1/KeyTemper-0.2.1-offline.zip)，SHA-256 为 `325cdc2382d8c1b8518ad22016d8bac15d4c67bf50bb947c143aa4fe65f672d3`。将它解压到新目录，使用 Node 24 在解压根目录运行以下命令。每次复跑请用新的解压目录，工具会保护已有输出文件。也可直接用桌面 Edge 打开 `KeyTemper-Studio.html`，用内置短句切换十二平均律和 31 平均律，再点“生成试听 WAV”播放。
 
 ```sh
 node KeyTemper-Studio.mjs inspect examples/phrase.mid
@@ -41,10 +41,12 @@ M1–M7 对应工程[承诺表](../commitments.md)。正式比对范围待参赛
 
 已知使用边界包括 SMF 0/1 型和 PPQN 计时。复杂曲目须显式允许简化不支持的原有表情。已测整曲在 15 个通道用尽后生成了 14 份同步 MIDI，共 4,068 个旋律音和 888 个鼓音。每份文件须分别路由到独立音源实例或 MIDI 端口。音频实测覆盖软件音源。其他平台与实体设备的适用范围见[技术复验](../acceptance-0.2.1.md)。
 
-## 正式验收待核对的记录
+## 公开发行与验收依据
 
 十二月官网将 MoonBit 主体、公开可追踪的开发历史、可运行示例与测试、本期实质贡献、开源来源和参赛者能解释技术选择列为验收标准。具体日期和执行口径以赛事方后续正式通知为准。[赛事官网](https://moonbitlang.github.io/Hackathon2026/) · [官网对应源码](https://github.com/moonbitlang/Hackathon2026/blob/7d21879969c2b321d3f5deb37d631028272ef935/src/App.tsx#L208-L231)
 
 本地实现共有 6,629 行手写 MoonBit 和 501 行手写 JavaScript。0.1 的单键调律在 0.2 系列扩展为整曲转换与软音源接入。代码、许可和上游参照可分别从[逐文件清单](../../evidence/size-current.json)、[本期工作](../proposal-facts.md)和[许可说明](../studio-licenses.txt)复查。评审时可请参赛者结合键 70 的预测值解释键位映射、弯音量化以及软音源采样为何得到不同精度的结果。
 
-拟用仓库为 `WYT-ai-nb/KeyTemper`。正式提交材料仍需配入获批申报书或赛事确认的变更、实际公开默认分支及提交号、对应 GitHub Actions 运行链接，以及 Mooncakes 实际发布坐标与独立安装结果。CI 与注册表项用于核对本项目的公开交付；正式适用条件以本期验收通知为准。
+公开仓库默认分支为 `main`。发行工程提交 `65007b0` 已在 GitHub 托管 Ubuntu 24.04 上通过全部 CI 步骤。当前分支后续运行可在工作流页按提交核查。[发行提交](https://github.com/WYT-ai-nb/KeyTemper/commit/65007b0f1350c920293c32eb5686fe2154f3742c) · [对应成功运行](https://github.com/WYT-ai-nb/KeyTemper/actions/runs/48845684543) · [main 分支 CI](https://github.com/WYT-ai-nb/KeyTemper/actions/workflows/test.yml?query=branch%3Amain)
+
+软件开发者可在独立工程执行 `moon add WYT-ai-nb/keytemper@0.2.1`。公开安装的 62 个文件与发行候选逐项一致，联合调用六包的测试和 README 示例在 JS 与 Wasm-GC 上各通过 2/2。赛方正式核对时，项目范围仍以实际获批申报内容为准。[公开库包](https://download.mooncakes.io/user/WYT-ai-nb/keytemper/0.2.1.zip) · [注册表安装实测](../../evidence/registry-install-0.2.1.json) · [复验步骤](../mooncakes.md)

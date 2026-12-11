@@ -10,8 +10,8 @@
 
 **来源与复查。** 项目自有源码采用 MIT，开发使用了 AI 辅助。编译产物内嵌的第三方许可与署名随件提供。Scala、Surge、Mido、JZZ 和 MoonSynth 的作用、版本及输入均可追溯。公开乐谱和参考软件保存在测试缓存。评委可用包内原创短句在离线环境完成七条复验命令。[许可与署名](../studio-licenses.txt) · [评委复演与验收表](README.md)
 
-## 准备版本与公开记录
+## 公开交付记录
 
-本地成品固定在 `e99ac176d796d2f8f345bb88c75614103f275d9b`。本轮新增的验收材料、GitHub Actions 配置和正式命名空间配置保存在工作树，尚无新的提交号。公开仓库拟用 `https://github.com/WYT-ai-nb/KeyTemper`。2026-12-12 只读查询该路径时，GitHub 返回 404，尚无法从该查询核对默认分支或远端运行。
+0.2.1 软件基线为 `e99ac17`。随后提交 `65007b0` 将验收材料、发行配置和双后端工作流纳入公开仓库，GitHub 托管 Ubuntu 24.04 的各步骤均已通过。[发行提交](https://github.com/WYT-ai-nb/KeyTemper/commit/65007b0f1350c920293c32eb5686fe2154f3742c) · [对应成功运行](https://github.com/WYT-ai-nb/KeyTemper/actions/runs/48845684543) · [main 分支 CI](https://github.com/WYT-ai-nb/KeyTemper/actions/workflows/test.yml?query=branch%3Amain) · [Studio 离线包](https://github.com/WYT-ai-nb/KeyTemper/releases/download/v0.2.1/KeyTemper-0.2.1-offline.zip)
 
-同日在 Mooncakes 公开目录的 4,405 条模块记录中查到 `WYT-ai-nb` 名下已有 3 个包，目录内未见 `WYT-ai-nb/keytemper`。名称拼写已有公开参照，账号当前发布权限仍须到正式操作时确认。本地可发布纯库包的命名为 `WYT-ai-nb/keytemper@0.2.1`，已核对 62 个文件。纯库 JS、Wasm-GC 各通过 77 项测试，直接从该 ZIP 解压的下游在两个后端各通过 79 项测试。正式提交时应关联同一公开提交的成功 CI 运行和从公开版本安装的记录。[公开模块目录](https://mooncakes.io/api/v0/modules) · [发布说明](../mooncakes.md)
+从 Mooncakes 安装 `WYT-ai-nb/keytemper@0.2.1`，在独立工程确认依赖来源为 `registry`。对照公开 ZIP 和发布前候选，62 个文件逐项一致。随后分别在 JS 和 Wasm-GC 运行六包联合调用及 README 示例，每个后端通过 2/2。[注册表下载](https://download.mooncakes.io/user/WYT-ai-nb/keytemper/0.2.1.zip) · [安装记录](../../evidence/registry-install-0.2.1.json) · [复现步骤](../mooncakes.md)

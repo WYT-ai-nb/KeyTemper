@@ -4,7 +4,7 @@
 
 ## 不装软件就能试
 
-解压离线包，用 Windows 桌面 Edge 打开 **KeyTemper-Studio.html**。默认有一首原创的七音短句，按“生成试听 WAV”，再点播放器。把“31 平均律”切换为“十二平均律”，重算这首乐曲，即可比较同一个键的音高。可以选自己的 MIDI、SCL 和 KBM 文件，保存 WAV、带弯音的 MIDI 或调律 SysEx。通用 WAV 使用振荡器音色；不模拟完整的 General MIDI 乐器音色库。原单键工作台仍可用 **KeyTemper.html** 打开。
+从 [GitHub Release 下载离线包](https://github.com/WYT-ai-nb/KeyTemper/releases/download/v0.2.1/KeyTemper-0.2.1-offline.zip)，解压后用 Windows 桌面 Edge 打开 **KeyTemper-Studio.html**。默认有一首原创的七音短句，按“生成试听 WAV”，再点播放器。把“31 平均律”切换为“十二平均律”，重算这首乐曲，即可比较同一个键的音高。可以选自己的 MIDI、SCL 和 KBM 文件，保存 WAV、带弯音的 MIDI 或调律 SysEx。通用 WAV 使用振荡器音色；不模拟完整的 General MIDI 乐器音色库。原单键工作台仍可用 **KeyTemper.html** 打开。
 
 压缩包的 `audio/` 中另有同一段原创旋律的两份 WAV，由未经改动的第三方 MoonBit 项目 **MoonSynth** 实际合成。独立适配器使用上游公开接口；听音文件不是乐器厂商的录音。实测 MIDI 70 的音频频率分别为 466.163800 Hz 和 470.527138 Hz。[接入过程与限制](docs/render.md) · [测频记录](evidence/render-host.json)。
 
@@ -27,11 +27,13 @@ node KeyTemper-Studio.mjs --help
 
 如果弯音文件所需的并发通道超过单个 MIDI 接收器的容量，`stems` 会生成同步的多份 MIDI。让每份文件从同一位置开始，并分别路由到独立音源实例或 MIDI 端口。按需开启 `--simplify`，再检查 `manifest.json` 中省略的原曲表情数。具体限制见[实现边界](docs/music-scope.md)。
 
-## 评委复演与发布准备
+## 评委复演与公开发行
 
-评委可从签封的 0.2.1 离线成品开始，用同一键依次核对 Scala 目标频率、导出 MIDI 的弯音以及 WAV 实测频率。七条命令、预期结果和每项失败条件见[评委验收说明](docs/acceptance/README.md)。
+用离线成品中的同一个键，依次核对 Scala 目标频率、导出 MIDI 的弯音以及 WAV 实测音高。评委手册给出七条命令、预期数值和各项失败条件。[评委验收说明](docs/acceptance/README.md) · [一页申报书](docs/acceptance/KeyTemper-项目申报书.md) · [五轮自审](docs/acceptance/five-reviews.md)
 
-仓库开发使用 `local/keytemper`。对外发布的纯库目标是 `WYT-ai-nb/keytemper@0.2.1`，拟用仓库为 `https://github.com/WYT-ai-nb/KeyTemper`。运行 `python -B tools/prepare_mooncakes.py --configured` 会按配置生成独立发布目录，把精确包解压给新的 MoonBit 下游工程实测。发布配置和 CI 都可在本机检查。[发布说明](docs/mooncakes.md) · [CI 复现](docs/ci.md) · [目标配置](tools/mooncakes-target.toml)
+在自己的 MoonBit 工程中运行 `moon add WYT-ai-nb/keytemper@0.2.1` 安装六个库包。公开安装复验逐一核对了 62 个文件，JS 和 Wasm-GC 均通过六包联合示例与 README 示例。仓库中用于构建网页和 CLI 的开发模块名为 `local/keytemper`。[正式库包](https://download.mooncakes.io/user/WYT-ai-nb/keytemper/0.2.1.zip) · [安装实测](evidence/registry-install-0.2.1.json) · [安装与构建](docs/mooncakes.md)
+
+发行工程提交 `65007b0` 已通过 GitHub 托管 Ubuntu 24.04 的完整 CI。[该次运行](https://github.com/WYT-ai-nb/KeyTemper/actions/runs/48845684543) · [main 分支 CI](https://github.com/WYT-ai-nb/KeyTemper/actions/workflows/test.yml?query=branch%3Amain) · [本地重跑](docs/ci.md)
 
 ## 开发与复验
 
@@ -43,7 +45,7 @@ node KeyTemper-Studio.mjs --help
 | mts | MIDI Tuning Standard 的请求、整表、单键、八度消息与程序状态 |
 | render | 分块复音合成、WAV 读取与输出、单音检测 |
 
-纯库包为 `KeyTemper-0.2.1-moonbit.zip`。运行下列命令可从源码重建，不依赖第三方乐谱。执行 `tools/studio_release.py verify` 时须在含对应提交的本地 Git 工程中运行。完整复验及公开输入的可选准备见 [验收自查](docs/studio-review.md)。源码 ZIP 不包含外部乐谱、编译器、缓存或参考实现。
+运行下列命令可从源码重建应用并复测。公开注册表的库包可用上面的安装命令获取。执行 `tools/studio_release.py verify` 时须在含对应提交的本地 Git 工程中运行。完整复验及公开输入的可选准备见 [验收自查](docs/studio-review.md)。源码 ZIP 不包含外部乐谱、编译器、缓存或参考实现。
 
 ```sh
 moon test --target js --deny-warn
@@ -53,4 +55,4 @@ python -B tools/check_studio.py
 python -B tools/source_size.py
 ```
 
-[实现界限](docs/music-scope.md) · [SMF](docs/smf.md) · [MTS](docs/mts.md) · [渲染](docs/render.md) · [Scala API](docs/api.md) · [0.2.1 验收复验](docs/acceptance-0.2.1.md) · [历史选题调查](docs/research.md) · [申报事实底稿](docs/proposal-facts.md) · [第三方许可](docs/studio-licenses.txt)。`v0.1.0-local` 保存旧版及当时的验收记录。此版本尚未报名、上传或公开发布。
+[实现界限](docs/music-scope.md) · [SMF](docs/smf.md) · [MTS](docs/mts.md) · [渲染](docs/render.md) · [Scala API](docs/api.md) · [0.2.1 验收复验](docs/acceptance-0.2.1.md) · [历史选题调查](docs/research.md) · [申报事实底稿](docs/proposal-facts.md) · [第三方许可](docs/studio-licenses.txt)。`v0.1.0-local` 保存旧版及当时的验收记录。
