@@ -1,0 +1,181 @@
+{
+  "engine_test": "Original Studio bend output read by Java MidiSystem.getSequence and sent to an offline Gervill Receiver; no hardware devices.",
+  "command": "bend",
+  "cli_sha256": "be6f105b6566518f7682b2ddd3e94c9b0ece809ca34de29b9d2baa5176890275",
+  "bank_sha256": "3229b09b9d7d9f3f4793b0d9b34fe6abc75cfa4a2503c0c90f43ff651ba7f2c0",
+  "bank_filename": "gm.dls",
+  "program_zero_based": 79,
+  "patch_choice": "The stock GM lead 1 (square) patch gave about +8.02 cents at the equal-tempered A4 in a preliminary run and failed the 8-cent absolute gate. Ocarina met the same gate. Different GM samples can have pitch offsets; the primary test compares within-key retuning deltas, not the universal accuracy of this SoundBank.",
+  "keys": [
+    69,
+    70,
+    71
+  ],
+  "capture": "Waveforms generated for this check, not redistributed. Three disjoint steady sections per key, normalized autocorrelation on PCM.",
+  "runs": {
+    "equal": {
+      "receiver": {
+        "java": "1.8.0_144-b01",
+        "engine": "Gervill",
+        "bank": "GS sound set (16 bit)",
+        "instruments": 235,
+        "frames": 330750,
+        "wavBytes": 661544,
+        "events": {
+          "noteOn": 3,
+          "programs": [
+            79
+          ],
+          "wheelValues": [
+            8192
+          ],
+          "rpnDataEntry": 1
+        }
+      },
+      "smf_sha256": "d247fe3030479656af0f519c6bc350162ea506f7cb4da7e49a3bd9395e98840f",
+      "notes": [
+        {
+          "key": 69,
+          "expected_hz": 440.0,
+          "median_pcm_hz": 439.99183997598897,
+          "steady_windows_hz": [
+            439.99193109727383,
+            439.99179461199395,
+            439.99183997598897
+          ],
+          "lowest_correlation": 0.9998960831423815,
+          "error_cents": [
+            -0.031748380058737244,
+            -0.03228540808955058,
+            -0.03210691455927351
+          ]
+        },
+        {
+          "key": 70,
+          "expected_hz": 466.1637615180899,
+          "median_pcm_hz": 466.15545339589755,
+          "steady_windows_hz": [
+            466.15566135707127,
+            466.15545339589755,
+            466.1554220452141
+          ],
+          "lowest_correlation": 0.9996510841658798,
+          "error_cents": [
+            -0.03008255371429768,
+            -0.030854891315170677,
+            -0.0309713232309175
+          ]
+        },
+        {
+          "key": 71,
+          "expected_hz": 493.8833012561241,
+          "median_pcm_hz": 493.88754355733045,
+          "steady_windows_hz": [
+            493.88813965938135,
+            493.88715340459106,
+            493.88754355733045
+          ],
+          "lowest_correlation": 0.999788090789676,
+          "error_cents": [
+            0.016960215926665086,
+            0.013503077676764041,
+            0.01487068854772582
+          ]
+        }
+      ]
+    },
+    "meantone31": {
+      "receiver": {
+        "java": "1.8.0_144-b01",
+        "engine": "Gervill",
+        "bank": "GS sound set (16 bit)",
+        "instruments": 235,
+        "frames": 330750,
+        "wavBytes": 661544,
+        "events": {
+          "noteOn": 3,
+          "programs": [
+            79
+          ],
+          "wheelValues": [
+            8192,
+            8853,
+            7928,
+            8192
+          ],
+          "rpnDataEntry": 1
+        }
+      },
+      "smf_sha256": "ade2937770eeb7e860f76b699ea2bb1c4075a5f3915c4550485c236f1f699f7a",
+      "notes": [
+        {
+          "key": 69,
+          "expected_hz": 440.0,
+          "median_pcm_hz": 439.99183997598897,
+          "steady_windows_hz": [
+            439.99193109727383,
+            439.99179461199395,
+            439.99183997598897
+          ],
+          "lowest_correlation": 0.9998960831423815,
+          "error_cents": [
+            -0.031748380058737244,
+            -0.03228540808955058,
+            -0.03210691455927351
+          ]
+        },
+        {
+          "key": 70,
+          "expected_hz": 470.5270673712696,
+          "median_pcm_hz": 470.53722371804645,
+          "steady_windows_hz": [
+            470.53728215325305,
+            470.53722371804645,
+            470.5370873624536
+          ],
+          "lowest_correlation": 0.9998257074923929,
+          "error_cents": [
+            0.03758335629898407,
+            0.03736835734039281,
+            0.03686666806387918
+          ]
+        },
+        {
+          "key": 71,
+          "expected_hz": 492.04622201311946,
+          "median_pcm_hz": 492.038829752372,
+          "steady_windows_hz": [
+            492.0387220368169,
+            492.038829752372,
+            492.0390581622375
+          ],
+          "lowest_correlation": 0.9996558930480067,
+          "error_cents": [
+            -0.026388401572343203,
+            -0.026009405351428976,
+            -0.025205747549310875
+          ]
+        }
+      ]
+    }
+  },
+  "input_smf_sha256": "c3eaa48b6075cfbe166241f598f6fd0a6e68d7aae370226854ad010ea736ab1c",
+  "measured_retune_deltas": [
+    {
+      "key": 69,
+      "predicted_cents": 0.0,
+      "measured_cents": 0.0
+    },
+    {
+      "key": 70,
+      "predicted_cents": 16.129032258064655,
+      "measured_cents": 16.197255506720374
+    },
+    {
+      "key": 71,
+      "predicted_cents": -6.4516129032258505,
+      "measured_cents": -6.492492997124786
+    }
+  ],
+  "result": "pass"
+}

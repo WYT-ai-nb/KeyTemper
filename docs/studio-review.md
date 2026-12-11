@@ -5,7 +5,7 @@
 | 主张 | 实现与实际去向 | 失败条件和证据 |
 |---|---|---|
 | 一首真实 MIDI 乐曲可按调律解读 | SMF 0/1 与 PPQN、跨轨排序、曲速、变拍、踏板，生成音符与弯音分段。另有真实 Mooncakes MIDI 包的样本作数据级互操作。 | 任何事件、音符区间、时间或频率对照有误即失败。[Mido 文件对照](../evidence/smf.json)、[弯音分段](../evidence/smf-pitch.json)、[生态样本](../evidence/smf-moon.json)。没有重称 MoonBit 第一个 MIDI 解析器。 |
-| 可制作给其他音乐工具用的音乐文件 | 转普通弯音 MIDI，保留曲速，合并踏板实际时段，通道无法满足时拒绝；MTS 部分解释 00–09 类消息及接收状态。 | 新 MIDI 由 Mido 独立检查音高/范围/实际音数；SysEx 有 8 份与 JZZ 字节相同，Java 软件调音类实际接受了 13 份数据、核对 1,664 个键。[成品 CLI](../evidence/studio-cli.json)、[MTS](../evidence/mts.json)。未测试实体设备。 |
+| 可制作给其他音乐工具用的音乐文件 | 转普通弯音 MIDI，保留曲速，合并踏板实际时段，通道无法满足时拒绝；MTS 部分解释 00–09 类消息及接收状态。 | 新 MIDI 由 Mido 独立检查音高/范围/实际音数；SysEx 有 8 份与 JZZ 字节相同，Java 软件调音类实际接受了 13 份数据、核对 1,664 个键。[成品 CLI](../evidence/studio-cli.json)、[MTS](../evidence/mts.json)、[普通 MIDI 在 Gervill 播放后独立测频](../evidence/bend-host.json)。未测试实体设备。 |
 | 有真实的 MoonBit 音乐宿主 | 在固定上游 MoonSynth 中用公开调音参数和复音实例演奏同一段 MIDI 键序列；另有本包振荡器从 SMF 直接生成 PCM。 | 从 WAV 样本测频和验证和弦谱线，而非将传入的数字当作结果。不能冒充上游采用。[宿主](../evidence/render-host.json)、[原生渲染检查](../evidence/render.json)。 |
 | 成品可复现、离线、可分发 | 浏览器 Worker 可取消过时的任务；单文件 Studio CLI、HTML、单键工具和纯 MoonBit 库可分别使用。 | 检查离线文件 URL、实际下载与命令行逐字节一致、错误恢复及无远程请求。另从干净快照构建、从精确包在下游复测。[浏览器](../evidence/studio-browser.json)、[干净构建](../evidence/studio-release.json)。 |
 

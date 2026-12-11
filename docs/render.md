@@ -43,3 +43,7 @@ python -B tools/check_render_host.py --fetch
 ```
 
 后两行会取回固定的参考资源。已缓存后不需要联网，省略 --fetch 即可复跑。上游源码仅在本地 .work 缓存和临时工作区中编译。[MoonSynth 采用 Apache 2.0](https://github.com/SDJM5/moonsynth/blob/2f28c50de6bc288d8ce5f8979335c78ebd8aba32/LICENSE)，KeyTemper 不复制其 DSP 源码、不分发其编译产物，也不复制上游演示音乐。供试听的 WAV 是本项目自制音符序列的录音。文件测频不等于实际扬声器、时钟或声学环境的检定。
+
+## 普通 MIDI 交给独立软音源后是否仍是目标音高
+
+运行 `python -B tools/check_bend_host.py`。该脚本需要本机已有 Java 8 Nashorn 和可用的 GM 音色库，可通过 `--jjs`、`--soundbank`、`--cli` 指定路径。Studio 将三个持续音分别按十二平均律和 31 平均律转成普通弯音 MIDI。Java MidiSystem 打开两个成品文件，将其中的 RPN、弯音、音符等事件交给 Gervill 离线发声。对陶笛音色的三个稳定窗口独立测频，键 70 实测升 16.1973 音分（预期 16.1290），键 71 降 6.4925 音分（预期 6.4516），参考键保持不变。初选的方波音色自身相对 A4 的偏差超过 8 音分门限，同一门限下陶笛通过。结果说明这一音色能够重放目标变化，不能据此推断所有 GM 采样音色精确。测频脚本和[结果](../evidence/bend-host.json)可分发，系统音色库、该音源生成的波形和 Java 程序本体均不随工程交付。

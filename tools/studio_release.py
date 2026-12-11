@@ -177,6 +177,7 @@ def verify(audio_dir):
             'compat-0.2-surge.json': {'cli_sha256': PRODUCTS[1]},
             'studio-browser.json': {'html_sha256': PRODUCTS[2], 'cli_sha256': PRODUCTS[3]},
             'studio-cli.json': {'studio_cli_sha256': PRODUCTS[3]},
+            'bend-host.json': {'cli_sha256': PRODUCTS[3]},
         }
         for file, fields in bindings.items():
             evidence = json_file(src / 'evidence' / file)
