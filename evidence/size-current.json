@@ -1,0 +1,305 @@
+{
+  "repo": "KeyTemper",
+  "revision": "cd9b3ebb880ae3dd757465ecc35772dcd20024e1",
+  "production_sloc": 6716,
+  "per_language": {
+    "MoonBit": 6238,
+    "JS": 478
+  },
+  "per_component": {
+    "moonbit_library": {
+      "sloc": 5232,
+      "without_punctuation_only": 4066
+    },
+    "moonbit_js_bridge": {
+      "sloc": 1006,
+      "without_punctuation_only": 808
+    },
+    "handwritten_js": {
+      "sloc": 478,
+      "without_punctuation_only": 418
+    }
+  },
+  "also_excluding_punctuation_only": {
+    "MoonBit": 4874,
+    "JS": 418
+  },
+  "files": {
+    "bend/allocator.mbt": {
+      "language": "MoonBit",
+      "sloc": 297,
+      "without_punctuation_only": 237,
+      "sha256_lf": "ce98d2b089cc7a7e04b1888e1037a150438a2df0d898168ef3f88f194e9b2c93"
+    },
+    "bend/pitch.mbt": {
+      "language": "MoonBit",
+      "sloc": 131,
+      "without_punctuation_only": 102,
+      "sha256_lf": "6e45cdf3df642281bdf13b00a09b1c0f292a98d37c54fc091fa9443fb86f96c4"
+    },
+    "bridge/bridge.mbt": {
+      "language": "MoonBit",
+      "sloc": 36,
+      "without_punctuation_only": 29,
+      "sha256_lf": "23cc08a1589127a52f492417afa7b7b6f565d210e6f9596b7d2ccbb73662708d"
+    },
+    "bridge_mts/api.mbt": {
+      "language": "MoonBit",
+      "sloc": 244,
+      "without_punctuation_only": 184,
+      "sha256_lf": "d67da9278e15ee1847654d2a348de0c2503a7639021c48811fabafedc0de3b1e"
+    },
+    "bridge_mts/export.mbt": {
+      "language": "MoonBit",
+      "sloc": 103,
+      "without_punctuation_only": 86,
+      "sha256_lf": "995a674e23fb31335b5663eda54c5bce30b4066b92d4145bf55ba5f68823d1e1"
+    },
+    "bridge_pitch/pitch.mbt": {
+      "language": "MoonBit",
+      "sloc": 56,
+      "without_punctuation_only": 49,
+      "sha256_lf": "b45c42f691846a8aaa770b0d367c31a751f889c315b8192449139bd4cacc252b"
+    },
+    "bridge_render/bridge.mbt": {
+      "language": "MoonBit",
+      "sloc": 104,
+      "without_punctuation_only": 87,
+      "sha256_lf": "cf42c746174650fc7c53fe2fdaae250008f91a6950bc5e48990f2cb4cb2f986a"
+    },
+    "bridge_render/inspect.mbt": {
+      "language": "MoonBit",
+      "sloc": 73,
+      "without_punctuation_only": 59,
+      "sha256_lf": "461a03bc9d37cdb838162a4c85395ceeaf74dd2b08516a0c21f02d5f89e40f75"
+    },
+    "bridge_score/scale_api.mbt": {
+      "language": "MoonBit",
+      "sloc": 92,
+      "without_punctuation_only": 68,
+      "sha256_lf": "c465d1838850eaf7ea8b5c5ca3bc5f9dacde647103200d82d26669b4b3421c24"
+    },
+    "bridge_score/score_api.mbt": {
+      "language": "MoonBit",
+      "sloc": 298,
+      "without_punctuation_only": 246,
+      "sha256_lf": "01a708261c84d6d8a9f9c298d0ddbcc088c356a2c21994a5c30224c7b5fc78e5"
+    },
+    "exchange.mbt": {
+      "language": "MoonBit",
+      "sloc": 268,
+      "without_punctuation_only": 202,
+      "sha256_lf": "30f72bf727c3ba4dce9352f1ced2621b700d2cb3d75907e6c92b351dc42008df"
+    },
+    "mts/decode.mbt": {
+      "language": "MoonBit",
+      "sloc": 187,
+      "without_punctuation_only": 139,
+      "sha256_lf": "45ec9add17676ddab7877e9fbcd60cad89e478126b1d0ecc5aa1b3d3901de886"
+    },
+    "mts/encode.mbt": {
+      "language": "MoonBit",
+      "sloc": 200,
+      "without_punctuation_only": 149,
+      "sha256_lf": "5091d23d3d704220d8f48e9ca45f253ca771b04c3442cf3c7634789cde0fc2d6"
+    },
+    "mts/pitch.mbt": {
+      "language": "MoonBit",
+      "sloc": 106,
+      "without_punctuation_only": 78,
+      "sha256_lf": "50b3cf6edf4008bb92732455f1a30b8b58fd7cc3cbae3b06c1691c59c00fa591"
+    },
+    "mts/projection.mbt": {
+      "language": "MoonBit",
+      "sloc": 81,
+      "without_punctuation_only": 63,
+      "sha256_lf": "33fae60c72b847f1210df75a2b9c14bcc1509cf2a8d8c6e2d9b010f9d7245aca"
+    },
+    "mts/receiver.mbt": {
+      "language": "MoonBit",
+      "sloc": 267,
+      "without_punctuation_only": 200,
+      "sha256_lf": "3bc8f1f56ca46108d0442f34e0dd67be479a16a383daa7094827a81a8de9451b"
+    },
+    "mts/stream_reader.mbt": {
+      "language": "MoonBit",
+      "sloc": 109,
+      "without_punctuation_only": 84,
+      "sha256_lf": "931ea2016db9f5b49da767f648c09056c1158d55233a75958210d7cca66224dc"
+    },
+    "mts/transfer.mbt": {
+      "language": "MoonBit",
+      "sloc": 122,
+      "without_punctuation_only": 98,
+      "sha256_lf": "0e1342f3709519bec7411bbb3427179833ccf67e9b4837cd71c888c9e5c01380"
+    },
+    "mts/types.mbt": {
+      "language": "MoonBit",
+      "sloc": 123,
+      "without_punctuation_only": 89,
+      "sha256_lf": "195a18c25e76e51ad359a433d67c1ae29b46df59262e66556a035f7e43a068e6"
+    },
+    "mts/wiretext.mbt": {
+      "language": "MoonBit",
+      "sloc": 46,
+      "without_punctuation_only": 37,
+      "sha256_lf": "0304234f4765cd5625da30b5ef821f28791ff87260f62bb0cfd3761dc4a8da1a"
+    },
+    "parser.mbt": {
+      "language": "MoonBit",
+      "sloc": 275,
+      "without_punctuation_only": 213,
+      "sha256_lf": "481dcc8f4ce84bfa884f1f0fd6d09c21c7be5365beb77ee4752f9763d94bc14a"
+    },
+    "render/engine.mbt": {
+      "language": "MoonBit",
+      "sloc": 240,
+      "without_punctuation_only": 192,
+      "sha256_lf": "77250bda79ff7eb21d66c48d0a3d5bf4863d3f46e2672b305f9491b49f7444d0"
+    },
+    "render/pcm.mbt": {
+      "language": "MoonBit",
+      "sloc": 44,
+      "without_punctuation_only": 37,
+      "sha256_lf": "bd5589d25c0640d3d479191f5a9dd39dfb0b5a24d28ba373acd67d08c2aa7ea0"
+    },
+    "render/pitch.mbt": {
+      "language": "MoonBit",
+      "sloc": 172,
+      "without_punctuation_only": 142,
+      "sha256_lf": "f4a1ecdb31fc80abb33e58d6bf524e9be7a5572e3cd5d07df2d89f8f6487cf94"
+    },
+    "render/riff.mbt": {
+      "language": "MoonBit",
+      "sloc": 239,
+      "without_punctuation_only": 188,
+      "sha256_lf": "9548a7789bba6adef49402405d8fba6e4c04c0de1f72c75bc74762b50674428d"
+    },
+    "render/types.mbt": {
+      "language": "MoonBit",
+      "sloc": 97,
+      "without_punctuation_only": 74,
+      "sha256_lf": "0798127fc8d5b0815406d3c8ac5a18881e3a08da93cfc2c0a575691b102cbf7c"
+    },
+    "render/voice.mbt": {
+      "language": "MoonBit",
+      "sloc": 106,
+      "without_punctuation_only": 84,
+      "sha256_lf": "081cb49987f1878ba462590c7b7a92c6027c1a9a8f7a41bd69fe541e46b9bcee"
+    },
+    "scalework.mbt": {
+      "language": "MoonBit",
+      "sloc": 174,
+      "without_punctuation_only": 135,
+      "sha256_lf": "c0b0d948902ea65032c223c05a0b53efc3ddd2c93a162f787a596efdeb1bc47c"
+    },
+    "score/arrange.mbt": {
+      "language": "MoonBit",
+      "sloc": 285,
+      "without_punctuation_only": 223,
+      "sha256_lf": "576dc96cd737ed7662b4870c60233b6f58498ecfbb9c424fdd3e7254936751a9"
+    },
+    "score/preview.mbt": {
+      "language": "MoonBit",
+      "sloc": 143,
+      "without_punctuation_only": 113,
+      "sha256_lf": "bec535f3767e24808d7fe758a866c3ccac0b07928ecde0fc369b1629e95c8d88"
+    },
+    "score/profile.mbt": {
+      "language": "MoonBit",
+      "sloc": 134,
+      "without_punctuation_only": 106,
+      "sha256_lf": "9f9bc406aa4a7b6eafaf3949e06b2c8adc5f5f79099aa62ffa09cc28bc38cba4"
+    },
+    "smf/codec.mbt": {
+      "language": "MoonBit",
+      "sloc": 223,
+      "without_punctuation_only": 174,
+      "sha256_lf": "107b5f389617672f1096231180ab55e91fb96fd67f9eeb43d2b9e85646d7b243"
+    },
+    "smf/expression.mbt": {
+      "language": "MoonBit",
+      "sloc": 217,
+      "without_punctuation_only": 170,
+      "sha256_lf": "d7bd7cae918ec72a34d594ff6b11cca6321505595c0d726994c30bd0d8293879"
+    },
+    "smf/meter.mbt": {
+      "language": "MoonBit",
+      "sloc": 136,
+      "without_punctuation_only": 106,
+      "sha256_lf": "ba9ac1669da3f7e5402b5908da7aa0734b89565c583b66538d6d379f38e0d46d"
+    },
+    "smf/performance.mbt": {
+      "language": "MoonBit",
+      "sloc": 234,
+      "without_punctuation_only": 194,
+      "sha256_lf": "d40409815937f39a47e2a83719615005becf15ab8332e549170fe8b59f721220"
+    },
+    "smf/pitch.mbt": {
+      "language": "MoonBit",
+      "sloc": 158,
+      "without_punctuation_only": 125,
+      "sha256_lf": "3c3b5ed5cbacbae9784adabc8b505baa9d515dd4f318a099f927726f433c99bd"
+    },
+    "smf/time.mbt": {
+      "language": "MoonBit",
+      "sloc": 120,
+      "without_punctuation_only": 94,
+      "sha256_lf": "a3149945d5e599b79ac349258f9540bf785875f8542e59e89e7e9734dc0eb486"
+    },
+    "smf/types.mbt": {
+      "language": "MoonBit",
+      "sloc": 135,
+      "without_punctuation_only": 97,
+      "sha256_lf": "a1c7efeab90b1eb89c9e297c4aec48d8b1df5d5a1ad51d8fe37ba1889bac7f7e"
+    },
+    "studio/browser.js": {
+      "language": "JS",
+      "sloc": 100,
+      "without_punctuation_only": 90,
+      "sha256_lf": "d4fbf379502496d40bce046c1504b1febb8ccd832b2abc944690a8e6e15129bc"
+    },
+    "studio/cli.mjs": {
+      "language": "JS",
+      "sloc": 153,
+      "without_punctuation_only": 140,
+      "sha256_lf": "29616da0716044bdb47b4a12d21a6cd75f7c75943696551eff4e1d5632b6c246"
+    },
+    "studio/runtime.mjs": {
+      "language": "JS",
+      "sloc": 152,
+      "without_punctuation_only": 121,
+      "sha256_lf": "50ad92b6079199a3bd74a06f97af5e0a28c299dc81d9376c8e10e1bfc52201a5"
+    },
+    "studio/worker.js": {
+      "language": "JS",
+      "sloc": 13,
+      "without_punctuation_only": 12,
+      "sha256_lf": "6f149e499f0ee1edc49dd6c90886a05d328550a7c865a90c5a37c3e8c2a66dc7"
+    },
+    "tools/cli.js": {
+      "language": "JS",
+      "sloc": 22,
+      "without_punctuation_only": 19,
+      "sha256_lf": "2ac3a78e4cdab1cd2c374961a60d45a703af80dc294ab8f8029e76c6147cf82d"
+    },
+    "tools/shared.js": {
+      "language": "JS",
+      "sloc": 16,
+      "without_punctuation_only": 14,
+      "sha256_lf": "3968e37d25ce747cd68958ad1c8a470ed40672af23380dcf3ba297cf49a9b2f9"
+    },
+    "tuning.mbt": {
+      "language": "MoonBit",
+      "sloc": 163,
+      "without_punctuation_only": 121,
+      "sha256_lf": "d29f5cfdddda37e815de3844d664c30dccad1632e8d8b9cab63d8770edb1b3f6"
+    },
+    "web/app.js": {
+      "language": "JS",
+      "sloc": 22,
+      "without_punctuation_only": 22,
+      "sha256_lf": "a3a951d8a81e58ff2dbf43ae983ccc8570ae387bbfdd915e140cf45fd618eda2"
+    }
+  }
+}
