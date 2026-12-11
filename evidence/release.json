@@ -1,0 +1,90 @@
+{
+  "result": "pass",
+  "tested_commit": "855adebaf7c71bbcafa4990745907737e85fe51e",
+  "moon": "moon 0.1.20261021 (a4f8933 2026-10-21) ~\\.moon\\bin\\moon.exe\nmoonc v0.10.17+093cb8f9c (2026-10-21) \\\\?\\<home>\\.moon\\bin\\moonc.exe\nmoonrun 0.1.20261021 (a4f8933 2026-10-21) \\\\?\\<home>\\.moon\\bin\\moonrun.exe\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg",
+  "node": "v24.22.3",
+  "python": "3.13.7",
+  "commands": [
+    {
+      "command": "git init -q",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "command": "moon fmt --check",
+      "exit": 0,
+      "output": "Finished. moon: ran 8 tasks, now up to date"
+    },
+    {
+      "command": "moon check --target js --deny-warn",
+      "exit": 0,
+      "output": "Finished. moon: ran 7 tasks, now up to date"
+    },
+    {
+      "command": "moon test --target js --deny-warn",
+      "exit": 0,
+      "output": "Total tests: 18, passed: 18, failed: 0."
+    },
+    {
+      "command": "moon check --target wasm-gc --deny-warn",
+      "exit": 0,
+      "output": "Finished. moon: ran 3 tasks, now up to date"
+    },
+    {
+      "command": "moon test --target wasm-gc --deny-warn",
+      "exit": 0,
+      "output": "Total tests: 18, passed: 18, failed: 0."
+    },
+    {
+      "command": "moon info",
+      "exit": 0,
+      "output": "Finished. moon: ran 2 tasks, now up to date"
+    },
+    {
+      "command": "python -B tools/build.py",
+      "exit": 0,
+      "output": "KeyTemper.html 283915 2152b57b91ff6aec85cbbb77ad3a94ff11082cf7fd43c730b96e7210b54a20cc\nKeyTemper.mjs 274848 54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f\n\nFinished. moon: ran 3 tasks, now up to date"
+    },
+    {
+      "command": "python -B tools/check_cli.py",
+      "exit": 0,
+      "output": "PASS relocated CLI"
+    },
+    {
+      "command": "python -B tools/check_decimal.py",
+      "exit": 0,
+      "output": "{\"cli_sha256\": \"54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f\", \"corpus_sha256\": \"1785611e6bcae922dfc12fc1189b19fd124a6a7f2231926faaafe7258d523a94\", \"counts\": {\"duplicate_slot\": 30, \"holes\": 27, \"linear\": 8, \"mapped_notes\": 3576, \"negative_formal_octave\": 16, \"negative_slot\": 32, \"non_octave_period\": 41, \"off_range_reference\": 15, \"unmapped_notes\": 2568}, \"decimal_precision\": 65, \"keys_checked\": 6144, \"largest_at_case_and_key\": [8, 126], \"largest_relative_error\": \"2.4201522E-14\", \"method\": \"walk repeating keyboard patterns in two directions, enumerate scale periods multiplicatively in decimal, normalize each ratio by the reference ratio, compare every CLI JSON key including holes\", \"node\": \"v24.22.3\", \"original_generated_scl_kbm_pairs\": 48, \"relative_error_limit\": \"2E-12\", \"result\": \"pass\", \"seed\": 12201269}"
+    },
+    {
+      "command": "moon package",
+      "exit": 0,
+      "output": "Warning: 'repository' field is not set or empty in module manifest\nRunning moon check ...\nFinished. moon: ran 3 tasks, now up to date\nCheck passed\nPackage to \\\\?\\<cwd>\\_build\\publish\\local-keytemper-0.1.0.zip"
+    },
+    {
+      "command": "moon test --target js --deny-warn",
+      "exit": 0,
+      "output": "Total tests: 19, passed: 19, failed: 0."
+    },
+    {
+      "command": "moon test --target wasm-gc --deny-warn",
+      "exit": 0,
+      "output": "Total tests: 19, passed: 19, failed: 0."
+    }
+  ],
+  "library_files": [
+    "LICENSE",
+    "PACKAGE.md",
+    "moon.mod",
+    "moon.pkg",
+    "parser.mbt",
+    "parser_test.mbt",
+    "pkg.generated.mbti",
+    "tuning.mbt",
+    "tuning_wbtest.mbt"
+  ],
+  "artifacts": {
+    "KeyTemper-0.1.0-moonbit.zip": "185228cefa286b4313bd37b245eb5ac7091ecb8600edd7aa9cab955d1ad000dd",
+    "KeyTemper.html": "2152b57b91ff6aec85cbbb77ad3a94ff11082cf7fd43c730b96e7210b54a20cc",
+    "KeyTemper.mjs": "54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f"
+  }
+}
