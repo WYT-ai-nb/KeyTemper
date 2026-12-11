@@ -1,27 +1,47 @@
-# KeyTemper
+# KeyTemper Studio 0.2.0
 
-KeyTemper 是原生 MoonBit 微分音调律库。给它一份 Scala 音阶（SCL）和可选的键盘映射（KBM），即可得到 MIDI 0–127 每个键的实际频率。可直接嵌入乐器或音乐工具，也可以在本机试听、检查空键、导出整张表。
+把一首已有 MIDI 乐曲放进自选的 Scala 音阶，试听真实波形，再导出给其他音乐软件。乐曲的时间、调律和发声是三个独立环节。库在 MoonBit 的 JS、Wasm-GC 后端可用；离线网页和 Node 工具使用同一套 MoonBit 算法。无需上传文件，不控制实体设备。
 
-**直接体验**　解压本地离线包，用桌面 Edge 打开 `KeyTemper.html`。点 **69** 听 440 Hz，点旁边的 **68** 听它与参考音的关系。灰色虚线键在当前演示中没有映射。切换“十二平均律”并点“载入示例”即可比较两种调律。所有计算在本机执行，无需安装、启动服务或连接乐器。不导入文件也能体验。
+## 不装软件就能试
 
-| 用途 | 入口 |
+解压离线包，用 Windows 桌面 Edge 打开 **KeyTemper-Studio.html**。默认有一首原创的七音短句，按“生成试听 WAV”，再点播放器。把“31 平均律”切换为“十二平均律”，重算这首乐曲，即可比较同一个键的音高。可以选自己的 MIDI、SCL 和 KBM 文件，保存 WAV、带弯音的 MIDI 或调律 SysEx。通用 WAV 使用振荡器音色；不模拟完整的 General MIDI 乐器音色库。原单键工作台仍可用 **KeyTemper.html** 打开。
+
+压缩包的 `audio/` 中另有同一段原创旋律的两份 WAV，由未经改动的第三方 MoonBit 项目 **MoonSynth** 实际合成。独立适配器使用上游公开接口；听音文件不是乐器厂商的录音。实测 MIDI 70 的音频频率分别为 466.163800 Hz 和 470.527138 Hz。[接入过程与限制](docs/render.md) · [测频记录](evidence/render-host.json)。
+
+## 命令行
+
+以下命令在解压后的目录运行，需 Node 24。所有文件输出均须是新路径。CLI 的原子写入使用硬链接，目标文件系统需支持硬链接（本机在 NTFS 验证）；失败会报错，不会覆盖旧文件。音频时界单位为秒；命令行 MIDI 通道选项使用 1–16，WAV 通道编号从 0 起。
+
+```sh
+node KeyTemper-Studio.mjs inspect examples/phrase.mid
+node KeyTemper-Studio.mjs render examples/phrase.mid --scl examples/studio31.scl --kbm examples/studio31.kbm --out my-song.wav
+node KeyTemper-Studio.mjs bend examples/phrase.mid --scl examples/studio31.scl --kbm examples/studio31.kbm --out my-song.mid
+node KeyTemper-Studio.mjs pitch-track my-song.mid --csv
+node KeyTemper-Studio.mjs syx-export --scl examples/equal.scl --out equal.syx
+node KeyTemper-Studio.mjs syx-inspect equal.syx
+node KeyTemper-Studio.mjs --help
+```
+
+`table`、`divide`、`rotate`、`select`、`anchor` 和 `scala-from-csv` 用于创建与转换调律；`compare` 和 `keyboard` 帮助判断哪些键发生了变化、哪些音高能保留在弯音范围内。MTS 支持输出前的 `syx-range` 与更新已有音色程序的 `syx-delta`。若两份表没有变化，无 SysEx 消息可发，返回 `written:false` 且不创建文件。普通音高表的空键表示不发声，MTS 中的“不改变”沿用接收端原有音高。两者不能混用。导出绝对调律时默认拒绝越界音，可显式 `--skip-outside` 并检查跳过的键号。
+
+## 开发与复验
+
+| 模块 | 做了什么 |
 |---|---|
-| 调音与试听 | 交付包中的 `KeyTemper.html`。可导入文本或编辑；重新计算后，导出 CSV 或 JSON。 |
-| 批处理 | `node KeyTemper.mjs --csv examples/just-five.scl examples/white-keys.kbm`，结果写到标准输出。需要 Node 24，单文件可移动。 |
-| 集成到 MoonBit | 纯库 ZIP 和 [接口说明](docs/api.md)。`tuning_table` 的输出为 128 个可选频率，空键不会伪装为 0 Hz。 |
-| 核对初审、许可和证据 | [选题调查](docs/research.md)、[承诺和失败条件](docs/commitments.md)、[自查与申报事实](docs/review.md)、[来源与复现](docs/reproduce.md)。 |
+| 根包 | SCL/KBM 解析与写出、频率表、CSV 回存、调律比较 |
+| smf | 标准 MIDI 0/1 文件、拍号和速度图、延音、RPN 和按文件指令计算的分段音高 |
+| bend、score | 量化弯音、分配同时发声的通道、按时段取乐谱、调律乐曲写回 |
+| mts | MIDI Tuning Standard 的请求、整表、单键、八度消息与程序状态 |
+| render | 分块复音合成、WAV 读取与输出、单音检测 |
 
-**数据核验**　固定快照中的 5,401 份公开 SCL 全部解析成功，90,563 个音程由独立十进制实现逐个对照。八组输入的 1,024 键与固定版本 Surge C++ 的映射状态和音高均对齐。另有一组特殊映射出现 68 个频率差异，已保留[两种实现实测和手册计算](evidence/surge.json)。48 组额外输入覆盖非八度、负映射、空位和音域外参考等情况，[6,144 个键](evidence/decimal.json)均经独立高精度模型核对。官方档案验证针对音阶解析，不代表每份文件均已配对试听。
-
-**源码快速验证**　实测 MoonBit 编译器 0.10.17+093cb8f9c、Node 24、Python 3.13。源码下的 `artifacts/` 是生成目录，首次使用从源码构建。
+纯库包为 `KeyTemper-0.2.0-moonbit.zip`。运行下列命令可从源码重建，不依赖第三方乐谱。执行 `tools/studio_release.py verify` 时须在含对应提交的本地 Git 工程中运行。完整复验及公开输入的可选准备见 [验收自查](docs/studio-review.md)。源码 ZIP 不包含外部乐谱、编译器、缓存或参考实现。
 
 ```sh
 moon test --target js --deny-warn
 moon test --target wasm-gc --deny-warn
-python -B tools/build.py
-node artifacts/KeyTemper.mjs --json examples/equal.scl
-python -B tools/check_cli.py
-python -B tools/check_decimal.py
+python -B tools/build_studio.py
+python -B tools/check_studio.py
+python -B tools/source_size.py
 ```
 
-支持的是调律文件与键频转换，未实现完整 Scala 作曲软件、乐器插件、MIDI 设备控制、MTS 消息或外接声卡检定。音阶数据遵循 [Scala 格式说明](https://www.huygens-fokker.org/scala/scl_format.html)，键位遵循 [Scala 键盘映射](https://www.huygens-fokker.org/scala/help.htm#mappings)及明确列出的受支持范围。[Surge XT 文档](https://surge-synth-team.org/surge-xt/microtuning-guide/methods/)说明了真实软件中的使用方式。项目处于本地交付状态，未报名、上传或发布。
+[实现界限](docs/music-scope.md) · [SMF](docs/smf.md) · [MTS](docs/mts.md) · [渲染](docs/render.md) · [Scala API](docs/api.md) · [历史选题调查](docs/research.md) · [申报事实底稿](docs/proposal-facts.md) · [第三方许可](docs/studio-licenses.txt)。`v0.1.0-local` 保存旧版及当时的验收记录。此版本尚未报名、上传或公开发布。

@@ -1,9 +1,9 @@
-name: local-equivalent-checks
+name: verify-keytemper
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  test:
+  check:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -11,12 +11,12 @@ jobs:
         with: {node-version: '24'}
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
-      - name: Install the recorded MoonBit version
+      - name: Install the tested MoonBit build
         run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/moon-install.sh"
-          bash "$RUNNER_TEMP/moon-install.sh" '0.10.17+093cb8f9c'
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/install-moon.sh"
+          bash "$RUNNER_TEMP/install-moon.sh" '0.10.17+093cb8f9c'
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
-      - name: Build and verify
+      - name: Build and test both backends and exercise the released CLI
         run: |
           moon fmt --check
           moon check --target js --deny-warn
@@ -24,5 +24,8 @@ jobs:
           moon test --target js --deny-warn
           moon test --target wasm-gc --deny-warn
           python -B tools/build.py
+          python -B tools/build_studio.py
           python -B tools/check_cli.py
           python -B tools/check_decimal.py
+          python -B tools/check_studio.py
+          moon package

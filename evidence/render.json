@@ -1,0 +1,32 @@
+{
+  "result": "pass",
+  "bridge_sha256": "a43223cadf761c76a71b7e16c026ee38df6d2bc2ae2150d65252f0ccc2aad063",
+  "independent_tools": [
+    "Python wave/struct and crossing interpolation",
+    "algorithmic extensible stereo WAVE with odd padded JUNK",
+    "arithmetic integer PCM statistics"
+  ],
+  "absolute_peak_and_rms_tolerance": 1e-14,
+  "tone_input_hz": 337.5,
+  "tone_measured_hz": 337.5401384082831,
+  "tone_frames_used": 65536,
+  "waveform_pitches_hz": {
+    "sine": [
+      440.0000208712821,
+      493.88329983535164
+    ],
+    "triangle": [
+      440.0000654762002,
+      493.88323916779547
+    ],
+    "saw": [
+      440.0000658021294,
+      493.8831548681988
+    ],
+    "square": [
+      440.0045948637258,
+      493.87858796824156
+    ]
+  },
+  "malformed_cases": 13
+}

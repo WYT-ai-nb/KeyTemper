@@ -1,0 +1,28 @@
+{
+  "cli_sha256": "54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f",
+  "corpus_sha256": "1785611e6bcae922dfc12fc1189b19fd124a6a7f2231926faaafe7258d523a94",
+  "counts": {
+    "duplicate_slot": 30,
+    "holes": 27,
+    "linear": 8,
+    "mapped_notes": 3576,
+    "negative_formal_octave": 16,
+    "negative_slot": 32,
+    "non_octave_period": 41,
+    "off_range_reference": 15,
+    "unmapped_notes": 2568
+  },
+  "decimal_precision": 65,
+  "keys_checked": 6144,
+  "largest_at_case_and_key": [
+    8,
+    126
+  ],
+  "largest_relative_error": "2.4201522E-14",
+  "method": "walk repeating keyboard patterns in two directions, enumerate scale periods multiplicatively in decimal, normalize each ratio by the reference ratio, compare every CLI JSON key including holes",
+  "node": "v24.22.3",
+  "original_generated_scl_kbm_pairs": 48,
+  "relative_error_limit": "2E-12",
+  "result": "pass",
+  "seed": 12201269
+}

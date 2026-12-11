@@ -1,0 +1,51 @@
+{
+  "repo": "KeyTemper",
+  "revision": "34376a7bca7a04260e69e5472596bb93ff7255f6",
+  "production_sloc": 534,
+  "per_language": {
+    "MoonBit": 474,
+    "JS": 60
+  },
+  "also_excluding_punctuation_only": {
+    "MoonBit": 363,
+    "JS": 55
+  },
+  "files": {
+    "bridge/bridge.mbt": {
+      "language": "MoonBit",
+      "sloc": 36,
+      "without_punctuation_only": 29,
+      "sha256_lf": "23cc08a1589127a52f492417afa7b7b6f565d210e6f9596b7d2ccbb73662708d"
+    },
+    "parser.mbt": {
+      "language": "MoonBit",
+      "sloc": 275,
+      "without_punctuation_only": 213,
+      "sha256_lf": "481dcc8f4ce84bfa884f1f0fd6d09c21c7be5365beb77ee4752f9763d94bc14a"
+    },
+    "tools/cli.js": {
+      "language": "JS",
+      "sloc": 22,
+      "without_punctuation_only": 19,
+      "sha256_lf": "2ac3a78e4cdab1cd2c374961a60d45a703af80dc294ab8f8029e76c6147cf82d"
+    },
+    "tools/shared.js": {
+      "language": "JS",
+      "sloc": 16,
+      "without_punctuation_only": 14,
+      "sha256_lf": "3968e37d25ce747cd68958ad1c8a470ed40672af23380dcf3ba297cf49a9b2f9"
+    },
+    "tuning.mbt": {
+      "language": "MoonBit",
+      "sloc": 163,
+      "without_punctuation_only": 121,
+      "sha256_lf": "d29f5cfdddda37e815de3844d664c30dccad1632e8d8b9cab63d8770edb1b3f6"
+    },
+    "web/app.js": {
+      "language": "JS",
+      "sloc": 22,
+      "without_punctuation_only": 22,
+      "sha256_lf": "a3a951d8a81e58ff2dbf43ae983ccc8570ae387bbfdd915e140cf45fd618eda2"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "result": "pass",
+  "mode": "data-level interoperability with the published sample; no cross-backend upstream adoption claim",
+  "module": "CAIMEOX/midi@0.1.0",
+  "registry_source": "https://download.mooncakes.io/user/CAIMEOX/midi/0.1.0.zip",
+  "sha256": "2306c0068efb481f03bd339216184c22e9bb8c1c5e52af06d4dd0e396006dad4",
+  "library_source_targets_in_published_manifest": {
+    "*.mbt": [
+      "native"
+    ]
+  },
+  "fixture_path": "resources/star_wars.mid",
+  "case": {
+    "file": "registry-fixture.mid",
+    "sha256": "d0392932ebdacfff9cdbeaba4703a8bb2beeab6a8c9ff4ca37089803f5c834c2",
+    "tracks": 10,
+    "events": 1648,
+    "notes": 691,
+    "duration_seconds": 26.400000000000002,
+    "grid_positions": 129
+  },
+  "limitations": "The unchanged legacy package contains moon.mod.json and *.mbt targets native only; not represented here as a JS/Wasm integration. External package/fixture stay in ignored cache."
+}

@@ -1,0 +1,22 @@
+{
+  "result": "pass",
+  "method": "Mido 1.3.3 independent decoder, grouped event tick sweep, analytic semitone ratios. Commanded pitch only; not microphone output.",
+  "public": {
+    "file": "upstream.mid",
+    "sha256": "b40fa34940cef2a8ac30d5f6a3dc4a81b0166cec94f68885e0ec13b39e8edc5a",
+    "decoded_bend_events": 305,
+    "segments": 4316,
+    "max_abs_error_hz": 0.0,
+    "ignored_device_sysex": 1,
+    "skipped_channel_10_notes": 888
+  },
+  "custom": {
+    "file": "custom-sensitivity.mid",
+    "sha256": "57f4e7c6e38fc6b82595851c3832864c5bb909968b17793264700956a1882b0b",
+    "decoded_bend_events": 2,
+    "segments": 4,
+    "max_abs_error_hz": 0.0,
+    "ignored_device_sysex": 0,
+    "skipped_channel_10_notes": 0
+  }
+}

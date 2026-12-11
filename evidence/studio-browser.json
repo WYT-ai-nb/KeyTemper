@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "html_sha256": "06d9615765562a19903255624e1942c6fb81883b06f3e64e95580ddf4d605ec1",
+  "cli_sha256": "be6f105b6566518f7682b2ddd3e94c9b0ece809ca34de29b9d2baa5176890275",
+  "platform": "Windows",
+  "node": "v24.22.3",
+  "playwright": "1.60.0",
+  "protocol": "relocated file:// HTML, offline context; distinct real CLI process; browser downloads verified byte-for-byte",
+  "inputs": {
+    "phrase.mid": "345681320cf7fb4da3b52f4a03ecd64424b06508de3a478f2b3a9be067646509",
+    "studio31.scl": "0c77cc833d8f529e535519a434acedf0cbda1f7af78256a84cc0b9778a610224",
+    "studio31.kbm": "24effee76a4c90da328a6c8c38dc83e861684eef87f77bed35d681f7fc326fda",
+    "short.mid": "1a0a3cd7f1f915db0359e141f10b81ac5fe15d65d10e50bd6a98a8fc55861a96",
+    "scale.scl": "e8c3434cbef9f8cbd1502911f869bc557c2e9c29dc94006eea6f25df1f8993a0",
+    "map.kbm": "dfcfae580e64fc6a603192eddcf309bda40a1630b39beb41a916d39d2910aee3"
+  },
+  "downloads": {
+    "demo_render": {
+      "bytes": 659780,
+      "sha256": "994e1bcb351cd965a14bfdaacb6851b00602d6c794d25bfded142ef6f09a58fc",
+      "cli_byte_identical": true,
+      "frames": 164934,
+      "rate": 44100,
+      "channels": 2
+    },
+    "demo_bend": {
+      "bytes": 269,
+      "sha256": "368cd88517413f9637a78da64aa24aa3d09b18a770cce87b126c754407ddc646",
+      "cli_byte_identical": true
+    },
+    "demo_syx": {
+      "bytes": 408,
+      "sha256": "a5e69a7a0b8abedf6d70443d14264376559427405561f4674a03294dced69b92",
+      "cli_byte_identical": true
+    },
+    "custom_render": {
+      "bytes": 112940,
+      "sha256": "84e2ca68a45fbba8eaef2efa1c25a4334f2c314b8f02714d6efba73ffd469623",
+      "cli_byte_identical": true,
+      "frames": 28224,
+      "rate": 44100,
+      "channels": 2
+    },
+    "custom_bend": {
+      "bytes": 114,
+      "sha256": "b70fa23a278c34cabc785ffe3c7f668d4f6645db848e6869a917009de229b994",
+      "cli_byte_identical": true
+    },
+    "custom_syx": {
+      "bytes": 408,
+      "sha256": "65aafb3ebf377c5eedca47a2d7803d6111de3dea23202734c099682fcd6f0a94",
+      "cli_byte_identical": true
+    }
+  },
+  "edge_version": "158.0.4370.61",
+  "initial_inspect_matches_cli": true,
+  "cancel_running_render_on_preset_switch": true,
+  "rejected_and_recovered": [
+    "binary SCL",
+    "truncated SMF",
+    "beyond 60 s browser window"
+  ],
+  "requests_outside_device": [],
+  "page_errors": [],
+  "hw": "Audio element decoded and played WAV with advancing playback clock. No human listening or physical hardware/MIDI testing."
+}

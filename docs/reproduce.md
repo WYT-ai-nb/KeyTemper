@@ -1,5 +1,7 @@
 # 复现与许可
 
+本页的 release.py 指令只适用于历史标签 v0.1.0-local。0.2.0 请使用 tools/studio_release.py，见[新版复验说明](studio-review.md)。下方关于 Scala、Surge 与单键工具的验证仍适用。
+
 从源码构建与运行的最短命令见 [README](../README.md)。从含本地 Git 历史的工程运行 `python -B tools/release.py verify`，会从 HEAD 另取干净目录测试、比较独立分发物，并把纯 MoonBit 库放入只含包和消费者的临时工作区复跑。随后 `python -B tools/release.py seal` 将当前干净交付提交打包。网络不会在这两步被自动调用；重新安装 MoonBit 等工具需单独准备。
 
 ## 三条独立验证路径

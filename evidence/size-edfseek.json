@@ -1,0 +1,57 @@
+{
+  "repo": "EdfSeek",
+  "revision": "bcbf580511b5e4bc7339aee78d4b3312ce7afa92",
+  "production_sloc": 899,
+  "per_language": {
+    "MoonBit": 693,
+    "JS": 206
+  },
+  "also_excluding_punctuation_only": {
+    "MoonBit": 561,
+    "JS": 185
+  },
+  "files": {
+    "bridge/bridge.mbt": {
+      "language": "MoonBit",
+      "sloc": 107,
+      "without_punctuation_only": 91,
+      "sha256_lf": "a809880bf6c7ea3432e608db2a63bd8e289c4ef54a48037bdf665b78f96b4ba8"
+    },
+    "header.mbt": {
+      "language": "MoonBit",
+      "sloc": 245,
+      "without_punctuation_only": 191,
+      "sha256_lf": "b32e9161aaeb4e962a2084a18e2a0d9af99b3469fce4416ef3120ceb53c83e7b"
+    },
+    "host/edfseek.mjs": {
+      "language": "JS",
+      "sloc": 88,
+      "without_punctuation_only": 79,
+      "sha256_lf": "d65cefb2ccf398800d40c65120912dce14a5aed036730e0ec7edfde3b570db5d"
+    },
+    "range.mbt": {
+      "language": "MoonBit",
+      "sloc": 233,
+      "without_punctuation_only": 193,
+      "sha256_lf": "2a08dae3fa2b223f0ee3710c603cbde56c3dfabf015910101f10227b4f3b10fb"
+    },
+    "records.mbt": {
+      "language": "MoonBit",
+      "sloc": 108,
+      "without_punctuation_only": 86,
+      "sha256_lf": "f250692d20690164676f3a7007981a7108772ab36c4fb164cc60155abbeec94b"
+    },
+    "viewer/ui.js": {
+      "language": "JS",
+      "sloc": 97,
+      "without_punctuation_only": 87,
+      "sha256_lf": "e8a31f7f84cba9127d9ddc2bd21cc699e5e51bd882225af99eb35b5e47ddb735"
+    },
+    "viewer/worker.js": {
+      "language": "JS",
+      "sloc": 21,
+      "without_punctuation_only": 19,
+      "sha256_lf": "dfbc5ae338b17bae099ba9bca88cc14c246f6c408259b6788d70880211024e64"
+    }
+  }
+}

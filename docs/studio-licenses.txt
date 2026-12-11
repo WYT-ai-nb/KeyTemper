@@ -1,0 +1,24 @@
+KeyTemper Studio 0.2.0 local distribution
+
+The original KeyTemper source, file-format implementations, host programs, example
+MIDI phrase, mathematical scale and keyboard examples and original performances
+are provided under the project MIT license. Production code was developed with
+AI assistance. The old single-key application retains its original version notice.
+
+This Studio HTML and Node CLI embed compiled MoonBit code. The MoonBit core
+Apache 2.0 license, accompanying NOTICE, compiler license and embedded-code
+exception are included verbatim with this program. The embedded-code permission
+uses the MIT option. See the copyright holders and full terms below.
+
+The optional adapter in integrations/moonsynth targets the public API of
+SDJM5/moonsynth at 2f28c50de6bc288d8ce5f8979335c78ebd8aba32 (Apache 2.0).
+https://github.com/SDJM5/moonsynth/tree/2f28c50de6bc288d8ce5f8979335c78ebd8aba32
+No MoonSynth source, binary or upstream demo music is distributed. The two WAVs
+are generated from an original note and chord sequence using that independent
+software. This test does not imply endorsement or adoption.
+
+Scala and Surge data, a Mido example score, Mido, JZZ, the Java sound library
+and third-party MIDI package test files were used solely for comparison. No
+external music files, sample libraries, sound banks, software binaries, or
+copies of those reference implementations are included. The immutable revisions
+and test-data hashes are recorded in docs/ and evidence/ in the source ZIP.

@@ -1,0 +1,32 @@
+{
+  "result": "pass",
+  "reference": "Mido 1.3.3",
+  "resources": {
+    "mido-1.3.3-py3-none-any.whl": [
+      "https://files.pythonhosted.org/packages/fd/28/45deb15c11859d2f10702b32e71de9328a9fa494f989626916db39a9617f/mido-1.3.3-py3-none-any.whl",
+      "01033c9b10b049e4436fca2762194ca839b09a4334091dd3c34e7f4ae674fd8a"
+    ],
+    "upstream.mid": [
+      "https://api.github.com/repos/craffel/pretty-midi/git/blobs/8e0f81fe144584359c297aa41e0330c4657a163d",
+      "b40fa34940cef2a8ac30d5f6a3dc4a81b0166cec94f68885e0ec13b39e8edc5a"
+    ]
+  },
+  "public": {
+    "file": "upstream.mid",
+    "sha256": "b40fa34940cef2a8ac30d5f6a3dc4a81b0166cec94f68885e0ec13b39e8edc5a",
+    "tracks": 1,
+    "events": 13049,
+    "notes": 4956,
+    "duration_seconds": 361.264781875,
+    "grid_positions": 129
+  },
+  "generated": {
+    "file": "sustain.mid",
+    "sha256": "946b2c2457a77de7d509a672b60ca9528a14a382f80d3905534f492c5edd1356",
+    "tracks": 2,
+    "events": 14,
+    "notes": 2,
+    "duration_seconds": 2.0,
+    "grid_positions": 129
+  }
+}

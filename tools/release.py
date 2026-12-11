@@ -78,6 +78,8 @@ def seal():
     (OUT/'SHA256SUMS.txt').write_bytes((manifest+digest(OUT/KIT)+'  '+KIT+'\n').encode())
     print('SEALED',rev,digest(OUT/KIT))
 if __name__=='__main__':
+    if '0.1.0' not in (R/'moon.mod').read_text(encoding='utf8'):
+        raise SystemExit('This historical release script targets v0.1.0-local. Use tools/studio_release.py for Studio 0.2.')
     if not __debug__:raise SystemExit('Do not disable Python assertions')
     p=argparse.ArgumentParser();p.add_argument('command',choices=['verify','seal']);args=p.parse_args()
     WORK.mkdir(exist_ok=True);OUT.mkdir(exist_ok=True)

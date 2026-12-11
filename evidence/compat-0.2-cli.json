@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "node": "v24.22.3",
+  "standalone_sha256": "54288af1661a396a0c3c98b7ceb710af15f77799d763502da64b4852293c1e9f",
+  "error_cases": 11,
+  "keys_checked_per_format": 128,
+  "checks": [
+    "relocated CLI and ESM import",
+    "runtime can only read temporary directory",
+    "all 12-TET frequencies analytically checked",
+    "CSV vs JSON including holes",
+    "malformed inputs have exit 2 and empty stdout",
+    "UTF-8 BOM and Latin-1"
+  ]
+}

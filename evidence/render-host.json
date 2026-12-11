@@ -1,0 +1,71 @@
+{
+  "upstream": "https://github.com/SDJM5/moonsynth",
+  "commit": "2f28c50de6bc288d8ce5f8979335c78ebd8aba32",
+  "archive_sha256": "01995793123b313488a0616ec7e87c7f8382f5553ef345dbc6c2234c87696bff",
+  "source_unchanged": true,
+  "sample_rate": 24000,
+  "stereo_frames_per_file": 90000,
+  "upstream_meantone_files_sha256": [
+    "70fbcf5ea1cb73ff3b76bbbc1164c51048159ac77d5c7f62f2769aae65164855",
+    "a0042084e47b5b7c988e481bcee9966297e61080659f94ba1d56e9e44c350475"
+  ],
+  "input_notes": [
+    69,
+    70,
+    71,
+    69
+  ],
+  "last_chord": [
+    69,
+    70,
+    71
+  ],
+  "measurement": "interpolated rising zero crossings on 0.13\u20130.55 s of each isolated note; finite Hann projections on simultaneous chord",
+  "exports": {
+    "equal": {
+      "expected_hz": [
+        440.0,
+        466.1637615180899,
+        493.8833012561241,
+        440.0
+      ],
+      "measured_hz": [
+        439.99999353241736,
+        466.16379985897754,
+        493.88328831151534,
+        439.99999353241736
+      ],
+      "chord_magnitudes": [
+        0.1405568370525031,
+        0.14052615495459858,
+        0.14054462740436674
+      ],
+      "wav_sha256": "a6b1a2fd5bd26f5b4b97f18ca9015a30e5680913d964d91776b597423707959a"
+    },
+    "meantone31": {
+      "expected_hz": [
+        440.0,
+        470.5270673712696,
+        492.04622201311946,
+        440.0
+      ],
+      "measured_hz": [
+        439.99999353241736,
+        470.5271384834717,
+        492.04623329951585,
+        439.99999353241736
+      ],
+      "chord_magnitudes": [
+        0.14057945551972376,
+        0.14058609377688405,
+        0.1405747364370892
+      ],
+      "wav_sha256": "9abd2a4f98338a97b36869655c340e922af02f06bb545981121e81a93be8b22a"
+    }
+  },
+  "adapter_test_backends": [
+    "js",
+    "wasm-gc"
+  ],
+  "result": "pass"
+}

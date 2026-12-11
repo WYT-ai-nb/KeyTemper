@@ -1,0 +1,40 @@
+{
+  "result": "pass",
+  "node": "v24.22.3",
+  "java": "1.8.0_144-b01",
+  "receiver": "com.sun.media.sound.SoftTuning.load/getTuning; no audio device",
+  "bridge_sha256": "2e6b60df5eecefb68691f65b2b52617d5d951aa62b9854780a2ae01793bde8ee",
+  "jzz_version": "1.9.6",
+  "jzz_js_sha256": "33a333215fb82db776ebca4a3c966fc4e06cc15248238f1bc5e2d141f915d5da",
+  "wire_comparisons": {
+    "request": 2,
+    "single_key_messages": 2,
+    "channel_octave": 4
+  },
+  "java_tables": [
+    "sparse--1-false",
+    "sparse--1-true",
+    "sparse-25-false",
+    "sparse-25-true",
+    "two--1",
+    "two-25",
+    "octave-false-32769-false",
+    "octave-false-32769-true",
+    "octave-false--1-false",
+    "octave-true-32769-false",
+    "octave-true-32769-true",
+    "octave-true--1-false",
+    "surge-factory-Pythagorean"
+  ],
+  "java_keys": 1664,
+  "max_abs_error_cents": 0.0029296875,
+  "max_allowed_cents": 0.003052,
+  "public_case": {
+    "scl": "5ebd9f6af27cb7b9d30f436f4f445ff0893fbbe5398cd1c3510f29e1e53dc6fe",
+    "kbm": "4b5bf36b3982f53b42f57ef4249ec839ac5e962d4373a2723e34f53d2c45eeda",
+    "in_range": 127,
+    "omitted_keys": [
+      0
+    ]
+  }
+}
