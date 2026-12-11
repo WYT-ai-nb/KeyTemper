@@ -1,0 +1,13 @@
+.work/
+.git/
+.github/
+_build/
+evidence/
+tools/
+docs/
+examples/
+bridge/
+README.md
+artifacts/
+licenses/
+web/

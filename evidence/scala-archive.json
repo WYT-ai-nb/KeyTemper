@@ -1,0 +1,22 @@
+{
+  "source": "https://www.huygens-fokker.org/docs/scales.zip",
+  "archive_sha256": "d2218f2fa6acd3b11c116e0626bd178af927636e2ed26d0ab7a4c27741b97b9a",
+  "archive_bytes": 1688704,
+  "members": 5401,
+  "encoding": "ISO-8859-1 per Scala archive guidance; archive kept outside release. No source lines or complete scales are embedded in this report.",
+  "method": "Fresh JS release build of parser.mbt alone. Each .scl passes directly to parse_scl. For successful parses Python Decimal (38 digits) independently checks the description, count and every interval in cents. Bounds rel=1e-13, abs=1e-9 cents.",
+  "accepted_files": 5401,
+  "rejected_files": 0,
+  "rejection_causes": {},
+  "rejections": [],
+  "oracle_mismatches": [],
+  "intervals_compared": 90563,
+  "maximum_abs_error_cents": 1.8189894035458565e-12,
+  "maximum_error_file": "scl/dean_81primes.scl",
+  "limits": "Parsing and numeric comparison only; no claim all scales are playable, no coverage of .kbm files from this archive.",
+  "tools": {
+    "node": "v24.22.3",
+    "moon": "moon 0.1.20261021 (a4f8933 2026-10-21)\n\nFeature flags enabled: rr_moon_mod,rr_moon_pkg"
+  },
+  "parser_sha256": "481dcc8f4ce84bfa884f1f0fd6d09c21c7be5365beb77ee4752f9763d94bc14a"
+}

@@ -1,0 +1,189 @@
+{
+  "checked_date_local": "2026-12-11",
+  "time_zone": "Asia/Shanghai",
+  "scope": "Public metadata and repository search. Results not evidence of absence in unpublished entries or source code without matching metadata.",
+  "moon_cakes": {
+    "url": "https://mooncakes.io/api/v0/modules",
+    "module_rows": 4381,
+    "sha256_http_body_decoded_as_UTF8": "069692664fcdf8e7b8c525165055ea23a87810ee4c31ce4facf9cb76ac95eaa4",
+    "searched_fields": [
+      "name",
+      "description",
+      "keywords"
+    ],
+    "search_method": "case-insensitive regex on each row with concatenated fields; catalog contains latest version per returned entry",
+    "direct_regex": "microton|micro.tun|temperament|\\bkbm\\b|(?<![\\w-])scl(?![\\w-])|scala (?:tuning|scale)|keyboard.?mapping|intonation",
+    "direct_hits": [],
+    "broad_scala": [
+      "moonbit-community/tree-sitter-scala@0.26.3",
+      "vigoo/desert@0.1.0"
+    ],
+    "broad_tuning_or_Chinese": [
+      "Luna-Flow/mare_mark@0.4.2",
+      "mizchi/differencial_ecs@0.1.2",
+      "mizchi/differentiable_ecs@0.2.3"
+    ],
+    "midi_music_theory_synth": [
+      "CAIMEOX/midi@0.1.0",
+      "hyl-star/moonsic@0.1.0",
+      "maya0513/music@0.2.0",
+      "xiguaAp6y3/moon_sf2@0.1.1",
+      "Zcxssxx/moonbit-music-theory@0.1.2",
+      "zmjknn/moon_sfx@0.1.4"
+    ]
+  },
+  "github_search": [
+    {
+      "q": "microtonal language:MoonBit",
+      "url": "https://github.com/search?type=repositories&q=microtonal%20language%3AMoonBit",
+      "names": []
+    },
+    {
+      "q": "temperament language:MoonBit",
+      "url": "https://github.com/search?type=repositories&q=temperament%20language%3AMoonBit",
+      "names": []
+    },
+    {
+      "q": "tuning language:MoonBit",
+      "url": "https://github.com/search?type=repositories&q=tuning%20language%3AMoonBit",
+      "names": [
+        "mizchi/differentiable_ecs",
+        "Luna-Flow/mare_mark"
+      ]
+    },
+    {
+      "q": "Scala scale language:MoonBit",
+      "url": "https://github.com/search?type=repositories&q=Scala%20scale%20language%3AMoonBit",
+      "names": []
+    },
+    {
+      "q": "keyboard mapping language:MoonBit",
+      "url": "https://github.com/search?type=repositories&q=keyboard%20mapping%20language%3AMoonBit",
+      "names": []
+    },
+    {
+      "q": "microtonal moonbit in:name,description,readme",
+      "url": "https://github.com/search?type=repositories&q=microtonal%20moonbit%20in%3Aname%2Cdescription%2Creadme",
+      "names": [
+        "hexadecimal233/awesome_stars"
+      ]
+    },
+    {
+      "q": "temperament moonbit in:name,description,readme",
+      "url": "https://github.com/search?type=repositories&q=temperament%20moonbit%20in%3Aname%2Cdescription%2Creadme",
+      "names": [
+        "maya0513/music.mbt",
+        "sdjm5/moonsynth",
+        "2459822546/NyaCSV",
+        "zhangshun-123/NyaCSV",
+        "zmjknn/moon_sfx"
+      ]
+    },
+    {
+      "q": "KeyTemper in:name",
+      "url": "https://github.com/search?type=repositories&q=KeyTemper%20in%3Aname",
+      "names": [
+        "edorfaus/keytemper",
+        "arjen007/keytemper"
+      ]
+    },
+    {
+      "q": "\".kbm\" language:MoonBit in:readme",
+      "url": "https://github.com/search?type=repositories&q=%22.kbm%22%20language%3AMoonBit%20in%3Areadme",
+      "names": []
+    },
+    {
+      "q": "\"microtuning\" language:MoonBit in:readme",
+      "url": "https://github.com/search?type=repositories&q=%22microtuning%22%20language%3AMoonBit%20in%3Areadme",
+      "names": []
+    },
+    {
+      "q": "\"intonation\" language:MoonBit in:readme",
+      "url": "https://github.com/search?type=repositories&q=%22intonation%22%20language%3AMoonBit%20in%3Areadme",
+      "names": [
+        "maya0513/music.mbt"
+      ]
+    },
+    {
+      "q": "\"scala tuning\" in:readme moonbit",
+      "url": "https://github.com/search?type=repositories&q=%22scala%20tuning%22%20in%3Areadme%20moonbit",
+      "names": []
+    },
+    {
+      "q": "\"keyboard mapping\" in:readme language:MoonBit",
+      "url": "https://github.com/search?type=repositories&q=%22keyboard%20mapping%22%20in%3Areadme%20language%3AMoonBit",
+      "names": [
+        "sdjm5/moonchip"
+      ]
+    },
+    {
+      "q": "\"microtonal\" in:readme language:MoonBit",
+      "url": "https://github.com/search?type=repositories&q=%22microtonal%22%20in%3Areadme%20language%3AMoonBit",
+      "names": []
+    },
+    {
+      "q": "\"n-edo\" in:readme language:MoonBit",
+      "url": "https://github.com/search?type=repositories&q=%22n-edo%22%20in%3Areadme%20language%3AMoonBit",
+      "names": [
+        "maya0513/music.mbt"
+      ]
+    }
+  ],
+  "reviewed_readme_commits": [
+    [
+      "maya0513/music.mbt",
+      "7a62185460bdef8336384a7090870fac5ec27421"
+    ],
+    [
+      "sdjm5/moonsynth",
+      "2f28c50de6bc288d8ce5f8979335c78ebd8aba32"
+    ],
+    [
+      "guolei-dev-2/moonbit-touchstone",
+      "5e6c548dec617cf0e582b1587c54243258bbc907"
+    ],
+    [
+      "LP-XXX/moonmo",
+      "d0a9da94a4a656815c2741c4781872bb4ffd05ac"
+    ],
+    [
+      "YanFangNie/moongettext",
+      "7ef95764ed37b47d4b8fabe1a6ed12c719850437"
+    ]
+  ],
+  "criterion": "A direct existing library would need a public way to ingest SCL plus KBM and consume the resulting key mapping, including holes and non-octave tuning. Plain equal-temperament conversion or a separate keyboard input mapping is adjacent.",
+  "rules": {
+    "official_source": "https://github.com/moonbitlang/Hackathon2026/blob/7d21879969c2b321d3f5deb37d631028272ef935/src/App.tsx",
+    "guide": "https://assets.mooncakes.io/skills/Milky2018/osc2026-guide@0.1.0/references/2026-09-12-hackathon-research.md",
+    "guide_sha256": "a4582b66915fd2fe84e444f74b4d26c5690b984bef64960b67aadcc612e25d75",
+    "selection": "https://assets.mooncakes.io/skills/Milky2018/osc2026-guide@0.1.0/references/project-selection.md",
+    "selection_sha256": "19ed8cb4881a734339b93f214d7e821d028d15928f61ccd012c9f9aabad6042c"
+  },
+  "baselines": {
+    "format": "https://www.huygens-fokker.org/scala/scl_format.html",
+    "keyboard": "https://www.huygens-fokker.org/scala/help.htm#mappings",
+    "production": "https://surge-synth-team.org/surge-xt/microtuning-guide/methods/",
+    "CXX_reference": "https://github.com/surge-synthesizer/tuning-library/tree/d6fcc08f938cc2ad812b82f83e59e2b4070afdb7",
+    "reference_license": "https://github.com/surge-synthesizer/tuning-library/blob/d6fcc08f938cc2ad812b82f83e59e2b4070afdb7/LICENSE.md",
+    "deployed_scale_and_mapping_folder": "https://github.com/surge-synthesizer/surge/tree/4bf71e6ad022e2b6d57e535cd67b404a4718f331/resources/data/tuning_library/Equal%20Linear%20Temperaments%2017-71"
+  },
+  "external_alternatives": [
+    {
+      "url": "https://toolquill.net/music-production/scala-scl-kbm-microtuning-inspector",
+      "verified_fields": [
+        "SCL and KBM browser inspection",
+        "frequency comparison and retained unmapped keys",
+        "Web Audio audition"
+      ]
+    },
+    {
+      "url": "https://github.com/xenharmonic-devs/scale-workshop",
+      "verified_fields": [
+        "browser scale design",
+        "audition",
+        "tuning conversion"
+      ]
+    }
+  ],
+  "interop_issue": "https://github.com/surge-synthesizer/tuning-library/issues/68"
+}
