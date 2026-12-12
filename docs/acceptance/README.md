@@ -1,8 +1,21 @@
 # KeyTemper Studio 0.2.1 评委验收说明
 
-KeyTemper 把 Scala 音阶（SCL）和键盘映射（KBM）应用到 MIDI 乐曲。音乐制作者可以把转换后的 MIDI 交给独立软音源播放，也可以直接导出 WAV。此次复验的本地标签为 `v0.2.1-local`，源码提交为 `e99ac176d796d2f8f345bb88c75614103f275d9b`。下列结论绑定到这份软件。
+KeyTemper 把 Scala 音阶（SCL）和键盘映射（KBM）应用到 MIDI 乐曲。音乐制作者可以把转换后的 MIDI 交给独立软音源播放，也可以直接导出 WAV。软件基线为 `e99ac17`，公开发行标签 `v0.2.1` 指向 `fd9cb06`。本页增补的实测沿用已发行的命令行工具和库包，结果记录内含输入摘要或依赖版本。
 
 正式申报书、完成情况和逐轮复核结果可分别查阅。下文提供复演步骤和逐项证据。[一页申报书](KeyTemper-项目申报书.md) · [项目完成说明](completion.md) · [五轮自审](five-reviews.md)
+
+**增补复核。** 公开提交 `b53e774` 把历史核验、Surge XT 附件复测和 Mooncakes 三库联用接入 GitHub Actions。托管 Ubuntu 从完整仓库和公开输入独立运行，所有步骤通过。下文另标明本机音源复验的环境。[增补提交](https://github.com/WYT-ai-nb/KeyTemper/commit/b53e774699c24ba5b892d360b8f616ff68b0a17d) · [成功的公开运行](https://github.com/WYT-ai-nb/KeyTemper/actions/runs/48923357674)
+
+## 评委可独立复查的四个问题
+
+| 复查目标 | 操作和判据 |
+|---|---|
+| 谁在何时做了哪些工作 | 对照 [16 次原始提交与署名](history.md)，完整克隆可用 `python -B tools/verify_history.py --online` 核对公开版本、两次 CI 和发行附件。 |
+| 用户是否真的遇到过这个问题 | [作曲者需求及历史故障](demand.md)附公开原帖。用 Surge XT 用户的原始音阶、映射和 Scala 参考值逐键对照。只测 400 Hz 参考键会漏掉错误。 |
+| 能否与 MoonBit 现有音乐库一起用 | 在全新工程从注册表解析三个包，输入乐谱和同一份 SCL，换用两份 KBM，检验指定键的差别。[双后端联用证据](interop.md) |
+| 遇到已有弯音和通道耗尽怎么办 | 用[复演手册](walkthrough.md)演示严格拒绝、调律程序选择和独立分轨。Gervill 的结果有两个通道和四个测量窗口组，可逐项对比。 |
+
+以上案例和联用试验反映了公开需求与技术可用性。联用由本项目发起，目前没有上游团队采用本库的确认记录。
 
 ## 用一个键核对整条工作流
 

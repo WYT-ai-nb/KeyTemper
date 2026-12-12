@@ -27,13 +27,19 @@ node KeyTemper-Studio.mjs --help
 
 如果弯音文件所需的并发通道超过单个 MIDI 接收器的容量，`stems` 会生成同步的多份 MIDI。让每份文件从同一位置开始，并分别路由到独立音源实例或 MIDI 端口。按需开启 `--simplify`，再检查 `manifest.json` 中省略的原曲表情数。具体限制见[实现边界](docs/music-scope.md)。
 
+## 一个音阶，两种实际键盘布局
+
+用公开版本的 `maya0513/music` 写入四个音，KeyTemper 读取相同的 31 平均律音阶和两份不同的 KBM，最后用 `maya0513/audio` 解码 WAV。两次演奏的 A4 都是 440 Hz，G♯5 却从约 841.51 Hz 变到 822.91 Hz。这正是开发者需要处理键盘映射的地方。另用用户提交给 Surge XT 的历史样例对照，128 键均符合随帖的 Scala 参考表。[三库联用](docs/acceptance/interop.md) · [公开需求和故障复验](docs/acceptance/demand.md)
+
+原曲已有弯音轮动作时，先用 `pitch-track` 检查音高变化。支持 MTS 整表和程序选择的软音源可以单独加载调律表。我们在 Gervill 上重放原始乐句，50 音分的弯音实测保留 49.94 音分。[原曲与通道对照](docs/acceptance/walkthrough.md)
+
 ## 评委复演与公开发行
 
-用离线成品中的同一个键，依次核对 Scala 目标频率、导出 MIDI 的弯音以及 WAV 实测音高。评委手册给出七条命令、预期数值和各项失败条件。[评委验收说明](docs/acceptance/README.md) · [一页申报书](docs/acceptance/KeyTemper-项目申报书.md) · [五轮自审](docs/acceptance/five-reviews.md)
+用离线成品中的同一个键，依次核对 Scala 目标频率、导出 MIDI 的弯音以及 WAV 实测音高。评委手册给出七条命令、预期数值和各项失败条件。[评委验收说明](docs/acceptance/README.md) · [一页申报书](docs/acceptance/KeyTemper-项目申报书.md) · [开发记录与署名](docs/acceptance/history.md) · [五轮自审](docs/acceptance/five-reviews.md)
 
 在自己的 MoonBit 工程中运行 `moon add WYT-ai-nb/keytemper@0.2.1` 安装六个库包。公开安装复验逐一核对了 62 个文件，JS 和 Wasm-GC 均通过六包联合示例与 README 示例。仓库中用于构建网页和 CLI 的开发模块名为 `local/keytemper`。[正式库包](https://download.mooncakes.io/user/WYT-ai-nb/keytemper/0.2.1.zip) · [安装实测](evidence/registry-install-0.2.1.json) · [安装与构建](docs/mooncakes.md)
 
-发行工程提交 `65007b0` 已通过 GitHub 托管 Ubuntu 24.04 的完整 CI。[该次运行](https://github.com/WYT-ai-nb/KeyTemper/actions/runs/48845684543) · [main 分支 CI](https://github.com/WYT-ai-nb/KeyTemper/actions/workflows/test.yml?query=branch%3Amain) · [本地重跑](docs/ci.md)
+增补提交 `b53e774` 在 GitHub 托管 Ubuntu 24.04 完成构建、历史核对、Surge XT 公开附件复测和三库联用。[该次运行](https://github.com/WYT-ai-nb/KeyTemper/actions/runs/48923357674) · [main 分支 CI](https://github.com/WYT-ai-nb/KeyTemper/actions/workflows/test.yml?query=branch%3Amain) · [本地重跑](docs/ci.md)
 
 ## 开发与复验
 
@@ -55,4 +61,4 @@ python -B tools/check_studio.py
 python -B tools/source_size.py
 ```
 
-[实现界限](docs/music-scope.md) · [SMF](docs/smf.md) · [MTS](docs/mts.md) · [渲染](docs/render.md) · [Scala API](docs/api.md) · [0.2.1 验收复验](docs/acceptance-0.2.1.md) · [历史选题调查](docs/research.md) · [申报事实底稿](docs/proposal-facts.md) · [第三方许可](docs/studio-licenses.txt)。`v0.1.0-local` 保存旧版及当时的验收记录。
+[实现界限](docs/music-scope.md) · [SMF](docs/smf.md) · [MTS](docs/mts.md) · [渲染](docs/render.md) · [Scala API](docs/api.md) · [0.2.1 验收复验](docs/acceptance-0.2.1.md) · [历史选题调查](docs/research.md) · [申报事实底稿](docs/proposal-facts.md) · [第三方许可](docs/studio-licenses.txt)。首版的功能与验收记录保存在[早期提交](https://github.com/WYT-ai-nb/KeyTemper/commit/34376a7)。
