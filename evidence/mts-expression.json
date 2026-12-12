@@ -1,0 +1,107 @@
+{
+  "fixture": "A held MIDI 70 with an upward bend and return, then MIDI 70 on channel 2",
+  "input_sha256": "dee7d307c49a0244ec07bc003729d192dd383bec86e0347f66c6617f48cc94c5",
+  "cli_sha256": "4e74214354d1341a302b6b2c70e423b9b1b0e87990d5512c1af862fbcddf7cd4",
+  "strict_rewrite": "KeyTemper: tick 96: source already contains a noncenter pitch bend; enable simplify to explicitly reduce to note-level playback",
+  "program3_sha256": "1b649995374e0f9d0b4eb9f91a88b45abcab2935804a7b547f15cd1f16f5c6d5",
+  "program3_key70_hz": 470.52776302139335,
+  "segments": [
+    [
+      0,
+      0,
+      96,
+      0
+    ],
+    [
+      0,
+      96,
+      192,
+      0.5
+    ],
+    [
+      0,
+      192,
+      288,
+      0
+    ],
+    [
+      1,
+      336,
+      432,
+      0
+    ]
+  ],
+  "audio_verified": true,
+  "soundbank_sha256": "3229b09b9d7d9f3f4793b0d9b34fe6abc75cfa4a2503c0c90f43ff651ba7f2c0",
+  "expected_retune_cents": 16.12903225806452,
+  "tolerance_cents": 1.25,
+  "observed_shift_cents": {
+    "initial": 16.195933134787094,
+    "raised": 16.074705028971422,
+    "returned": 16.19553432027651,
+    "other_channel": 0.0
+  },
+  "runs": {
+    "source": {
+      "host": {
+        "java": "1.8.0_144-b01",
+        "engine": "Gervill",
+        "bank": "GS sound set (16 bit)",
+        "instruments": 235,
+        "frames": 220500,
+        "wavBytes": 441044,
+        "events": {
+          "noteOn": 2,
+          "programs": [
+            79,
+            79
+          ],
+          "wheelValues": [
+            10240,
+            8192
+          ],
+          "rpnDataEntry": 0
+        }
+      },
+      "median_hz": {
+        "initial": 466.1556686550917,
+        "raised": 479.8330974392709,
+        "returned": 466.15565421364715,
+        "other_channel": 466.1556686550917
+      },
+      "wheel_cents": 50.06503552735839,
+      "return_cents": -5.3633416033132084e-05
+    },
+    "mts": {
+      "host": {
+        "java": "1.8.0_144-b01",
+        "engine": "Gervill",
+        "bank": "GS sound set (16 bit)",
+        "instruments": 235,
+        "frames": 220500,
+        "wavBytes": 441044,
+        "events": {
+          "noteOn": 2,
+          "programs": [
+            79,
+            79
+          ],
+          "wheelValues": [
+            10240,
+            8192
+          ],
+          "rpnDataEntry": 0
+        }
+      },
+      "median_hz": {
+        "initial": 470.53708158922666,
+        "raised": 484.30915049057853,
+        "returned": 470.5369586171194,
+        "other_channel": 466.1556686550917
+      },
+      "wheel_cents": 49.9438074215429,
+      "return_cents": -0.00045244792665631746
+    }
+  },
+  "result": "pass"
+}

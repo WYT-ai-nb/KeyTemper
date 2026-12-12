@@ -16,6 +16,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Set up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -25,6 +26,8 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
+      - name: Verify the published v0.2.1 history and source reports
+        run: python -B tools/verify_history.py
       - name: Install pinned MoonBit for Linux x86-64
         shell: bash
         run: |
@@ -52,3 +55,11 @@ jobs:
           echo "MOON_HOME=$MOON_HOME" >> "$GITHUB_ENV"
       - name: Verify JS, Wasm-GC, the CLIs and the packaged library
         run: python -B tools/check_ci.py
+      - name: Replay the Surge XT keyboard mapping against the published Scala table
+        if: github.event_name != 'pull_request'
+        run: python -B tools/check_public_tuning_case.py --fetch
+      - name: Verify three published Mooncakes packages in a fresh music application
+        if: github.event_name != 'pull_request'
+        run: |
+          moon update
+          python -B tools/check_registry_ensemble.py

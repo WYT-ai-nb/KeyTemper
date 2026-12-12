@@ -1,0 +1,188 @@
+{
+  "result": "pass",
+  "registry_modules": {
+    "WYT-ai-nb/keytemper": {
+      "version": "0.2.1",
+      "source": "registry",
+      "files": 62,
+      "sha256": "6c53d2a548110a21a59c53c0bef6dcea8f877ca6373a61dbe85ea46c0cee0304"
+    },
+    "maya0513/music": {
+      "version": "0.2.0",
+      "source": "registry",
+      "files": 37,
+      "sha256": "4ed9b90a3bb256c406468a30f57ef97a92b252054dc03e6f0b1d71eee189cf2e"
+    },
+    "maya0513/audio": {
+      "version": "0.2.0",
+      "source": "registry",
+      "files": 64,
+      "sha256": "84f6ff64b13bda62f1411dc86bb04426dacf0c438d28dd51afaf14a4421b3af4"
+    }
+  },
+  "surge_commit": "d6fcc08f938cc2ad812b82f83e59e2b4070afdb7",
+  "surge_sha256": {
+    "31edo.scl": "70fbcf5ea1cb73ff3b76bbbc1164c51048159ac77d5c7f62f2769aae65164855",
+    "31edo_meantone.kbm": "a0042084e47b5b7c988e481bcee9966297e61080659f94ba1d56e9e44c350475"
+  },
+  "studio_kbm_sha256": "24effee76a4c90da328a6c8c38dc83e861684eef87f77bed35d681f7fc326fda",
+  "input": {
+    "format": 0,
+    "ppq": 96,
+    "ticks_per_note": 96,
+    "velocity": 90
+  },
+  "pcm": {
+    "rate": 24000,
+    "channels": 1,
+    "window_start_frame": 3000,
+    "window_frames": 7200
+  },
+  "strict_noncenter_bend": "rejected",
+  "simplified": {
+    "removed_messages": 1,
+    "sent_notes": 4
+  },
+  "measurements": {
+    "js": {
+      "surge": [
+        {
+          "key": 69,
+          "degree": 0,
+          "direct_31edo_hz": 440.0,
+          "mapped_hz": 440.0,
+          "midi_readback_hz": 440.0,
+          "measured_pcm_hz": 439.99994
+        },
+        {
+          "key": 70,
+          "degree": 3,
+          "direct_31edo_hz": 449.949032,
+          "mapped_hz": 470.527067,
+          "midi_readback_hz": 470.529422,
+          "measured_pcm_hz": 470.526983
+        },
+        {
+          "key": 80,
+          "degree": 29,
+          "direct_31edo_hz": 562.690745,
+          "mapped_hz": 841.514073,
+          "midi_readback_hz": 841.515219,
+          "measured_pcm_hz": 841.514217
+        },
+        {
+          "key": 81,
+          "degree": 31,
+          "direct_31edo_hz": 575.41399,
+          "mapped_hz": 880.0,
+          "midi_readback_hz": 880.0,
+          "measured_pcm_hz": 880.00003
+        }
+      ],
+      "studio": [
+        {
+          "key": 69,
+          "degree": 0,
+          "direct_31edo_hz": 440.0,
+          "mapped_hz": 440.0,
+          "midi_readback_hz": 440.0,
+          "measured_pcm_hz": 439.99994
+        },
+        {
+          "key": 70,
+          "degree": 3,
+          "direct_31edo_hz": 449.949032,
+          "mapped_hz": 470.527067,
+          "midi_readback_hz": 470.529422,
+          "measured_pcm_hz": 470.526983
+        },
+        {
+          "key": 80,
+          "degree": 28,
+          "direct_31edo_hz": 562.690745,
+          "mapped_hz": 822.906964,
+          "midi_readback_hz": 822.902845,
+          "measured_pcm_hz": 822.90695
+        },
+        {
+          "key": 81,
+          "degree": 31,
+          "direct_31edo_hz": 575.41399,
+          "mapped_hz": 880.0,
+          "midi_readback_hz": 880.0,
+          "measured_pcm_hz": 880.00003
+        }
+      ]
+    },
+    "wasm-gc": {
+      "surge": [
+        {
+          "key": 69,
+          "degree": 0,
+          "direct_31edo_hz": 440.0,
+          "mapped_hz": 440.0,
+          "midi_readback_hz": 440.0,
+          "measured_pcm_hz": 439.99994
+        },
+        {
+          "key": 70,
+          "degree": 3,
+          "direct_31edo_hz": 449.949032,
+          "mapped_hz": 470.527067,
+          "midi_readback_hz": 470.529422,
+          "measured_pcm_hz": 470.526983
+        },
+        {
+          "key": 80,
+          "degree": 29,
+          "direct_31edo_hz": 562.690745,
+          "mapped_hz": 841.514073,
+          "midi_readback_hz": 841.515219,
+          "measured_pcm_hz": 841.514217
+        },
+        {
+          "key": 81,
+          "degree": 31,
+          "direct_31edo_hz": 575.41399,
+          "mapped_hz": 880.0,
+          "midi_readback_hz": 880.0,
+          "measured_pcm_hz": 880.00003
+        }
+      ],
+      "studio": [
+        {
+          "key": 69,
+          "degree": 0,
+          "direct_31edo_hz": 440.0,
+          "mapped_hz": 440.0,
+          "midi_readback_hz": 440.0,
+          "measured_pcm_hz": 439.99994
+        },
+        {
+          "key": 70,
+          "degree": 3,
+          "direct_31edo_hz": 449.949032,
+          "mapped_hz": 470.527067,
+          "midi_readback_hz": 470.529422,
+          "measured_pcm_hz": 470.526983
+        },
+        {
+          "key": 80,
+          "degree": 28,
+          "direct_31edo_hz": 562.690745,
+          "mapped_hz": 822.906964,
+          "midi_readback_hz": 822.902845,
+          "measured_pcm_hz": 822.90695
+        },
+        {
+          "key": 81,
+          "degree": 31,
+          "direct_31edo_hz": 575.41399,
+          "mapped_hz": 880.0,
+          "midi_readback_hz": 880.0,
+          "measured_pcm_hz": 880.00003
+        }
+      ]
+    }
+  }
+}

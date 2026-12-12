@@ -21,6 +21,26 @@ try {
   wav=synth.openStream(fmt,props);
   if(!synth.loadAllInstruments(bank))throw Error('Gervill did not load this bank');
   rx=synth.getReceiver();
+  // Optional unbanked MTS dump. Only the first melodic channel opts in.
+  if (arguments.length > 3) {
+    var Files = Java.type('java.nio.file.Files');
+    var SysexMessage = Java.type('javax.sound.midi.SysexMessage');
+    var bytes = Files.readAllBytes(new File(String(arguments[3])).toPath());
+    if (bytes.length !== 408 || (bytes[0] & 255) !== 240 || bytes[1] !== 126 ||
+        bytes[2] !== 127 || bytes[3] !== 8 || bytes[4] !== 1 || bytes[5] !== 3 ||
+        (bytes[407] & 255) !== 247) {
+      throw Error('Expected universal 128-key MTS dump for tuning program 3');
+    }
+    var dump = new SysexMessage();
+    dump.setMessage(bytes, bytes.length);
+    rx.send(dump, -1);
+    var melody = synth.getChannels()[0];
+    melody.controlChange(101, 0);  // RPN 00 03 selects the tuning program.
+    melody.controlChange(100, 3);
+    melody.controlChange(6, 3);
+    melody.controlChange(101, 127);
+    melody.controlChange(100, 127);
+  }
   var events=[],tracks=seq.getTracks();
   for(var t=0;t<tracks.length;t++){
     for(var j=0;j<tracks[t].size();j++){

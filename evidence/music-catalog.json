@@ -1,0 +1,61 @@
+{
+  "date_utc_plus_8": "2026-12-12",
+  "catalog_url": "https://mooncakes.io/api/v0/modules",
+  "response_sha256": "4a7f4a48cb2ee06a1c5bfcea9dddb371f7ed42023c3648e9700f127b46f4e163",
+  "rows": 4410,
+  "tested_fields": [
+    "name",
+    "description",
+    "keywords"
+  ],
+  "match": "Case-insensitive Python re.search on space-joined fields. Source search checks decoded text of all .mbt/.mbti/.md members in each adjacent published archive. Metadata and text matches do not establish adoption or exhaust all implementations.",
+  "direct_regex": "microton|micro.?tun|temperament|\\bkbm\\b|(?<![\\w-])scl(?![\\w-])|scala (?:tuning|scale)|keyboard.?mapping|intonation|微分音|音阶映射|调律|音律|键盘映射|equal division|n-EDO",
+  "direct_hits": [
+    "WYT-ai-nb/keytemper@0.2.1"
+  ],
+  "adjacent_regex": "\\bmidi\\b|\\bmoonsynth\\b|\\bmusic theory\\b",
+  "adjacent_excluding": "WYT-ai-nb/keytemper",
+  "member_content_regex": "\\b(?:scala|scl|kbm)\\b|\\bkeyboard mapping|microton|microtun",
+  "adjacent": [
+    {
+      "module": "CAIMEOX/midi@0.1.0",
+      "url": "https://download.mooncakes.io/user/CAIMEOX/midi/0.1.0.zip",
+      "sha256": "2306c0068efb481f03bd339216184c22e9bb8c1c5e52af06d4dd0e396006dad4",
+      "searched_files": 9,
+      "of_which_mbti": 2,
+      "matching_files": []
+    },
+    {
+      "module": "hyl-star/moonsic@0.1.0",
+      "url": "https://download.mooncakes.io/user/hyl-star/moonsic/0.1.0.zip",
+      "sha256": "605a6720f8322b07aedc84246bf6c85c2c84c83fba924e9875cb647b678f81b1",
+      "searched_files": 230,
+      "of_which_mbti": 27,
+      "matching_files": []
+    },
+    {
+      "module": "maya0513/music@0.2.0",
+      "url": "https://download.mooncakes.io/user/maya0513/music/0.2.0.zip",
+      "sha256": "4ed9b90a3bb256c406468a30f57ef97a92b252054dc03e6f0b1d71eee189cf2e",
+      "searched_files": 24,
+      "of_which_mbti": 6,
+      "matching_files": []
+    },
+    {
+      "module": "xiguaAp6y3/moon_sf2@0.1.1",
+      "url": "https://download.mooncakes.io/user/xiguaAp6y3/moon_sf2/0.1.1.zip",
+      "sha256": "ef124521828d529212ed2b2105b11f82a8379bd7d9fe3bde4165d7bfcfc34655",
+      "searched_files": 33,
+      "of_which_mbti": 6,
+      "matching_files": []
+    },
+    {
+      "module": "Zcxssxx/moonbit-music-theory@0.1.2",
+      "url": "https://download.mooncakes.io/user/Zcxssxx/moonbit-music-theory/0.1.2.zip",
+      "sha256": "550cfa7589bb9a7c657e6a5438fd6f62190860ecb1c9d97b349a40f1e2f34f0a",
+      "searched_files": 72,
+      "of_which_mbti": 3,
+      "matching_files": []
+    }
+  ]
+}

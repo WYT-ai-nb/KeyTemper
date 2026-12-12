@@ -16,3 +16,17 @@ python -B tools/check_ci.py
 | Mooncakes 配置对应的候选包 | 读取项目中的目标命名空间与版本，核验实际候选 ZIP、包内 README 示例、双后端消费与重复打包结果。最终清单须与工程默认包一致。[候选包说明](mooncakes.md) |
 
 2026-12-12 已在 Windows 源码副本用 Node.js 24.24.0、Python 3.13.7 及固定 MoonBit 版本通过同一入口。项目测试 JS 79/79、Wasm-GC 77/77，工程默认包下游各 78/78，两个包的文件清单各有 62 项。工作流经 actionlint 1.7.12 静态检查，Linux 工具链与 core 下载字节的摘要均已核对。发行提交 `65007b0` 也已在 GitHub 托管 Ubuntu 24.04 完成整个工作流，所有步骤均成功。[对应成功运行](https://github.com/WYT-ai-nb/KeyTemper/actions/runs/48845684543) · [main 分支 CI](https://github.com/WYT-ai-nb/KeyTemper/actions/workflows/test.yml?query=branch%3Amain)。浏览器实测与第三方音乐实现的参考结果见[完整复验说明](studio-review.md)。
+
+## 开发历史和公开输入
+
+工作流取回完整 Git 历史，先核对固定的 0.2.1 提交链及随附报告。使用源码 ZIP 时，可以阅读逐项说明，或在完整克隆里运行第一条命令。构建后的公开样例验证另需访问 GitHub 附件和 Mooncakes。受托管环境限制，音源测量在本机单独执行，常规 CI 覆盖原谱弯音检测、严格拒绝与 MTS 导出回读。
+
+```sh
+python -B tools/verify_history.py
+python -B tools/check_ci.py
+python -B tools/check_public_tuning_case.py --fetch
+moon update
+python -B tools/check_registry_ensemble.py
+```
+
+推送及手动运行都会执行后面两个联网实验。拉取请求运行历史、构建和本地测试。若上游资源无法下载，记录中会标出对应步骤。验收时请核实运行的提交号以及每一步的实际状态。[提交链](acceptance/history.md) · [原始故障样本](acceptance/demand.md) · [三库联用](acceptance/interop.md) · [软音源播放](acceptance/walkthrough.md)

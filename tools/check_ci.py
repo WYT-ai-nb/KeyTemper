@@ -88,6 +88,7 @@ def main():
         raise ValueError("public interface snapshots changed after moon info")
     for script in ("build", "build_studio", "check_cli", "check_decimal", "check_studio", "check_midi_boundary"):
         run(sys.executable, "-B", f"tools/{script}.py")
+    run(sys.executable, "-B", "tools/check_mts_expression.py", "--cli-only")
     work = ROOT / ".work" / "mooncakes"
     work.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=work, prefix="ci-") as directory:

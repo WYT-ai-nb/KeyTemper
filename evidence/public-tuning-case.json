@@ -1,0 +1,33 @@
+{
+  "issue": "https://github.com/surge-synthesizer/surge/issues/7822",
+  "cli_sha256": "4e74214354d1341a302b6b2c70e423b9b1b0e87990d5512c1af862fbcddf7cd4",
+  "sources": {
+    "31edo2.scl.txt": {
+      "url": "https://github.com/user-attachments/files/17271948/31edo2.scl.txt",
+      "sha256": "cd90ccbaefd8fcc9336790d10cf490f0d7444c944c185e15727120603a43814f"
+    },
+    "31edo2-subset.kbm.txt": {
+      "url": "https://github.com/user-attachments/files/17271950/31edo2-subset.kbm.txt",
+      "sha256": "52d0c97a1fa466e026022aaa40cb9b7f6a1671e549707d24b669ca23c2f7db18"
+    },
+    "scala-frequencies.txt": {
+      "url": "https://github.com/user-attachments/files/17272523/scala-frequencies.txt",
+      "sha256": "df9c5066a2e9fe5748ee93b245081529399e027508cd332bc074a8e799e92784"
+    }
+  },
+  "results": {
+    "keys_checked": 128,
+    "limit_cents": 0.0001,
+    "max_error_cents": 4.71346674856936e-05,
+    "max_error_key": 7,
+    "anchor_60_hz": 400.0,
+    "key_61_hz": 418.29365811988566,
+    "scala_61_hz": 418.293659,
+    "identical_after_middle_key_69_to_57": 128,
+    "one_step_per_key_control": {
+      "key_61_hz": 409.04457424050736,
+      "outside_tolerance": 127
+    }
+  },
+  "result": "pass"
+}

@@ -1,0 +1,175 @@
+{
+  "baseline": "fd9cb0620d24efcaf770cf03f8baf712aefe12a2",
+  "counts": {
+    "contract_and_examples": 1,
+    "product": 5,
+    "verification_or_distribution": 5,
+    "documentation_or_results": 5
+  },
+  "commits": [
+    {
+      "sha": "5578ab7ced0f3a544c9d03e16d9b1a8978e35b56",
+      "parent": null,
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T15:06:26+08:00",
+      "subject": "Define the tuning contract and original keyboard examples",
+      "category": "contract_and_examples",
+      "patch_id": "d8a073503e437007eba128d94648d300db858865",
+      "files_changed": 8
+    },
+    {
+      "sha": "cd2d73216aaf841d8d97a8e0a476f69d444be12d",
+      "parent": "5578ab7ced0f3a544c9d03e16d9b1a8978e35b56",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T15:13:32+08:00",
+      "subject": "Implement checked Scala intervals and bidirectional MIDI keyboard tuning",
+      "category": "product",
+      "patch_id": "4ecc1e3d39f8a11765f9c03b285dcfafc8720b22",
+      "files_changed": 7
+    },
+    {
+      "sha": "4062c45f1601d4f8951570b3093426ad165e6227",
+      "parent": "cd2d73216aaf841d8d97a8e0a476f69d444be12d",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T15:15:03+08:00",
+      "subject": "Ship an offline keyboard workbench and relocatable CLI from the MoonBit core",
+      "category": "product",
+      "patch_id": "9fd403133b1adfa1918bba160094d955bdf9a389",
+      "files_changed": 18
+    },
+    {
+      "sha": "855adebaf7c71bbcafa4990745907737e85fe51e",
+      "parent": "4062c45f1601d4f8951570b3093426ad165e6227",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T15:16:02+08:00",
+      "subject": "Verify public tuning collections, browser behavior and independent numerical oracles",
+      "category": "verification_or_distribution",
+      "patch_id": "fd183b3f7c39f718e97b275079fce446a1830b24",
+      "files_changed": 19
+    },
+    {
+      "sha": "34376a7bca7a04260e69e5472596bb93ff7255f6",
+      "parent": "855adebaf7c71bbcafa4990745907737e85fe51e",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T15:16:44+08:00",
+      "subject": "Record the verified local release and its compatibility boundaries",
+      "category": "documentation_or_results",
+      "patch_id": "bfd0e20468f0b97789af6264573239ccfd36a43c",
+      "files_changed": 4,
+      "evidence_for_parent": "evidence/release.json"
+    },
+    {
+      "sha": "1b987ca4ce6b361bf3301ff43f7bcba9eed24c9c",
+      "parent": "34376a7bca7a04260e69e5472596bb93ff7255f6",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T16:05:52+08:00",
+      "subject": "Implement score retuning, MIDI tuning exchange and measured audio rendering",
+      "category": "product",
+      "patch_id": "a09913462bfeb4ab41e4aff5741c7b2c751f80a9",
+      "files_changed": 78
+    },
+    {
+      "sha": "4c4f134542db517b5a7fc3be0a4bf04a846e8709",
+      "parent": "1b987ca4ce6b361bf3301ff43f7bcba9eed24c9c",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T16:06:19+08:00",
+      "subject": "Ship offline MIDI tuning studio with independent host and compatibility checks",
+      "category": "product",
+      "patch_id": "bccbc40cce8362ce879f7b0d803cd315f5cda0c9",
+      "files_changed": 45
+    },
+    {
+      "sha": "cd9b3ebb880ae3dd757465ecc35772dcd20024e1",
+      "parent": "4c4f134542db517b5a7fc3be0a4bf04a846e8709",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T16:07:49+08:00",
+      "subject": "Document production code scope and reproduce counts from standalone source",
+      "category": "verification_or_distribution",
+      "patch_id": "70fdb01feb474f04fab84c14cf0f0a62da4500ca",
+      "files_changed": 2
+    },
+    {
+      "sha": "4b009eea6e98572802f26a9b5819826b23ca2463",
+      "parent": "cd9b3ebb880ae3dd757465ecc35772dcd20024e1",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T16:08:19+08:00",
+      "subject": "Verify clean builds and seal reproducible offline distributions",
+      "category": "verification_or_distribution",
+      "patch_id": "703b69d8b28158acf2d6a86f6c26f1b5edebace3",
+      "files_changed": 2
+    },
+    {
+      "sha": "bb0c320b108acd73cae1a499b0c8eea798c0fc75",
+      "parent": "4b009eea6e98572802f26a9b5819826b23ca2463",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T16:09:23+08:00",
+      "subject": "Measure pitch changes from exported MIDI in an independent software synthesizer",
+      "category": "verification_or_distribution",
+      "patch_id": "a9d09a280ec5512fb863f76833e35a6ee7cb1969",
+      "files_changed": 7
+    },
+    {
+      "sha": "4dbf7c4613beaad94edf01ec6f69363047dc6a86",
+      "parent": "bb0c320b108acd73cae1a499b0c8eea798c0fc75",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-11T16:09:47+08:00",
+      "subject": "Record clean standalone rebuild and exact package consumption",
+      "category": "documentation_or_results",
+      "patch_id": "58e6cec4167fa4890d3ae2a79990cc99a19fd4b5",
+      "files_changed": 1,
+      "evidence_for_parent": "evidence/studio-release.json"
+    },
+    {
+      "sha": "1f224adc7ea2b11afab259d6058fad6d9b2be23d",
+      "parent": "4dbf7c4613beaad94edf01ec6f69363047dc6a86",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-12T00:18:08+08:00",
+      "subject": "Close local acceptance regressions and verify complete score retuning",
+      "category": "product",
+      "patch_id": "aa39b90fe4925b061537dc87b1c9987409d9f043",
+      "files_changed": 67
+    },
+    {
+      "sha": "9e038b41516bd673cacebf1dc62375b1d4844327",
+      "parent": "1f224adc7ea2b11afab259d6058fad6d9b2be23d",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-12T00:18:11+08:00",
+      "subject": "Record 0.2.1 production source inventory",
+      "category": "documentation_or_results",
+      "patch_id": "89f1f3451e8eb05bf9d92651dcaf356d2786dd63",
+      "files_changed": 1,
+      "evidence_for_parent": "evidence/size-current.json"
+    },
+    {
+      "sha": "e99ac176d796d2f8f345bb88c75614103f275d9b",
+      "parent": "9e038b41516bd673cacebf1dc62375b1d4844327",
+      "author": "KeyTemper local development",
+      "author_date": "2026-12-12T00:19:10+08:00",
+      "subject": "Record the passing acceptance candidate from a clean checkout",
+      "category": "documentation_or_results",
+      "patch_id": "8593bf44acee802cb7965f10e69f402758835110",
+      "files_changed": 2,
+      "evidence_for_parent": "evidence/studio-release.json"
+    },
+    {
+      "sha": "65007b0f1350c920293c32eb5686fe2154f3742c",
+      "parent": "e99ac176d796d2f8f345bb88c75614103f275d9b",
+      "author": "WYT-ai-nb",
+      "author_date": "2026-12-12T02:15:59+08:00",
+      "subject": "Prepare public library distribution, consumer verification and hackathon review",
+      "category": "verification_or_distribution",
+      "patch_id": "7ff9d44f6ffbe88808e2d5f42861dbb15cb76504",
+      "files_changed": 15
+    },
+    {
+      "sha": "fd9cb0620d24efcaf770cf03f8baf712aefe12a2",
+      "parent": "65007b0f1350c920293c32eb5686fe2154f3742c",
+      "author": "WYT-ai-nb",
+      "author_date": "2026-12-12T02:19:51+08:00",
+      "subject": "Record public registry reinstall, hosted CI and five acceptance reviews",
+      "category": "documentation_or_results",
+      "patch_id": "97b494550cce021e1ceb195e4e577eaf9a033ee7",
+      "files_changed": 7
+    }
+  ]
+}
