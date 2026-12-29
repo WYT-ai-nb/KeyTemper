@@ -14,6 +14,12 @@ moon add WYT-ai-nb/keytemper@0.2.1
 python -B tools/check_registry_install.py
 ```
 
+## 版本和模块名
+
+仓库根模块 `local/keytemper` 用于同一工程内的库、网页和 CLI。发布准备脚本会把六包源码、接口和 `PACKAGE.md` 中的路径改为 `WYT-ai-nb/keytemper`。外部工程应按上方命令安装，使用 `import { "WYT-ai-nb/keytemper" @kt }`。注册表复验会核对归档摘要、包清单、README 和安装后的每个文件，并执行 README 中的测试。
+
+`main` 的 RC3 修复尚未发布为新版本。复验 0.2.1 时请使用原始发行包或直接从注册表安装。用当前源码重建的候选包与 0.2.1 的文件内容有差异。
+
 ## 从本地工程复跑
 
 需要 Git、Python 3.11 或以上、MoonBit 和可用的 JS/Wasm-GC 测试环境。从工程根目录运行以下命令。

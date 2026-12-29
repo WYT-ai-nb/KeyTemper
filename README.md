@@ -39,6 +39,8 @@ node KeyTemper-Studio.mjs --help
 
 在自己的 MoonBit 工程中运行 `moon add WYT-ai-nb/keytemper@0.2.1` 安装六个库包。公开安装复验逐一核对了 62 个文件，JS 和 Wasm-GC 均通过六包联合示例与 README 示例。仓库中用于构建网页和 CLI 的开发模块名为 `local/keytemper`。[正式库包](https://download.mooncakes.io/user/WYT-ai-nb/keytemper/0.2.1.zip) · [安装实测](evidence/registry-install-0.2.1.json) · [安装与构建](docs/mooncakes.md)
 
+当前 `main` 使用 MoonBit `1.0.0-rc3+59b6157b9`。在仓库根目录执行 `python -B tools/check_ci.py`，可严格检查 JS 和 Wasm-GC 的 debug、release 四种组合。已发布的 [Mooncakes 0.2.1](https://mooncakes.io/docs/WYT-ai-nb/keytemper@0.2.1) 和 GitHub 发行附件保留原版内容。要复测已发布包，请运行 `moon update` 和 `python -B tools/check_registry_install.py`。该脚本会在空白工程中核对模块名及包内 README 示例。
+
 增补提交 `b53e774` 在 GitHub 托管 Ubuntu 24.04 完成构建、历史核对、Surge XT 公开附件复测和三库联用。[该次运行](https://github.com/WYT-ai-nb/KeyTemper/actions/runs/48923357674) · [main 分支 CI](https://github.com/WYT-ai-nb/KeyTemper/actions/workflows/test.yml?query=branch%3Amain) · [本地重跑](docs/ci.md)
 
 ## 开发与复验

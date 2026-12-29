@@ -33,11 +33,11 @@ test "stream partitions are byte-identical and repeated EOF is stable" {
   let expected = wav(tune(), notes, c)
   let a = prepare(tune(), notes, c)
   let b = Buffer()
-  b.write_bytes(a.header())
+  b.write_bytesview(a.header())
   let chunks = [1, 59, 511, 7, 2051]
   let mut i = 0
   while a.remaining() > 0 {
-    b.write_bytes(a.read_pcm(chunks[i % 5]))
+    b.write_bytesview(a.read_pcm(chunks[i % 5]))
     i += 1
   }
   assert_true(b.to_bytes() == expected)

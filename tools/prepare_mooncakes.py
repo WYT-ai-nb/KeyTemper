@@ -79,7 +79,9 @@ def stage_library(source, release, module, repository):
                     "The tested release and module coordinates differ.")
             require('readme = "PACKAGE.md"' in raw and 'license = "MIT"' in raw,
                     "Review changes to the module README or license.")
-            raw += f'\nrepository = "{repository}"\n\nkeywords = ["midi", "microtonal", "tuning", "audio", "scala"]\n'
+            raw, count = re.subn(r'(?m)^repository = "[^"\n]*"$', f'repository = "{repository}"', raw)
+            require(count == 1, "Expected one repository in moon.mod.")
+            raw += '\nkeywords = ["midi", "microtonal", "tuning", "audio", "scala"]\n'
         if name == "PACKAGE.md":
             raw += f"\nSource repository: {repository}\n"
         write_text(source / name, raw.replace(BASE_NAME, module))

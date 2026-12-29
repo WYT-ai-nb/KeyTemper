@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "local/keytemper/mts"
 
 // Values
@@ -141,9 +141,7 @@ pub struct RangeIssue {
   kind : IssueKind
 }
 
-pub struct Receiver {
-  // private fields
-}
+type Receiver
 pub fn Receiver::apply(Self, Frame) -> Bool raise MtsError
 pub fn Receiver::channel_cents(Self, Int32) -> Array[Double?] raise MtsError
 pub fn Receiver::controller(Self, Int32, Int32, Int32) -> Bool raise MtsError
@@ -153,9 +151,7 @@ pub fn Receiver::reply(Self, Frame, Int32, Precision?, Double) -> Frame? raise M
 pub fn Receiver::seed(Self, Address, String, Array[Double?]) -> Unit raise MtsError
 pub fn Receiver::select_program(Self, Int32, Address) -> Bool raise MtsError
 
-pub struct StreamReader {
-  // private fields
-}
+type StreamReader
 pub fn StreamReader::feed(Self, Bytes) -> Array[WireEvent] raise MtsError
 pub fn StreamReader::finish(Self) -> Unit raise MtsError
 pub fn StreamReader::frame_count(Self) -> Int32

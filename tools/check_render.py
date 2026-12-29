@@ -43,6 +43,12 @@ for(const args of [[r,-1,0],[r,1,1000000],[fs.readFileSync('invalid.wav'),0,-1]]
 for(const a of [[r,0,-1,2,80,200],[r,0,-1,1,1200,30],[r,0,-1,1,10,6000]]) assert.throws(()=>wav_tone(...a));
 for(const delta of [{notes:[{...notes[0],start_seconds:-1}]},{sample_rate:1},{wave:'noise'},{attack:15},{notes:[{...notes[0],key:128}]},{duration_seconds:1799}])assert.throws(()=>render_wav(s,'',false,JSON.stringify({...config,...delta})));
 assert.throws(()=>render_wav(s,'',false,'{"notes":[],"notes":[]}'));
+// Count the root object as level one, including any unknown metadata.
+// Quotes, backslashes and delimiters in a string must not affect depth.
+const metadata=String.fromCharCode(34,92)+'[{'.repeat(20);
+const nested=n=>JSON.stringify({...config,metadata,extra:Array.from({length:n}).reduce(v=>[v],{})});
+assert.doesNotThrow(()=>render_wav(s,'',false,nested(10)));
+assert.throws(()=>render_wav(s,'',false,nested(11)),/malformed or duplicate-key score JSON/);
 fs.writeFileSync('result.json',JSON.stringify({level,tone}));
 """
         (d/'test.mjs').write_text(js,encoding='utf8')
@@ -67,7 +73,7 @@ fs.writeFileSync('result.json',JSON.stringify({level,tone}));
             # Discontinuous waveforms produce small deterministic crossing jitter.
             assert abs(found[0]-440)<.25 and abs(found[1]-493.883301)<.25,(shape,found)
             exports[shape]=found
-        result={'result':'pass','bridge_sha256':hashlib.sha256(args.bridge.read_bytes()).hexdigest(),'independent_tools':['Python wave/struct and crossing interpolation','algorithmic extensible stereo WAVE with odd padded JUNK','arithmetic integer PCM statistics'],'absolute_peak_and_rms_tolerance':1e-14,'tone_input_hz':337.5,'tone_measured_hz':tone['hz'],'tone_frames_used':tone['frames_used'],'waveform_pitches_hz':exports,'malformed_cases':13}
+        result={'result':'pass','bridge_sha256':hashlib.sha256(args.bridge.read_bytes()).hexdigest(),'independent_tools':['Python wave/struct and crossing interpolation','algorithmic extensible stereo WAVE with odd padded JUNK','arithmetic integer PCM statistics'],'absolute_peak_and_rms_tolerance':1e-14,'tone_input_hz':337.5,'tone_measured_hz':tone['hz'],'tone_frames_used':tone['frames_used'],'waveform_pitches_hz':exports,'malformed_cases':14}
         args.report.parent.mkdir(parents=True,exist_ok=True);args.report.write_bytes((json.dumps(result,indent=2)+'\n').encode());print(json.dumps(result))
 if __name__=='__main__':
     a=argparse.ArgumentParser();a.add_argument('--bridge',type=Path,default=R/'_build/js/release/build/bridge_render/bridge_render.js');a.add_argument('--report',type=Path,default=R/'evidence/render.json');run(a.parse_args())

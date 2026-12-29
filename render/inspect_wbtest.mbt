@@ -1,7 +1,7 @@
 ///|
 fn mono_file(samples : Array[Int32], rate : Int32) -> Bytes raise RenderError {
   let b = Buffer()
-  b.write_bytes(pcm_header(samples.length(), 1, rate))
+  b.write_bytesview(pcm_header(samples.length(), 1, rate))
   for x in samples {
     b.write_uint16_le(x.to_uint16())
   }

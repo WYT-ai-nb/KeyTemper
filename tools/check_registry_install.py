@@ -35,6 +35,9 @@ def verify(candidate=None):
     url = f"https://download.mooncakes.io/user/{name}/{version}.zip"
     with urlopen(url, timeout=90) as response:
         registry_zip = response.read()
+    published = json.loads((ROOT / f"evidence/registry-install-{version}.json").read_bytes())
+    if sha256(registry_zip).hexdigest() != published["registry_zip_sha256"]:
+        raise ValueError("registry archive differs from the recorded release")
     expected = file_digests(registry_zip)
     if candidate and file_digests(candidate.read_bytes()) != expected:
         raise ValueError("published package contents differ from the release candidate")
@@ -57,13 +60,21 @@ def verify(candidate=None):
         for path, digest in expected.items():
             if sha256((installed / path).read_bytes()).hexdigest() != digest:
                 raise ValueError(f"installed file differs from registry archive: {path}")
+        manifest = tomllib.loads((installed / "moon.mod").read_text(encoding="utf-8"))
+        identity = {"name": name, "version": version, "repository": config["repository"], "readme": "PACKAGE.md"}
+        if any(manifest.get(k) != v for k, v in identity.items()):
+            raise ValueError("installed module identity or README path mismatch")
         readme = (installed / "PACKAGE.md").read_text(encoding="utf-8")
+        if (f'"{name}@{version}"' not in readme or f'"{name}" @kt' not in readme
+                or any(b"local/keytemper" in (installed / path).read_bytes() for path in expected)):
+            raise ValueError("incorrect registry imports or leaked development module name")
         snippet = re.search(r'(?ms)^```moonbit\n(test .*?)\n```$', readme)
         if not snippet:
             raise ValueError("installed README lacks its advertised runnable test")
         (consumer / "use_test.mbt").write_text(CONSUMER + "\n" + snippet[1] + "\n", encoding="utf-8")
         results = {}
         for backend in ("js", "wasm-gc"):
+            moon(consumer, "check", "--target", backend, "--deny-warn")
             output = moon(consumer, "test", "--target", backend, "--deny-warn")
             summary = re.search(r'Total tests: (\d+), passed: (\d+), failed: (\d+)', output)
             if not summary or tuple(map(int, summary.groups())) != (2, 2, 0):

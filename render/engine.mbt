@@ -218,7 +218,7 @@ pub fn Renderer::read_pcm(
     raise BadRender("chunk must be 1..65536 frames")
   }
   let count = max_frames.min(self.remaining())
-  let out = Buffer(size_hint=count * self.config.channels * 2)
+  let out = Buffer(capacity=count * self.config.channels * 2)
   let stop = self.cursor + count
   while self.cursor < stop {
     let now = self.cursor
@@ -290,10 +290,10 @@ pub fn wav_with_stats(
   guard r.frames <= (64 * 1024 * 1024 - 44) / (config.channels * 2) else {
     raise BadRender("WAV exceeds 64 MiB; use streaming prepare and read_pcm")
   }
-  let out = Buffer(size_hint=44 + r.frames * config.channels * 2)
-  out.write_bytes(r.header())
+  let out = Buffer(capacity=44 + r.frames * config.channels * 2)
+  out.write_bytesview(r.header())
   while r.remaining() > 0 {
-    out.write_bytes(r.read_pcm(4096))
+    out.write_bytesview(r.read_pcm(4096))
   }
   (out.to_bytes(), r.statistics())
 }

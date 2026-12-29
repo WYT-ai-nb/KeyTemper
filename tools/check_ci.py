@@ -12,7 +12,7 @@ from studio_release import CONSUMER, PURE, members
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = ("js", "wasm-gc")
-COMPILER = "0.10.17+093cb8f9c"
+COMPILER = "1.0.0-rc3+59b6157b9"
 
 
 def run(*command, cwd=ROOT):
@@ -80,14 +80,16 @@ def main():
     print(f"Python {sys.version.split()[0]}", flush=True)
     run("moon", "fmt", "--check")
     for target in TARGETS:
-        run("moon", "check", "--target", target, "--deny-warn")
-        run("moon", "test", "--target", target, "--deny-warn")
+        for mode in ((), ("--release",)):
+            for command in ("check", "test"):
+                run("moon", command, "--target", target, "--deny-warn", *mode)
     before = interfaces()
     run("moon", "info", "--target", "js")
     if before != interfaces():
         raise ValueError("public interface snapshots changed after moon info")
     for script in ("build", "build_studio", "check_cli", "check_decimal", "check_studio", "check_midi_boundary"):
         run(sys.executable, "-B", f"tools/{script}.py")
+    run(sys.executable, "-B", "tools/check_render.py", "--report", ROOT / ".work/render-ci.json")
     run(sys.executable, "-B", "tools/check_mts_expression.py", "--cli-only")
     work = ROOT / ".work" / "mooncakes"
     work.mkdir(parents=True, exist_ok=True)

@@ -25,7 +25,7 @@ pub fn render_moonsynth(scl : String, kbm : String, use_map : Bool) -> Bytes {
     let map = if use_map { @kt.parse_kbm(kbm) } else { @kt.default_mapping() }
     let inst = @adapter.instrument(@kt.tuning_table(scale, map), 24000, 3)
     let wav = Buffer()
-    wav.write_bytes(@audio.pcm_header(5 * 18000, 2, 24000))
+    wav.write_bytesview(@audio.pcm_header(5 * 18000, 2, 24000))
     for key in [69, 70, 71, 69] {
       ignore(inst.note_on(key, 100))
       block(inst, wav, 14400)

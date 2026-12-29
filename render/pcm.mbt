@@ -15,10 +15,10 @@ pub fn pcm_header(
     raise BadRender("PCM size exceeds supported RIFF limit")
   }
   let size = frames * channels * 2
-  let b = Buffer(size_hint=44)
-  b.write_bytes(b"RIFF")
+  let b = Buffer(capacity=44)
+  b.write_bytesview(b"RIFF")
   b.write_int_le(36 + size)
-  b.write_bytes(b"WAVEfmt ")
+  b.write_bytesview(b"WAVEfmt ")
   b.write_int_le(16)
   b.write_uint16_le(1U.to_uint16())
   b.write_uint16_le(channels.to_uint16())
@@ -26,7 +26,7 @@ pub fn pcm_header(
   b.write_int_le(rate * channels * 2)
   b.write_uint16_le((channels * 2).to_uint16())
   b.write_uint16_le(16U.to_uint16())
-  b.write_bytes(b"data")
+  b.write_bytesview(b"data")
   b.write_int_le(size)
   b.to_bytes()
 }

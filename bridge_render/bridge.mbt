@@ -42,14 +42,44 @@ fn integer(
 }
 
 ///|
+/// RC3 switches to an iterative parser at its depth threshold. Keep the
+/// original 12-container input limit before allocating the parsed score.
+/// The JSON parser still validates syntax, escapes and duplicate keys.
+fn check_score_depth(text : String) -> Unit raise @audio.RenderError {
+  let mut depth = 0
+  let mut quoted = false
+  let mut escaped = false
+  for ch in text {
+    if escaped {
+      escaped = false
+    } else if quoted && ch == '\\' {
+      escaped = true
+    } else if ch == '"' {
+      quoted = !quoted
+    } else if !quoted {
+      match ch {
+        '[' | '{' => {
+          depth += 1
+          if depth > 12 {
+            raise @audio.BadRender("malformed or duplicate-key score JSON")
+          }
+        }
+        ']' | '}' => depth -= 1
+        _ => ()
+      }
+    }
+  }
+}
+
+///|
 fn read_score(
   text : String,
 ) -> (Array[@audio.Note], @audio.Config, Double) raise {
   guard text.length() <= 8 * 1024 * 1024 else {
     raise @audio.BadRender("score JSON exceeds 8 MiB text limit")
   }
-  guard @json.parse(text, max_nesting_depth=12, reject_duplicate_keys=true)
-    is Object(o) else {
+  check_score_depth(text)
+  guard @json.parse(text, reject_duplicate_keys=true) is Object(o) else {
     raise @audio.BadRender("score must be an object")
   }
   guard o.get("notes") is Some(Array(a)) else { raise bad_field("notes") }

@@ -32,7 +32,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version='0.10.17%2B093cb8f9c'
+          version='1.0.0-rc3%2B59b6157b9'
           host='https://cli.moonbitlang.com'
           export MOON_HOME="$RUNNER_TEMP/keytemper-moon"
           mkdir -p "$MOON_HOME"
@@ -42,8 +42,8 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 \
             "$host/cores/core-$version.tar.gz" -o core.tar.gz
           printf '%s  %s\n' \
-            e9a52300d137d43d122f26b78d307e08aaaaa644b9fad50ebfd709d7ae927cf6 moonbit-linux.tar.gz \
-            a83410b3e337edf275176291a4532604997f9180fd5ed7a5ba7cf521ff0898e0 core.tar.gz | sha256sum --check
+            578dae6dfa7abb5d2a3e7c5072457daeacfeb0ae025623a987a576d43cc10e74 moonbit-linux.tar.gz \
+            29b5deb23d0deee17dfac59f71a68e74df41d5c6fc3a94a8029a50404c88c5e8 core.tar.gz | sha256sum --check
           tar -xzf moonbit-linux.tar.gz -C "$MOON_HOME"
           tar -xzf core.tar.gz -C "$MOON_HOME/lib"
           chmod +x "$MOON_HOME"/bin/* "$MOON_HOME/bin/internal/tcc"
@@ -62,4 +62,5 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           moon update
+          python -B tools/check_registry_install.py
           python -B tools/check_registry_ensemble.py

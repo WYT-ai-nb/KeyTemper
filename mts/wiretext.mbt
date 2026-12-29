@@ -41,7 +41,7 @@ pub fn from_hex(text : String) -> Bytes raise MtsError {
 
 ///|
 pub fn to_hex(data : Bytes) -> String {
-  let buf = StringBuilder(size_hint=data.length() * 2)
+  let buf = StringBuilder(capacity=data.length() * 2)
   let alphabet = b"0123456789abcdef"
   for b in data {
     buf.write_char(alphabet[b.to_int() >> 4].to_char())

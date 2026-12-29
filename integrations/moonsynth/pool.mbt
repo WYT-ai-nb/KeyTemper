@@ -10,12 +10,12 @@ priv struct Lane {
 }
 
 ///|
-pub struct Instrument {
-  priv lanes : Array[Lane]
-  priv tuning : Array[Double?]
-  priv sample_rate : Int32
-  priv mut clock : Int32
-  priv mut steals : Int32
+struct Instrument {
+  lanes : Array[Lane]
+  tuning : Array[Double?]
+  sample_rate : Int32
+  mut clock : Int32
+  mut steals : Int32
 }
 
 ///|

@@ -17,14 +17,14 @@ priv struct Slot {
 ///|
 /// No MIDI device or audio hardware is involved. This object interprets
 /// routing, persistent table edits, bankless bank zero and channel overlays.
-pub struct Receiver {
-  priv device : Int32?
-  priv slots : Map[Int32, Slot]
-  priv selected : Array[Int32?]
-  priv overlays : Array[Array[Double]?]
-  priv rpn_hi : Array[Int32]
-  priv rpn_lo : Array[Int32]
-  priv pending_bank : Array[Int32]
+struct Receiver {
+  device : Int32?
+  slots : Map[Int32, Slot]
+  selected : Array[Int32?]
+  overlays : Array[Array[Double]?]
+  rpn_hi : Array[Int32]
+  rpn_lo : Array[Int32]
+  pending_bank : Array[Int32]
 }
 
 ///|

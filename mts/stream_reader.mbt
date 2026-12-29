@@ -7,13 +7,13 @@ pub(all) enum WireEvent {
 }
 
 ///|
-pub struct StreamReader {
-  priv buf : Array[Byte]
-  priv offsets : Array[Int32]
-  priv mut consumed : Int32
-  priv mut failed : Bool
-  priv mut completed : Int32
-  priv policy : ChecksumPolicy
+struct StreamReader {
+  buf : Array[Byte]
+  offsets : Array[Int32]
+  mut consumed : Int32
+  mut failed : Bool
+  mut completed : Int32
+  policy : ChecksumPolicy
 }
 
 ///|
