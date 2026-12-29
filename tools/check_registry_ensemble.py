@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 from hashlib import sha256
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import urlopen
 
 from check_registry_install import file_digests
 from check_render_host import SCALES
@@ -50,10 +50,10 @@ def surge_file(name):
     if path.is_file():
         data = path.read_bytes()
     else:
-        url = ("https://api.github.com/repos/surge-synthesizer/tuning-library/"
-               f"contents/tests/data/{name}?ref={SCALES}")
-        request = Request(url, headers={"Accept": "application/vnd.github.raw+json"})
-        with urlopen(request, timeout=45) as response:
+        # Fetch the pinned blob directly to avoid shared runners' REST API quota.
+        url = ("https://raw.githubusercontent.com/surge-synthesizer/tuning-library/"
+               f"{SCALES}/tests/data/{name}")
+        with urlopen(url, timeout=45) as response:
             data = response.read()
     check(sha256(data).hexdigest() == SURGE[name], f"changed Surge fixture {name}")
     return data.decode("utf-8")
